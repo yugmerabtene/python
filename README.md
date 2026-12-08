@@ -11,11 +11,12 @@ externe obligatoire, aucun emoji.
 
 Ce cours fait partie d'un parcours en deux temps. Il se termine par un projet
 complet, un distributeur de snacks et de café qui accepte les pièces de 0,10 €,
-0,20 €, 0,50 €, 1 € et 2 €. Le projet existe en deux versions : une version
-procédurale sans JSON, qui garde les données en mémoire, et une version avec
-stockage JSON. Ce projet reste dans le cours Python. Le
-[cours FastAPI](https://github.com/yugmerabtene/fastApi), qui vient ensuite,
-approfondit le web et les bases de données avec son propre projet et MongoDB.
+0,20 €, 0,50 €, 1 € et 2 €. Le projet est découpé en quatre itérations :
+procédural ou orienté objet, avec ou sans persistance JSON. Un premier lab
+procédural se fait juste avant les classes, puis le lab orienté objet termine le
+cours. Le [cours FastAPI](https://github.com/yugmerabtene/fastApi), qui vient
+ensuite, approfondit le web et les bases de données avec son propre projet et
+MongoDB.
 
 ## Public visé
 
@@ -109,6 +110,7 @@ standard, sauf mention contraire.
 | 27 | [`None`](27-none.md) | None |
 | 28 | [Entrée utilisateur](28-input.md) | User Input |
 | 29 | [Environnements virtuels](29-venv.md) | VirtualEnv |
+| 29b | [Lab — distributeur procédural](29b-lab-distributeur-procedural.md) | Mise en pratique avant les classes : fonctions, dictionnaires, JSON |
 
 ### Partie 5 — Programmation orientée objet
 
@@ -134,18 +136,22 @@ standard, sauf mention contraire.
 | # | Chapitre | Contenu |
 |---|----------|---------|
 | 39 | [Une base de données avec JSON](39-bases-donnees-json.md) | Schéma, chargement, validation, sauvegarde atomique |
-| 40 | [Projet : distributeur](40-projet-distributeur.md) | Deux versions, rendu de monnaie, tests, extensions |
+| 40 | [Lab — distributeur orienté objet](40-projet-distributeur.md) | Énoncé, correction, rendu de monnaie, tests, extensions |
 
-Le code du projet se trouve dans [`projet/`](projet/) avec un
-[README](projet/README.md) pour l'installation et l'exécution. Deux versions sont
-fournies : procédurale sans JSON et orientée objet avec JSON.
+Les corrections du projet se trouvent dans [`projets/`](projets/) avec un
+[README](projets/README.md). Elles sont organisées en quatre itérations :
+
+- `procedural/iteration-01` : procédural, données en mémoire ;
+- `procedural/iteration-02` : procédural, persistance JSON ;
+- `poo/iteration-01` : orienté objet, données en mémoire ;
+- `poo/iteration-02` : orienté objet, persistance JSON.
 
 ## Conventions
 
 - Les blocs `python` sont exécutables tels quels, sauf lorsqu'ils montrent
   volontairement une erreur ou le contenu d'un fichier à créer.
 - Les extraits de projet sont signalés ; le code complet se trouve dans
-  [`projet/`](projet/).
+  [`projets/`](projets/).
 - La section « Sortie attendue » donne le résultat exact dans la console.
 - Les commentaires `# ->` dans le code indiquent une valeur, pas une sortie.
 - Les exercices sont indicatifs : la correction n'est pas fournie pour laisser

@@ -149,6 +149,13 @@ Cela évite de versionner des fichiers générés et spécifiques à la machine.
 5. Désactiver puis réactiver.
 6. Sélectionner l'interpréteur dans VSCode.
 
+## 13. Passer au lab
+
+Avant le cours sur les classes, faire le
+[lab — distributeur procédural](29b-lab-distributeur-procedural.md). Il reprend
+les fonctions, les dictionnaires et les exceptions dans un programme complet,
+puis ajoute la persistance JSON.
+
 ## Points clés
 
 - Un environnement virtuel isole les dépendances par projet.

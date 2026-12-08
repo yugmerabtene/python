@@ -62,7 +62,7 @@ opérations invalides échouent.
 
 ## 3. Références et mutabilité
 
-Cette distinction explique la plupart des bugs de débutant.
+Cette distinction explique la plupart des erreurs de débutant.
 
 ```python
 a = [1, 2, 3]

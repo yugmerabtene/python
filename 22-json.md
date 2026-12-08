@@ -329,14 +329,15 @@ données (MongoDB dans le cours FastAPI).
 
 Le projet sépare deux fichiers JSON. `produits.json` contient une liste de
 produits ; `etat.json` contient le stock des pièces et les ventes. Depuis la
-racine du cours, le catalogue se trouve donc dans `projet/produits.json` :
+racine du cours, le catalogue de la version orientée objet se trouve dans
+`projets/poo/iteration-02/produits.json` :
 
 ```python
 import json
 from pathlib import Path
 
 # Ouvre le catalogue du projet en lecture.
-with Path("projet/produits.json").open(encoding="utf-8") as fichier:
+with Path("projets/poo/iteration-02/produits.json").open(encoding="utf-8") as fichier:
     produits = json.load(fichier)
 
 # Nombre de produits et nom du premier.

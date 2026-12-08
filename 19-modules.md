@@ -284,12 +284,21 @@ if __name__ == "__main__":
     main()
 ```
 
-On peut alors réutiliser les fonctions. Depuis la racine du cours (le dossier qui
-contient `projet/`) :
+Le fichier peut être exécuté directement. Pour réutiliser ses fonctions dans un
+autre script, il faut ajouter son dossier à `sys.path`, puis importer le module.
+Les dossiers `iteration-01` et `iteration-02` contiennent un tiret : ils ne
+peuvent pas être utilisés directement dans un `import` classique, mais le dossier
+qui contient `distributeur.py` peut être ajouté au chemin de recherche.
 
 ```python
-# Importe la fonction de calcul depuis le projet.
-from projet.distributeur import calculer_rendu
+import sys
+from pathlib import Path
+
+# Ajoute le dossier de l'itération au chemin de recherche des modules.
+sys.path.insert(0, str(Path("projets/poo/iteration-02")))
+
+# Importe la fonction depuis le fichier distributeur.py.
+from distributeur import calculer_rendu
 
 # 30 centimes à rendre avec une pièce de 20 et une de 10.
 print(calculer_rendu(30, {20: 1, 10: 1}))

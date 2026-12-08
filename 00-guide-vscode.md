@@ -202,13 +202,19 @@ est installée.
 ## 11. Organisation recommandée
 
 ```text
-distributeur-python/
+python/
 ├── .venv/
 ├── .vscode/
 │   └── settings.json
-├── distributeur.py
-├── produits.json
-└── etat.json
+├── 00-guide-vscode.md
+├── ...
+└── projets/
+    ├── procedural/
+    │   ├── iteration-01/
+    │   └── iteration-02/
+    └── poo/
+        ├── iteration-01/
+        └── iteration-02/
 ```
 
 Ajouter un fichier `.gitignore` si le projet est versionné :
@@ -224,11 +230,12 @@ __pycache__/
 Une fois le chapitre 40 terminé :
 
 ```bash
-python distributeur.py
+python projets/poo/iteration-02/distributeur.py
 ```
 
 Le programme affiche un menu, propose les produits, accepte les pièces et écrit
-les données dans les fichiers JSON.
+les données dans les fichiers JSON. Les autres itérations se lancent de la même
+façon, par exemple `projets/procedural/iteration-01/distributeur.py`.
 
 ## Étape suivante
 

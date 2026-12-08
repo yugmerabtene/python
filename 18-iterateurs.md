@@ -106,10 +106,10 @@ print(list(c))
 []
 ```
 
-## 4. Itérable vs itérateur
+## 4. Itérable et itérateur
 
 ```python
-# Exemple : Itérable vs itérateur.
+# Exemple : itérable et itérateur.
 liste = [1, 2, 3]
 print(iter(liste) is liste)
 

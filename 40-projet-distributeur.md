@@ -1,4 +1,4 @@
-# Chapitre 40 — Projet : distributeur de snacks et de café
+# Chapitre 40 — Lab : distributeur orienté objet
 
 ## Objectif
 
@@ -10,41 +10,137 @@ Construire une application en ligne de commande qui :
 - rend la monnaie avec les pièces disponibles ;
 - enregistre le stock et les ventes dans des fichiers JSON.
 
-Le code complet et commenté se trouve dans le dossier [`projet/`](projet/). Ce
-chapitre explique les décisions et les points délicats.
+Ce chapitre contient l'énoncé du lab orienté objet, puis une correction
+commentée. La correction complète se trouve dans :
 
-## Deux versions
+- `projets/poo/iteration-01/distributeur.py` pour la version sans persistance ;
+- `projets/poo/iteration-02/distributeur.py` pour la version avec JSON.
 
-Le dossier contient deux programmes qui répondent au même cahier des charges :
+Le lab procédural correspondant se trouve dans
+[`29b-lab-distributeur-procedural.md`](29b-lab-distributeur-procedural.md). Il se
+fait avant le cours sur les classes.
 
-| Fichier | Style | Données |
-|---------|-------|---------|
-| `distributeur_procedural.py` | fonctions et dictionnaires | en mémoire, perdues à la fermeture |
-| `distributeur.py` | classes | fichiers JSON, conservées entre deux lancements |
+## Énoncé du lab
 
-La version procédurale est la plus directe : un dictionnaire `etat` regroupe le
-catalogue, le stock de pièces, le crédit et les ventes ; des fonctions le
-modifient. Elle ne contient ni classe ni `import json`.
+### Itération 1 — orienté objet sans persistance
 
-La version JSON ajoute la persistance et range les opérations dans une classe
-`Distributeur`. Les deux versions partagent la même fonction de calcul de rendu
-et les mêmes règles d'achat.
+Écrire un programme complet avec des classes, mais sans fichier. Toutes les
+données restent en mémoire et repartent de zéro à chaque lancement.
 
-## 1. Structure
+Créer une classe `Produit` avec :
+
+- `identifiant`, `nom`, `prix` en centimes et `stock` ;
+- une propriété `disponible` qui vaut `True` si le stock est supérieur à zéro ;
+- une méthode `__str__` qui affiche une ligne lisible du catalogue.
+
+Créer une classe `Distributeur` qui contient :
+
+- `produits` : la liste des objets `Produit` ;
+- `stock_pieces` : un dictionnaire `{centimes: nombre}` ;
+- `ventes` : l'historique des achats ;
+- `credit` : la somme insérée dans la transaction en cours ;
+- `pieces_inserees` : le détail des pièces de la transaction en cours.
+
+La classe doit fournir au minimum :
+
+| Méthode | Rôle |
+|---------|------|
+| `afficher_catalogue()` | affiche les produits et leur disponibilité |
+| `afficher_pieces()` | affiche les coupures acceptées et le stock |
+| `trouver_produit(identifiant)` | renvoie un produit ou `None` |
+| `inserer_piece(piece)` | ajoute une pièce au crédit |
+| `stock_avec_insertion()` | simule le stock avec les pièces déjà insérées |
+| `acheter(identifiant)` | effectue un achat et renvoie le rendu |
+| `annuler()` | rend le crédit en cours |
+
+Ajouter aussi les fonctions `formater_pieces`, `calculer_rendu`,
+`demander_entier` et `main`. Le menu est le même que dans le lab procédural :
 
 ```text
-projet/
-├── distributeur.py
-├── distributeur_procedural.py
-├── produits.json
-├── etat.json
-└── README.md
+1. Afficher le catalogue
+2. Insérer une pièce
+3. Acheter un produit
+4. Annuler et récupérer la monnaie
+0. Quitter
 ```
 
-- `produits.json` : catalogue stable de la version JSON.
-- `etat.json` : stock des pièces et historique de la version JSON.
-- `distributeur.py` : logique et interface de la version JSON.
-- `distributeur_procedural.py` : même logique avec des fonctions, sans JSON.
+Contraintes :
+
+- les montants restent des entiers en centimes ;
+- le calcul du rendu se fait avant toute modification du stock ;
+- un achat refusé ne modifie ni le stock ni l'historique ;
+- le programme ne doit pas planter sur une saisie invalide ;
+- aucun `import json`, aucun fichier dans cette itération.
+
+### Itération 2 — orienté objet avec persistance JSON
+
+Ajouter la persistance sans changer l'interface. La machine doit retrouver le
+stock et les ventes après un redémarrage.
+
+Créer deux fichiers dans le dossier de l'itération :
+
+- `produits.json` : catalogue et stock des produits ;
+- `etat.json` : stock des pièces et historique des ventes.
+
+Ajouter à `Produit` :
+
+- `depuis_dict(data)` : construit un produit depuis un dictionnaire JSON ;
+- `vers_dict()` : transforme le produit en dictionnaire pour JSON.
+
+Ajouter à `Distributeur` :
+
+- un constructeur qui reçoit les chemins `catalogue` et `etat` ;
+- `charger()` : lit les deux fichiers et reconstruit l'état ;
+- `sauvegarder()` : écrit le catalogue et l'état courant.
+
+Construire les chemins avec `Path(__file__).resolve().parent`, pour que le
+programme retrouve ses fichiers même s'il est lancé depuis un autre dossier :
+
+```python
+from pathlib import Path
+
+DOSSIER = Path(__file__).resolve().parent
+CATALOGUE = DOSSIER / "produits.json"
+ETAT = DOSSIER / "etat.json"
+```
+
+Règles de persistance :
+
+- les clés JSON sont des chaînes : convertir les coupures en entiers ;
+- si une coupure manque dans `etat.json`, la créer avec un stock nul ;
+- `sauvegarder()` est appelée après un achat réussi et après une annulation ;
+- le crédit et les pièces insérées ne sont pas sauvegardés ;
+- les ventes sont ajoutées à l'historique avec le produit, le prix, le montant
+  inséré, le rendu et le détail du rendu.
+
+### Tests manuels
+
+1. Insérer 2 €, acheter un café à 1,50 € : le rendu est 0,50 €.
+2. Insérer 1 €, acheter un snack à 2 € : message « il manque 1,00 € ».
+3. Insérer 2 €, puis annuler : le rendu est 2 € et le crédit revient à 0.
+4. Quitter avec du crédit : le programme rend la monnaie avant de sortir.
+5. Saisir `abc` au menu : le programme redemande un entier sans planter.
+6. Itération 2 : acheter un café, quitter, relancer. Le stock a diminué et la
+   vente est toujours dans `etat.json`.
+7. Itération 2 : supprimer `etat.json`, relancer. Le programme recrée un état
+   initial.
+
+## Correction commentée
+
+## 1. Organisation des corrections
+
+```text
+projets/
+├── procedural/
+│   ├── iteration-01/  procédural, données en mémoire
+│   └── iteration-02/  procédural, persistance JSON
+└── poo/
+    ├── iteration-01/  orienté objet, données en mémoire
+    └── iteration-02/  orienté objet, persistance JSON
+```
+
+Chaque dossier contient un `distributeur.py` autonome. Les itérations `02`
+contiennent aussi `produits.json` et `etat.json`.
 
 ## 2. Les montants en centimes
 
@@ -74,6 +170,8 @@ L'identifiant sert à sélectionner un produit. Le stock décrémente à chaque 
 
 ## 4. La classe `Produit`
 
+Version de l'itération 1, sans JSON :
+
 ```python
 # Exemple : La classe Produit.
 class Produit:
@@ -83,25 +181,36 @@ class Produit:
         self.prix = prix
         self.stock = stock
 
-    @classmethod
-    def depuis_dict(cls, data):
-        return cls(data["id"], data["nom"], data["prix"], data["stock"])
-
-    def vers_dict(self):
-        return {
-            "id": self.identifiant,
-            "nom": self.nom,
-            "prix": self.prix,
-            "stock": self.stock,
-        }
-
     @property
     def disponible(self):
         return self.stock > 0
+
+    def __str__(self):
+        etat = "disponible" if self.disponible else "épuisé"
+        return (
+            f"{self.identifiant}. {self.nom:<10} "
+            f"{self.prix / 100:>5.2f} €  ({self.stock} en stock, {etat})"
+        )
 ```
 
-Les méthodes `depuis_dict` et `vers_dict` font le lien avec JSON. La propriété
-`disponible` évite de répéter `stock > 0` partout.
+L'itération 2 ajoute les méthodes de conversion :
+
+```python
+# Exemple : Conversion entre objet et JSON.
+@classmethod
+def depuis_dict(cls, data):
+    return cls(data["id"], data["nom"], data["prix"], data["stock"])
+
+def vers_dict(self):
+    return {
+        "id": self.identifiant,
+        "nom": self.nom,
+        "prix": self.prix,
+        "stock": self.stock,
+    }
+```
+
+La propriété `disponible` évite de répéter `stock > 0` partout.
 
 ## 5. Rendre la monnaie
 
@@ -170,12 +279,36 @@ Le résultat est un dictionnaire `{centimes: nombre}`.
 
 ## 6. La classe `Distributeur`
 
-Elle regroupe l'état et les opérations. L'extrait ci-dessous vient de
-`projet/distributeur.py` ; les constantes `CATALOGUE` et `ETAT` sont définies
-plus haut dans ce fichier.
+### Itération 1 : sans fichier
+
+Le constructeur crée directement le catalogue et le stock :
 
 ```python
-# Exemple : La classe Distributeur.
+# Exemple : Constructeur sans persistance.
+class Distributeur:
+    def __init__(self):
+        self.produits = [
+            Produit(1, "Café", 150, 5),
+            Produit(2, "Snack", 200, 4),
+            Produit(3, "Eau", 100, 6),
+            Produit(4, "Thé", 120, 3),
+        ]
+        self.stock_pieces = {10: 20, 20: 20, 50: 10, 100: 10, 200: 5}
+        self.ventes = []
+        self.credit = 0
+        self.pieces_inserees = {}
+```
+
+### Itération 2 : avec chargement
+
+```python
+from pathlib import Path
+
+# Dans le projet, ces chemins sont construits avec Path(__file__).parent.
+CATALOGUE = Path("produits.json")
+ETAT = Path("etat.json")
+
+# Exemple : Constructeur avec persistance.
 class Distributeur:
     def __init__(self, catalogue=CATALOGUE, etat=ETAT):
         self.catalogue_path = Path(catalogue)
@@ -261,7 +394,8 @@ def acheter(self, identifiant):
 ```
 
 Le rendu est calculé avec le stock **plus** les pièces insérées, car ces pièces
-vont entrer dans la machine. Si le rendu échoue, rien n'est modifié.
+vont entrer dans la machine. Si le rendu échoue, rien n'est modifié. Dans
+l'itération 1, la ligne `self.sauvegarder()` n'existe pas.
 
 ### Annulation
 
@@ -277,7 +411,8 @@ def annuler(self):
 ```
 
 Comme les pièces insérées s'additionnent exactement au crédit, l'annulation peut
-toujours rendre la somme.
+toujours rendre la somme. L'itération 2 appelle `sauvegarder()` après avoir remis
+le crédit à zéro.
 
 ## 7. Sauvegarde
 
@@ -326,7 +461,7 @@ def main():
 Les erreurs métier sont attrapées :
 
 ```python
-# Exemple : Le menu.
+# Exemple : Gestion des erreurs.
 try:
     ...
 except (ValueError, RuntimeError) as erreur:
@@ -337,41 +472,33 @@ Le programme redemande au lieu de s'arrêter.
 
 ## 9. Lancer le projet
 
-### Version avec JSON
-
-Dans VSCode, ouvrir le dossier `projet`, ouvrir `distributeur.py`, puis exécuter.
-Dans un terminal :
+### Version orientée objet avec JSON
 
 ```bash
-cd projet
-python3 distributeur.py
+python3 projets/poo/iteration-02/distributeur.py
 ```
 
 Sous Windows :
 
 ```bat
-cd projet
-python distributeur.py
+python projets\poo\iteration-02\distributeur.py
 ```
 
-### Version procédurale sans JSON
-
-Ouvrir `distributeur_procedural.py` dans VSCode, ou lancer :
+### Version orientée objet sans JSON
 
 ```bash
-cd projet
-python3 distributeur_procedural.py
+python3 projets/poo/iteration-01/distributeur.py
 ```
 
 Sous Windows :
 
 ```bat
-cd projet
-python distributeur_procedural.py
+python projets\poo\iteration-01\distributeur.py
 ```
 
-Les deux programmes affichent le même menu. La version procédurale ne lit et
-n'écrit aucun fichier : le stock et les ventes sont perdus à la fermeture.
+Dans VSCode, ouvrir le `distributeur.py` de l'itération voulue, choisir
+l'interpréteur avec `Python: Select Interpreter`, puis exécuter avec le bouton
+d'exécution ou `Ctrl+F5`.
 
 ## 10. Scénarios de test
 
@@ -425,20 +552,15 @@ Le programme rend automatiquement le crédit restant avant de quitter.
 6. Gérer les entrées invalides avec `try` / `except`.
 7. Vérifier le stock du produit avant l'achat.
 
-## 12. Version procédurale sans JSON
+## 12. Lien avec le lab procédural
 
-La version `distributeur_procedural.py` suit le même algorithme, mais elle
-remplace les objets par un dictionnaire `etat` et des fonctions. `creer_etat`
-regroupe le catalogue, le stock de pièces, les ventes, le crédit et les pièces
-insérées. `inserer_piece`, `acheter` et `annuler` prennent ce dictionnaire en
-paramètre et le modifient.
+Le lab procédural construit le même programme avec un dictionnaire `etat` et des
+fonctions, sans classe. Les deux versions partagent `calculer_rendu`,
+`formater_pieces` et `demander_entier`.
 
-Les fonctions `calculer_rendu`, `formater_pieces` et `demander_entier` sont
-identiques dans les deux versions. Seule l'organisation change : dictionnaire
-d'état et fonctions d'un côté, classe `Distributeur` de l'autre.
-
-Cette version ne sauvegarde rien. Elle est utile pour comprendre le rôle des
-fonctions et des structures de données avant d'ajouter la persistance.
+Après le lab procédural, l'itération 1 de ce lab montre ce que les classes
+apportent : les données et les opérations sont regroupées dans `Produit` et
+`Distributeur`. L'itération 2 ajoute la persistance JSON.
 
 ## 13. Extensions
 
@@ -456,8 +578,8 @@ un autre projet : une API de tâches, puis MongoDB.
 
 - Un projet complet combine structures de données, fonctions, classes, fichiers
   et validation.
-- Le même projet peut être écrit en procédural sans JSON, ou en objets avec
-  persistance JSON.
+- Le même projet peut être écrit en procédural ou en objet, avec ou sans
+  persistance.
 - Les entiers en centimes évitent les erreurs d'arrondi.
 - Le rendu de monnaie avec stock limité demande un algorithme, pas une simple
   boucle gloutonne.

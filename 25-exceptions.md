@@ -360,7 +360,7 @@ except ValueError:
 
 ## 16. Pièges
 
-1. `except` nu masque les bugs.
+1. `except` nu masque les erreurs.
 2. `except` trop large autour de beaucoup de code.
 3. Oublier `raise` pour propager.
 4. Utiliser les exceptions pour un flux normal.

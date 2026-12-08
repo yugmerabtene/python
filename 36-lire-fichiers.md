@@ -309,8 +309,9 @@ Au démarrage, le programme lit le catalogue du projet.
 import json
 from pathlib import Path
 
-# Depuis la racine du cours, le catalogue est dans projet/produits.json.
-with Path("projet/produits.json").open(encoding="utf-8") as fichier:
+# Depuis la racine du cours, le catalogue est dans
+# projets/poo/iteration-02/produits.json.
+with Path("projets/poo/iteration-02/produits.json").open(encoding="utf-8") as fichier:
     produits = json.load(fichier)
 
 # Le catalogue contient une liste de produits.
@@ -323,8 +324,8 @@ print(len(produits))
 4
 ```
 
-Si vous lancez le script depuis le dossier `projet/`, utilisez simplement
-`produits.json`.
+Si vous lancez le script depuis le dossier `projets/poo/iteration-02`, utilisez
+simplement `produits.json`.
 
 ## Points clés
 
