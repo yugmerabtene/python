@@ -12,6 +12,7 @@
 ## 1. Le module `datetime`
 
 ```python
+# Exemple : Le module datetime.
 from datetime import date, datetime, time, timedelta
 
 d = date(2026, 1, 15)
@@ -37,6 +38,7 @@ confusion, importez explicitement les noms.
 ## 2. Date du jour
 
 ```python
+# Exemple : Date du jour.
 from datetime import date, datetime
 
 print(date.today())
@@ -48,6 +50,7 @@ La sortie dépend du moment de l'exécution.
 ## 3. Composants
 
 ```python
+# Exemple : Composants.
 from datetime import datetime
 
 dt = datetime(2026, 1, 15, 10, 30, 45)
@@ -81,6 +84,7 @@ pour lundi et 7 pour dimanche.
 ## 4. Durées avec `timedelta`
 
 ```python
+# Exemple : Durées avec timedelta.
 from datetime import date, timedelta
 
 d = date(2026, 1, 1)
@@ -104,6 +108,7 @@ print(plus_tard - d)
 `minutes`, `hours` et `weeks`.
 
 ```python
+# Exemple : Durées avec timedelta.
 from datetime import timedelta
 
 delta = timedelta(days=2, hours=3, minutes=30)
@@ -121,6 +126,7 @@ print(delta.total_seconds())
 ## 5. Formater avec `strftime`
 
 ```python
+# Exemple : Formater avec strftime.
 from datetime import datetime
 
 dt = datetime(2026, 1, 15, 10, 30)
@@ -159,6 +165,7 @@ Directives courantes :
 ## 6. Analyser avec `strptime`
 
 ```python
+# Exemple : Analyser avec strptime.
 from datetime import datetime
 
 dt = datetime.strptime("15/01/2026", "%d/%m/%Y")
@@ -176,6 +183,7 @@ print(dt.date())
 Une chaîne qui ne correspond pas au format lève `ValueError`.
 
 ```python
+# Exemple : Analyser avec strptime.
 datetime.strptime("2026-15-01", "%d/%m/%Y")
 ```
 
@@ -186,6 +194,7 @@ ValueError: time data '2026-15-01' does not match format '%d/%m/%Y'
 ## 7. ISO 8601
 
 ```python
+# Exemple : ISO 8601.
 from datetime import datetime
 
 dt = datetime(2026, 1, 15, 10, 30)
@@ -205,6 +214,7 @@ Le format ISO est le format d'échange recommandé entre applications.
 ## 8. Horodatage (timestamp)
 
 ```python
+# Exemple : Horodatage (timestamp).
 from datetime import datetime, timezone
 
 epoch = datetime(1970, 1, 1, tzinfo=timezone.utc)
@@ -222,6 +232,7 @@ L'horodatage est le nombre de secondes écoulées depuis le 1er janvier 1970 UTC
 Pour convertir un timestamp en date :
 
 ```python
+# Exemple : Horodatage (timestamp).
 from datetime import datetime, timezone
 
 print(datetime.fromtimestamp(0, tz=timezone.utc))
@@ -239,6 +250,7 @@ print(datetime.fromtimestamp(0, tz=timezone.utc))
 - Une date **consciente** possède un `tzinfo`.
 
 ```python
+# Exemple : Dates naïves et conscientes du fuseau.
 from datetime import datetime, timezone, timedelta
 
 naive = datetime(2026, 1, 15, 10, 30)
@@ -258,6 +270,7 @@ UTC
 Comparer ou soustraire une date naïve et une date consciente lève `TypeError` :
 
 ```python
+# Exemple : Dates naïves et conscientes du fuseau.
 aware - naive
 ```
 
@@ -273,6 +286,7 @@ Règle : stockez et échangez en UTC, convertissez à l'affichage.
 d'été, utilisez `zoneinfo` (Python 3.9+) :
 
 ```python
+# Exemple : Fuseaux horaires.
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -293,6 +307,7 @@ Le décalage dépend de la date (heure d'été ou d'hiver).
 ## 11. Conversions UTC / local
 
 ```python
+# Exemple : Conversions UTC / local.
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 

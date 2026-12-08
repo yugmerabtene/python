@@ -12,6 +12,7 @@
 ## 1. Créer une chaîne
 
 ```python
+# Exemple : Créer une chaîne.
 a = "bonjour"
 b = 'bonjour'
 c = "l'apostrophe"
@@ -32,6 +33,7 @@ pour éviter d'échapper.
 Chaîne multiligne :
 
 ```python
+# Exemple : Créer une chaîne.
 texte = """ligne 1
 ligne 2"""
 print(texte)
@@ -49,6 +51,7 @@ ligne 2
 Une chaîne ne peut pas être modifiée après création :
 
 ```python
+# Exemple : Immuabilité.
 s = "abc"
 s[0] = "X"
 ```
@@ -69,6 +72,7 @@ print(t)   # Xbc
 ## 3. Indexation
 
 ```python
+# Exemple : Indexation.
 s = "Python"
 print(s[0])
 print(s[5])
@@ -92,6 +96,7 @@ Un indice hors bornes lève `IndexError`.
 Syntaxe : `sequence[début:fin:pas]`, avec `fin` exclue.
 
 ```python
+# Exemple : Slicing.
 s = "abcdef"
 print(s[1:4])
 print(s[:3])
@@ -115,6 +120,7 @@ fedcba
 Le slicing ne lève pas d'`IndexError` hors bornes :
 
 ```python
+# Exemple : Slicing.
 print(s[10:20])
 ```
 
@@ -128,6 +134,7 @@ print(s[10:20])
 ## 5. Concaténation et répétition
 
 ```python
+# Exemple : Concaténation et répétition.
 print("a" + "b")
 print("ab" * 3)
 ```
@@ -142,6 +149,7 @@ ababab
 Concaténation implicite de littéraux adjacents :
 
 ```python
+# Exemple : Concaténation et répétition.
 print("bon" "jour")
 ```
 
@@ -154,6 +162,7 @@ bonjour
 Attention, cela ne fonctionne pas avec des variables :
 
 ```python
+# Exemple : Concaténation et répétition.
 a = "bon"
 b = "jour"
 print(a b)
@@ -166,6 +175,7 @@ SyntaxError: invalid syntax
 ## 6. Appartenance
 
 ```python
+# Exemple : Appartenance.
 print("n" in "Python")
 print("z" in "Python")
 print("th" not in "Python")
@@ -191,6 +201,7 @@ False
 | `\u00e9` | caractère Unicode (é) |
 
 ```python
+# Exemple : Séquences d'échappement.
 print("ligne 1\nligne 2")
 print("a\tb")
 print("chemin : C:\\dossier")
@@ -213,6 +224,7 @@ Sous Windows, `"C:\nouveau"` contient `\n` et produit un saut de ligne. On
 préfixe avec `r` pour désactiver les échappements :
 
 ```python
+# Exemple : Chaînes brutes.
 print("C:\nouveau")
 print(r"C:\nouveau")
 ```
@@ -230,6 +242,7 @@ Une chaîne brute ne peut pas se terminer par un antislash isolé.
 ## 9. Méthodes de casse
 
 ```python
+# Exemple : Méthodes de casse.
 s = "Hello World"
 print(s.upper())
 print(s.lower())
@@ -254,6 +267,7 @@ strasse
 ## 10. Suppression d'espaces
 
 ```python
+# Exemple : Suppression d'espaces.
 print("  bonjour  ".strip())
 print("  bonjour  ".lstrip())
 print("  bonjour  ".rstrip())
@@ -273,6 +287,7 @@ Les espaces à droite de `bonjour` sont conservés par `lstrip` (ligne 2), et ce
 ## 11. Remplacement
 
 ```python
+# Exemple : Remplacement.
 print("a-b-c".replace("-", "_"))
 print("aaa".replace("a", "b", 2))
 ```
@@ -287,6 +302,7 @@ bba
 ## 12. Découper et joindre
 
 ```python
+# Exemple : Découper et joindre.
 print("a,b,c".split(","))
 print("a b  c".split())
 print("ligne1\nligne2".splitlines())
@@ -308,6 +324,7 @@ multiples. `join()` est l'inverse de `split()`.
 ## 13. Recherche
 
 ```python
+# Exemple : Recherche.
 s = "banana"
 print(s.find("na"))
 print(s.rfind("na"))
@@ -327,6 +344,7 @@ print(s.count("a"))
 `find()` renvoie `-1` si absent. `index()` lève `ValueError` à la place :
 
 ```python
+# Exemple : Recherche.
 s.index("z")
 ```
 
@@ -337,6 +355,7 @@ ValueError: substring not found
 ## 14. Tests de contenu
 
 ```python
+# Exemple : Tests de contenu.
 print("abc".isalpha())
 print("123".isdigit())
 print("a1".isalnum())
@@ -361,6 +380,7 @@ True
 ## 15. Alignement et remplissage
 
 ```python
+# Exemple : Alignement et remplissage.
 print("abc".center(7, "-"))
 print("abc".ljust(6, "."))
 print("abc".rjust(6, "."))
@@ -383,6 +403,7 @@ abc...
 Les chaînes se comparent caractère par caractère selon leur code Unicode :
 
 ```python
+# Exemple : Comparaison.
 print("abc" < "abd")
 print("Z" < "a")
 print("10" < "9")
@@ -401,6 +422,7 @@ True
 ## 17. Unicode, encodage, décodage
 
 ```python
+# Exemple : Unicode, encodage, décodage.
 s = "café"
 print(len(s))
 print(len(s.encode("utf-8")))
@@ -422,6 +444,7 @@ café
 `ord()` et `chr()` :
 
 ```python
+# Exemple : Unicode, encodage, décodage.
 print(ord("A"))
 print(chr(97))
 ```
@@ -436,6 +459,7 @@ a
 ## 18. Formatage rapide (aperçu)
 
 ```python
+# Exemple : Formatage rapide (aperçu).
 nom = "Alice"
 age = 30
 print(f"{nom} a {age} ans")

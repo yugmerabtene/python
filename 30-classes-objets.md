@@ -13,6 +13,7 @@
 ## 1. Définir une classe
 
 ```python
+# Exemple : Définir une classe.
 class Chien:
     def __init__(self, nom, age):
         self.nom = nom
@@ -28,6 +29,7 @@ l'objet en cours.
 ## 2. Créer un objet
 
 ```python
+# Exemple : Créer un objet.
 rex = Chien("Rex", 3)
 print(rex.nom)
 print(rex.age)
@@ -45,6 +47,7 @@ Rex dit wouf
 Chaque objet possède ses propres attributs.
 
 ```python
+# Exemple : Créer un objet.
 a = Chien("Rex", 3)
 b = Chien("Milo", 5)
 print(a.nom, b.nom)
@@ -64,6 +67,7 @@ False
 automatiquement.
 
 ```python
+# Exemple : self.
 class Compteur:
     def __init__(self):
         self.valeur = 0
@@ -92,6 +96,7 @@ Le nom `self` est une convention. Gardez-la.
 Ils sont créés dans `__init__` (ou plus tard) et appartiennent à l'objet.
 
 ```python
+# Exemple : Attributs d'instance.
 class Produit:
     def __init__(self, nom, prix):
         self.nom = nom
@@ -116,6 +121,7 @@ Créer des attributs hors `__init__` est possible mais nuit à la lisibilité.
 Ils sont partagés par toutes les instances.
 
 ```python
+# Exemple : Attributs de classe.
 class Chien:
     espece = "Canis familiaris"
 
@@ -141,6 +147,7 @@ Canis familiaris
 Attention : affecter via une instance crée un attribut d'instance.
 
 ```python
+# Exemple : Attributs de classe.
 rex.espece = "Autre"
 print(rex.espece)
 print(milo.espece)
@@ -160,6 +167,7 @@ Pour modifier l'attribut partagé, passez par la classe : `Chien.espece = ...`.
 ## 6. Compteur partagé
 
 ```python
+# Exemple : Compteur partagé.
 class Compteur:
     total = 0
 
@@ -184,6 +192,7 @@ print(Compteur.total)
 - `__repr__` : représentation technique, idéalement reconstructible.
 
 ```python
+# Exemple : __str__ et __repr__.
 class Produit:
     def __init__(self, nom, prix):
         self.nom = nom
@@ -214,6 +223,7 @@ adresse mémoire.
 ## 8. `type` et `isinstance`
 
 ```python
+# Exemple : type et isinstance.
 p = Produit("Café", 1.5)
 print(type(p))
 print(isinstance(p, Produit))
@@ -231,6 +241,7 @@ Préférez `isinstance` à `type(...) == ...` : il gère l'héritage.
 ## 9. Documentation
 
 ```python
+# Exemple : Documentation.
 class Produit:
     """Représente un produit vendu par le distributeur."""
 
@@ -246,6 +257,7 @@ définition évite de l'oublier.
 ## 10. Plusieurs objets, même classe
 
 ```python
+# Exemple : Plusieurs objets, même classe.
 produits = [
     Produit("Café", 1.50),
     Produit("Snack", 2.00),
@@ -279,6 +291,7 @@ class Panier:
 Corrigez en initialisant dans `__init__` :
 
 ```python
+# Exemple : Pièges.
 class Panier:
     def __init__(self):
         self.articles = []

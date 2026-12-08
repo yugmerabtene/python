@@ -1,9 +1,14 @@
 # Projet — Distributeur de snacks et de café
 
-Ce projet conclut le cours Python. Il rassemble les notions vues dans les
-chapitres : variables, dictionnaires, boucles, fonctions, exceptions, classes,
-fichiers et JSON. Le fichier `distributeur.py` est commenté pour expliquer le
-calcul de rendu, la gestion du stock et le cycle d'un achat.
+Ce projet conclut le cours Python. Il existe en deux versions :
+
+- `distributeur.py` : version avec base JSON, orientée objet, qui conserve le
+  stock et les ventes entre deux lancements ;
+- `distributeur_procedural.py` : version sans JSON, procédurale, qui garde
+  toutes les données en mémoire et repart de zéro à chaque lancement.
+
+Les deux fichiers sont commentés pour expliquer le calcul de rendu, la gestion
+du stock et le cycle d'un achat.
 
 ## Règles de fonctionnement
 
@@ -13,20 +18,35 @@ calcul de rendu, la gestion du stock et le cycle d'un achat.
 - L'utilisateur insère des pièces, puis choisit un produit.
 - La machine rend la monnaie avec les pièces réellement disponibles.
 - Si le rendu est impossible, l'achat est refusé et le crédit est conservé.
-- Le stock des produits et des pièces est enregistré dans `etat.json`.
-- Chaque vente est ajoutée à l'historique.
+- La version JSON enregistre le stock des produits et des pièces dans
+  `etat.json`, et ajoute chaque vente à l'historique.
+- La version procédurale applique les mêmes règles, mais sans fichier : les
+  données disparaissent quand le programme se termine.
 
 ## Fichiers
 
 | Fichier | Rôle |
 |---------|------|
-| `distributeur.py` | programme principal |
-| `produits.json` | catalogue des produits |
-| `etat.json` | stock des pièces et historique des ventes |
+| `distributeur.py` | version JSON, orientée objet |
+| `distributeur_procedural.py` | version sans JSON, procédurale |
+| `produits.json` | catalogue utilisé par la version JSON |
+| `etat.json` | stock des pièces et ventes de la version JSON |
+
+## Choisir entre les deux versions
+
+La version procédurale est plus courte : elle montre comment organiser le même
+programme avec des fonctions et des dictionnaires, sans classes ni fichiers.
+Elle est pratique pour réviser les fonctions, les boucles et les exceptions.
+
+La version JSON montre la suite : des classes, la lecture et l'écriture de
+fichiers, et la persistance des données. C'est celle qui se rapproche d'une
+véritable application.
 
 ## Lancer le programme
 
-### Dans VSCode
+### Version avec JSON
+
+Dans VSCode :
 
 1. Ouvrir le dossier `projet`.
 2. Ouvrir `distributeur.py`.
@@ -34,7 +54,7 @@ calcul de rendu, la gestion du stock et le cycle d'un achat.
 4. Cliquer sur le bouton d'exécution ou utiliser `Ctrl+F5`.
 5. Le terminal intégré affiche le menu.
 
-### Dans un terminal
+Dans un terminal :
 
 ```bash
 cd projet
@@ -46,6 +66,23 @@ Sous Windows :
 ```bat
 cd projet
 python distributeur.py
+```
+
+### Version procédurale sans JSON
+
+Dans VSCode, ouvrir `distributeur_procedural.py`, puis l'exécuter de la même
+façon. Dans un terminal :
+
+```bash
+cd projet
+python3 distributeur_procedural.py
+```
+
+Sous Windows :
+
+```bat
+cd projet
+python distributeur_procedural.py
 ```
 
 ## Utilisation
@@ -62,7 +99,10 @@ Exemple : insérer 2 €, acheter un café à 1,50 €, la machine rend 0,50 €
 
 ## Réinitialiser les données
 
-Pour repartir d'un état propre, remplacez `etat.json` par :
+La version procédurale repart automatiquement de zéro à chaque lancement : elle
+n'a rien à réinitialiser.
+
+Pour la version JSON, remplacez `etat.json` par :
 
 ```json
 {
@@ -77,8 +117,10 @@ Pour repartir d'un état propre, remplacez `etat.json` par :
 }
 ```
 
-Le catalogue se modifie directement dans `produits.json`. Chaque produit possède
-un `id`, un `nom`, un `prix` en centimes et un `stock`.
+Dans la version JSON, le catalogue se modifie directement dans `produits.json`.
+Chaque produit possède un `id`, un `nom`, un `prix` en centimes et un `stock`.
+Dans la version procédurale, le catalogue est créé par la fonction
+`creer_catalogue()`.
 
 ## Vérifier le rendu de monnaie
 

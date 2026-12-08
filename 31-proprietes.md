@@ -14,6 +14,7 @@
 Un attribut public peut recevoir n'importe quelle valeur.
 
 ```python
+# Exemple : Le problème.
 class Produit:
     def __init__(self, prix):
         self.prix = prix
@@ -36,6 +37,7 @@ l'écriture sans changer l'interface (`p.prix` reste un attribut).
 ## 2. Première approche : getter / setter
 
 ```python
+# Exemple : Première approche : getter / setter.
 class Produit:
     def __init__(self, prix):
         self.set_prix(prix)
@@ -54,6 +56,7 @@ Le préfixe `_` signale un attribut interne par convention.
 ## 3. `@property`
 
 ```python
+# Exemple : @property.
 class Produit:
     def __init__(self, prix):
         self.prix = prix
@@ -82,6 +85,7 @@ print(p.prix)
 L'affectation passe par le setter :
 
 ```python
+# Exemple : @property.
 p.prix = 2.00
 print(p.prix)
 ```
@@ -93,6 +97,7 @@ print(p.prix)
 ```
 
 ```python
+# Exemple : @property.
 p.prix = -1
 ```
 
@@ -105,6 +110,7 @@ ValueError: prix négatif
 Fournir seulement le getter rend l'attribut non modifiable.
 
 ```python
+# Exemple : Attribut en lecture seule.
 class Cercle:
     def __init__(self, rayon):
         self._rayon = rayon
@@ -135,6 +141,7 @@ Tenter `c.rayon = 5` lève `AttributeError`.
 `aire` n'est pas stockée : elle est recalculée à chaque accès.
 
 ```python
+# Exemple : Propriété calculée.
 class Rectangle:
     def __init__(self, largeur, hauteur):
         self.largeur = largeur
@@ -163,6 +170,7 @@ La valeur reste cohérente après modification.
 ## 6. Deleter
 
 ```python
+# Exemple : Deleter.
 class Produit:
     def __init__(self, prix):
         self._prix = prix
@@ -187,6 +195,7 @@ Le deleter est rarement nécessaire. Il sert quand la suppression a un sens mét
 ## 7. Validation croisée
 
 ```python
+# Exemple : Validation croisée.
 class Plage:
     def __init__(self, debut, fin):
         self.debut = debut
@@ -232,6 +241,7 @@ Une propriété s'exécute à chaque accès. Si le calcul est coûteux et le ré
 stable, calculez-le une fois et mettez-le en cache.
 
 ```python
+# Exemple : @property et performance.
 from functools import cached_property
 
 

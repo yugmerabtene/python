@@ -23,6 +23,7 @@ conventions :
 ## 2. Attribut protégé `_`
 
 ```python
+# Exemple : Attribut protégé _.
 class Compte:
     def __init__(self, solde):
         self._solde = solde
@@ -44,6 +45,7 @@ pas une protection technique.
 ## 3. Attribut privé `__`
 
 ```python
+# Exemple : Attribut privé __.
 class Compte:
     def __init__(self, solde):
         self.__solde = solde
@@ -65,6 +67,7 @@ print(c.consulter())
 L'attribut `__solde` est renommé en `_Compte__solde`. L'accès direct échoue :
 
 ```python
+# Exemple : Attribut privé __.
 print(c.__solde)
 ```
 
@@ -75,6 +78,7 @@ AttributeError: 'Compte' object has no attribute '__solde'
 On peut néanmoins y accéder avec le nom renommé :
 
 ```python
+# Exemple : Attribut privé __.
 print(c._Compte__solde)
 ```
 
@@ -91,6 +95,7 @@ Le *name mangling* évite les collisions accidentelles, pas les accès malveilla
 Surtout pour éviter qu'une sous-classe écrase un attribut interne par accident.
 
 ```python
+# Exemple : Pourquoi __.
 class Base:
     def __init__(self):
         self.__valeur = 1
@@ -128,6 +133,7 @@ confondent pas.
 La vraie encapsulation passe par une interface contrôlée.
 
 ```python
+# Exemple : Encapsulation avec propriétés.
 class Compte:
     def __init__(self, solde):
         self.solde = solde
@@ -154,6 +160,7 @@ print(c.solde)
 ```
 
 ```python
+# Exemple : Encapsulation avec propriétés.
 c.solde = -10
 ```
 
@@ -169,6 +176,7 @@ Par défaut, un objet possède un dictionnaire `__dict__` pour ses attributs.
 `__slots__` limite les attributs autorisés et réduit la mémoire.
 
 ```python
+# Exemple : __slots__.
 class Point:
     __slots__ = ("x", "y")
 
@@ -190,6 +198,7 @@ print(p.x, p.y)
 Ajouter un attribut non déclaré échoue :
 
 ```python
+# Exemple : __slots__.
 p.z = 3
 ```
 
@@ -205,6 +214,7 @@ AttributeError: 'Point' object has no attribute 'z'
 Une classe peut être définie dans le corps d'une autre.
 
 ```python
+# Exemple : Classes internes.
 class Machine:
     class Produit:
         def __init__(self, nom):
@@ -228,6 +238,7 @@ On y accède par `Machine.Produit`. La classe interne n'a pas d'accès automatiq
 à l'instance externe : il faut passer une référence.
 
 ```python
+# Exemple : Classes internes.
 class Machine:
     class Produit:
         def __init__(self, nom):
@@ -253,6 +264,7 @@ utilisez pas pour masquer une complexité inutile.
 ## 8. Constantes de classe
 
 ```python
+# Exemple : Constantes de classe.
 class Distributeur:
     PIECES = (10, 20, 50, 100, 200)
 
@@ -287,6 +299,7 @@ modifications accidentelles.
 ## 10. Exposition d'une collection
 
 ```python
+# Exemple : Exposition d'une collection.
 class Panier:
     def __init__(self):
         self._articles = []

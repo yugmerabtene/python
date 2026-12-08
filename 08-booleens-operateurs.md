@@ -14,6 +14,7 @@
 Deux valeurs : `True` et `False`.
 
 ```python
+# Exemple : Les booléens.
 actif = True
 inactif = False
 print(type(actif))
@@ -40,6 +41,7 @@ Toute valeur peut être testée dans un contexte booléen. Sont **fausses** :
 Tout le reste est vrai, y compris `"0"`, `"False"` et `[0]`.
 
 ```python
+# Exemple : Véracité des valeurs.
 valeurs = [0, 1, "", "0", [], [0], None, "False"]
 for v in valeurs:
     print(repr(v), bool(v))
@@ -63,6 +65,7 @@ None False
 `and` et `or` renvoient un **opérande**, pas forcément un booléen :
 
 ```python
+# Exemple : Opérateurs logiques and, or, not.
 print(0 or "défaut")
 print("a" and "b")
 print([] and "jamais")
@@ -89,6 +92,7 @@ Règles :
 `and` et `or` n'évaluent le second opérande que si nécessaire :
 
 ```python
+# Exemple : Évaluation paresseuse (court-circuit).
 def couteux():
     print("évalué")
     return True
@@ -111,6 +115,7 @@ True
 C'est utilisé pour les valeurs par défaut :
 
 ```python
+# Exemple : Évaluation paresseuse (court-circuit).
 nom = ""
 affiche = nom or "inconnu"
 print(affiche)
@@ -127,6 +132,7 @@ Attention : `nom or "inconnu"` remplace aussi `"0"` ? Non, `"0"` est vrai.
 ## 5. `all()` et `any()`
 
 ```python
+# Exemple : all() et any().
 print(all([True, True, False]))
 print(all([]))
 print(any([False, False, True]))
@@ -147,6 +153,7 @@ False
 ## 6. Opérateurs de comparaison
 
 ```python
+# Exemple : Opérateurs de comparaison.
 print(3 == 3)
 print(3 != 4)
 print(3 > 2)
@@ -169,6 +176,7 @@ True
 Chaînage :
 
 ```python
+# Exemple : Opérateurs de comparaison.
 x = 5
 print(0 < x < 10)
 ```
@@ -184,6 +192,7 @@ Cela équivaut à `0 < x and x < 10`, mais `x` n'est évalué qu'une fois.
 ## 7. Opérateurs arithmétiques
 
 ```python
+# Exemple : Opérateurs arithmétiques.
 print(7 + 2)
 print(7 - 2)
 print(7 * 2)
@@ -208,6 +217,7 @@ print(7 ** 2)
 ## 8. Opérateurs d'affectation
 
 ```python
+# Exemple : Opérateurs d'affectation.
 x = 10
 x += 5
 print(x)
@@ -232,6 +242,7 @@ Opérateur morse `:=` (walrus, Python 3.8+) : affecte et renvoie la valeur dans
 une expression.
 
 ```python
+# Exemple : Opérateurs d'affectation.
 if (n := 10) > 5:
     print(n)
 ```
@@ -245,6 +256,7 @@ if (n := 10) > 5:
 ## 9. Opérateur ternaire
 
 ```python
+# Exemple : Opérateur ternaire.
 n = 7
 print("pair" if n % 2 == 0 else "impair")
 ```
@@ -260,6 +272,7 @@ Forme générale : `valeur_si_vrai if condition else valeur_si_faux`.
 ## 10. Identité : `is`, `is not`
 
 ```python
+# Exemple : Identité : is, is not.
 a = [1, 2]
 b = [1, 2]
 print(a == b)
@@ -294,6 +307,7 @@ print(a is b)   # résultat non garanti
 ## 11. Appartenance : `in`, `not in`
 
 ```python
+# Exemple : Appartenance : in, not in.
 print("a" in "chat")
 print(2 in [1, 2, 3])
 print("k" in {"k": 1})
@@ -368,6 +382,7 @@ Du plus prioritaire au moins prioritaire (extrait) :
 14. affectations (`=`, `+=`, `:=`, ...)
 
 ```python
+# Exemple : Précédence des opérateurs.
 print(2 + 3 * 4)
 print((2 + 3) * 4)
 print(not True == False)

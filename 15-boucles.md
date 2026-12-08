@@ -14,6 +14,7 @@
 `while` répète tant que la condition est vraie.
 
 ```python
+# Exemple : La boucle while.
 compteur = 0
 while compteur < 3:
     print(compteur)
@@ -34,6 +35,7 @@ Oublier d'incrémenter `compteur` crée une boucle infinie. Interrompez avec
 ## 2. `break` et `continue`
 
 ```python
+# Exemple : break et continue.
 for n in range(10):
     if n == 3:
         continue
@@ -60,6 +62,7 @@ for n in range(10):
 Le `else` s'exécute si la boucle se termine **sans** `break`.
 
 ```python
+# Exemple : Clause else d'une boucle.
 nombres = [1, 3, 5]
 
 for n in nombres:
@@ -84,6 +87,7 @@ Avec une liste contenant un pair, le `else` ne s'exécute pas.
 fichier, générateur, `range`.
 
 ```python
+# Exemple : La boucle for.
 for lettre in "abc":
     print(lettre)
 
@@ -106,6 +110,7 @@ kiwi
 `range(début, fin, pas)` génère une séquence de nombres, `fin` exclue.
 
 ```python
+# Exemple : range().
 print(list(range(3)))
 print(list(range(2, 10, 3)))
 print(list(range(5, 0, -2)))
@@ -122,6 +127,7 @@ print(list(range(5, 0, -2)))
 `range` est paresseux : il ne crée pas la liste en mémoire.
 
 ```python
+# Exemple : range().
 grand = range(1_000_000_000)
 print(len(grand))
 ```
@@ -135,6 +141,7 @@ print(len(grand))
 ## 6. Parcourir un dictionnaire
 
 ```python
+# Exemple : Parcourir un dictionnaire.
 d = {"a": 1, "b": 2}
 
 for cle in d:
@@ -158,6 +165,7 @@ b 2
 Pour obtenir l'indice et la valeur :
 
 ```python
+# Exemple : enumerate().
 fruits = ["pomme", "kiwi"]
 
 for i, fruit in enumerate(fruits):
@@ -183,6 +191,7 @@ for i, fruit in enumerate(fruits, start=1):
 Parcourir plusieurs itérables en parallèle :
 
 ```python
+# Exemple : zip().
 noms = ["Alice", "Bob"]
 ages = [30, 25]
 
@@ -203,6 +212,7 @@ Bob 25
 ## 9. `reversed()` et `sorted()`
 
 ```python
+# Exemple : reversed() et sorted().
 for x in reversed([1, 2, 3]):
     print(x)
 
@@ -223,6 +233,7 @@ kiwi
 ## 10. Boucles imbriquées
 
 ```python
+# Exemple : Boucles imbriquées.
 for i in range(2):
     for j in range(2):
         print(i, j)
@@ -270,6 +281,7 @@ Avec une fonction et `return`, le code est souvent plus simple : `return` quitte
 immédiatement toute la fonction, donc les deux boucles s'arrêtent.
 
 ```python
+# Exemple : Boucles imbriquées.
 def chercher():
     for i in range(3):
         for j in range(3):
@@ -294,6 +306,7 @@ est une variable ordinaire, définie dans la fonction ou le module courant. Elle
 garde donc sa dernière valeur après la boucle :
 
 ```python
+# Exemple : La variable de boucle persiste.
 for x in range(3):
     pass
 
@@ -346,6 +359,7 @@ interne de la boucle continue d'avancer. Un élément peut donc être sauté.
 Exemple qui semble fonctionner :
 
 ```python
+# Exemple : Ne modifiez pas une liste pendant l'itération.
 liste = [1, 2, 3, 4]
 for x in liste:
     if x % 2 == 0:
@@ -375,6 +389,7 @@ sauté. Ici le résultat final est correct, mais c'est lié aux positions des
 Avec une autre liste, le même code laisse un nombre pair :
 
 ```python
+# Exemple : Ne modifiez pas une liste pendant l'itération.
 liste = [2, 4, 6]
 for x in liste:
     if x % 2 == 0:
@@ -394,6 +409,7 @@ puis la boucle a avancé à l'indice 1, qui contenait 6.
 Pour un résultat fiable, parcourez une copie :
 
 ```python
+# Exemple : Ne modifiez pas une liste pendant l'itération.
 liste = [2, 4, 6]
 for x in liste.copy():
     if x % 2 == 0:
@@ -411,6 +427,7 @@ Ou construisez une nouvelle liste avec une compréhension, sans supprimer pendan
 le parcours :
 
 ```python
+# Exemple : Ne modifiez pas une liste pendant l'itération.
 liste = [2, 4, 6]
 liste = [x for x in liste if x % 2 != 0]
 print(liste)
@@ -425,6 +442,7 @@ print(liste)
 ## 13. Boucle avec accumulateur
 
 ```python
+# Exemple : Boucle avec accumulateur.
 total = 0
 for n in [1, 2, 3, 4]:
     total += n
@@ -442,6 +460,7 @@ print(total)
 ## 14. Boucle infinie contrôlée
 
 ```python
+# Exemple : Boucle infinie contrôlée.
 compteur = 0
 while True:
     compteur += 1
@@ -466,6 +485,7 @@ La clause `else` d'une boucle s'exécute seulement si la boucle se termine sans
 Version avec un drapeau :
 
 ```python
+# Exemple : for avec else et break.
 nombres = [1, 3, 5]
 trouve = False
 
@@ -489,6 +509,7 @@ aucun pair
 Version avec `for ... else` :
 
 ```python
+# Exemple : for avec else et break.
 nombres = [1, 3, 5]
 
 for n in nombres:
@@ -510,6 +531,7 @@ n'a pas rencontré de `break`. Si un pair est trouvé, le `break` sort de la bou
 et le `else` est ignoré :
 
 ```python
+# Exemple : for avec else et break.
 nombres = [1, 4, 5]
 
 for n in nombres:
@@ -530,6 +552,7 @@ Dans une fonction, `return` est encore plus direct : il quitte immédiatement la
 fonction, donc inutile d'utiliser un drapeau ou un `else`.
 
 ```python
+# Exemple : for avec else et break.
 def premier_pair(valeurs):
     for v in valeurs:
         if v % 2 == 0:

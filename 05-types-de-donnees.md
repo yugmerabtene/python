@@ -52,6 +52,7 @@ Même apparence, comportements différents.
 ## 3. `type()` et `isinstance()`
 
 ```python
+# Exemple : type() et isinstance().
 print(type(42))
 print(type(3.14))
 print(type("abc"))
@@ -157,6 +158,7 @@ TypeError: unhashable type: 'list'
 Une séquence est un ordre d'éléments accessible par indice.
 
 ```python
+# Exemple : Séquences.
 s = "abc"
 l = [1, 2, 3]
 t = (1, 2, 3)
@@ -183,6 +185,7 @@ l'itération. Leur mutabilité varie.
 - `memoryview` : vue mémoire sans copie.
 
 ```python
+# Exemple : Types binaires.
 data = b"abc"
 print(data)
 print(list(data))
@@ -202,6 +205,7 @@ Ces types sont utiles pour les fichiers binaires, le réseau et l'encodage.
 ## 9. Conversion explicite
 
 ```python
+# Exemple : Conversion explicite.
 print(int("42"))
 print(float("3.5"))
 print(str(3.0))
@@ -226,6 +230,7 @@ print(dict([("a", 1), ("b", 2)]))
 Une conversion impossible lève une exception :
 
 ```python
+# Exemple : Conversion explicite.
 int("abc")
 ```
 

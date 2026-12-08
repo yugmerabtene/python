@@ -12,6 +12,7 @@
 ## 1. `if` simple
 
 ```python
+# Exemple : if simple.
 age = 18
 
 if age >= 18:
@@ -30,6 +31,7 @@ bloc.
 ## 2. `if` / `else`
 
 ```python
+# Exemple : if / else.
 age = 16
 
 if age >= 18:
@@ -47,6 +49,7 @@ mineur
 ## 3. `if` / `elif` / `else`
 
 ```python
+# Exemple : if / elif / else.
 note = 14
 
 if note >= 16:
@@ -71,6 +74,7 @@ sont ignorées.
 ## 4. Conditions combinées
 
 ```python
+# Exemple : Conditions combinées.
 age = 25
 permis = True
 
@@ -88,6 +92,7 @@ peut conduire
 ambiguë :
 
 ```python
+# Exemple : Conditions combinées.
 if (age >= 18 and permis) or est_urgence:
     ...
 ```
@@ -97,6 +102,7 @@ if (age >= 18 and permis) or est_urgence:
 Une condition n'a pas besoin d'être un booléen strict :
 
 ```python
+# Exemple : Véracité.
 nom = "Alice"
 if nom:
     print("nom fourni")
@@ -119,6 +125,7 @@ vrai.
 ## 6. Conditions imbriquées
 
 ```python
+# Exemple : Conditions imbriquées.
 age = 20
 membre = False
 
@@ -138,6 +145,7 @@ accès limité
 On peut souvent aplatir avec `and` :
 
 ```python
+# Exemple : Conditions imbriquées.
 if age >= 18 and membre:
     print("accès complet")
 elif age >= 18:
@@ -150,6 +158,7 @@ fonctions.
 ## 7. Forme abrégée (ternaire)
 
 ```python
+# Exemple : Forme abrégée (ternaire).
 age = 20
 statut = "majeur" if age >= 18 else "mineur"
 print(statut)
@@ -182,6 +191,7 @@ Sans `pass`, un bloc vide lève `IndentationError`.
 ### Confondre `=` et `==`
 
 ```python
+# Exemple : Confondre = et ==.
 x = 5
 if x = 5:
     print("égal")
@@ -196,6 +206,7 @@ SyntaxError: invalid syntax
 ### Condition toujours vraie
 
 ```python
+# Exemple : Condition toujours vraie.
 x = 5
 if x > 1 or x < 10:
     print("toujours vrai")
@@ -216,6 +227,7 @@ Il fallait probablement `and`.
 ### Chaîne non vide
 
 ```python
+# Exemple : Chaîne non vide.
 reponse = "non"
 if reponse:
     print("vrai")
@@ -231,6 +243,7 @@ Toute chaîne non vide est vraie, y compris `"non"` et `"False"`. Pour tester un
 réponse, comparez explicitement :
 
 ```python
+# Exemple : Chaîne non vide.
 if reponse == "oui":
     ...
 ```
@@ -238,6 +251,7 @@ if reponse == "oui":
 ### Comparaison chaînée
 
 ```python
+# Exemple : Comparaison chaînée.
 x = 5
 if 0 < x < 10:
     print("dans l'intervalle")
@@ -256,6 +270,7 @@ C'est l'équivalent de `0 < x and x < 10`.
 Dans une fonction, sortir tôt simplifie les conditions :
 
 ```python
+# Exemple : Retours précoces.
 def categorie(age):
     if age < 0:
         return "invalide"

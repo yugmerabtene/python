@@ -97,6 +97,7 @@ fichiers.
 Créer `hello.py` :
 
 ```python
+# Exemple : Exécuter un fichier.
 print("Hello, World!")
 ```
 
@@ -118,6 +119,7 @@ attendue par les outils et les éditeurs.
 ## 5. Afficher la version depuis le code
 
 ```python
+# Exemple : Afficher la version depuis le code.
 import sys
 
 print(sys.version)

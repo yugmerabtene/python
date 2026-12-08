@@ -15,6 +15,7 @@ Un module est un fichier `.py`. La bibliothèque standard en fournit des
 centaines.
 
 ```python
+# Exemple : Importer un module.
 import math
 
 print(math.sqrt(16))
@@ -34,6 +35,7 @@ L'import charge le module une seule fois, puis le met en cache dans
 ## 2. Formes d'import
 
 ```python
+# Exemple : Formes d'import.
 import math
 from math import sqrt, pi
 from math import sqrt as racine
@@ -41,6 +43,7 @@ import math as m
 ```
 
 ```python
+# Exemple : Formes d'import.
 print(sqrt(9))
 print(racine(25))
 print(m.floor(3.7))
@@ -62,6 +65,7 @@ des fonctions.
 Créer `calculs.py` :
 
 ```python
+# Exemple : Créer un module.
 def addition(a, b):
     return a + b
 
@@ -76,6 +80,7 @@ PI = 3.14159
 Créer `main.py` au même niveau :
 
 ```python
+# Exemple : Créer un module.
 import calculs
 
 print(calculs.addition(2, 3))
@@ -99,6 +104,7 @@ est importé, `__name__` vaut le nom du module.
 `calculs.py` :
 
 ```python
+# Exemple : Le bloc if __name__ == "__main__".
 def addition(a, b):
     return a + b
 
@@ -127,18 +133,21 @@ monsac/
 `monnaie.py` :
 
 ```python
+# Exemple : Packages.
 PIECES = (10, 20, 50, 100, 200)
 ```
 
 `produits.py` :
 
 ```python
+# Exemple : Packages.
 PRODUITS = [{"nom": "Café", "prix": 150}]
 ```
 
 `__init__.py` peut être vide ou exposer une API :
 
 ```python
+# Exemple : Packages.
 from .monnaie import PIECES
 from .produits import PRODUITS
 
@@ -148,6 +157,7 @@ __all__ = ["PIECES", "PRODUITS"]
 Utilisation :
 
 ```python
+# Exemple : Packages.
 from monsac import PIECES, PRODUITS
 
 print(PIECES)
@@ -169,6 +179,7 @@ Depuis Python 3.3, `__init__.py` n'est plus obligatoire pour les packages
 Dans un package :
 
 ```python
+# Exemple : Imports relatifs.
 from .monnaie import PIECES
 from ..utilitaires import log
 ```
@@ -188,6 +199,7 @@ Python cherche les modules dans :
 3. les dossiers d'installation de Python.
 
 ```python
+# Exemple : sys.path et résolution.
 import sys
 
 for chemin in sys.path:
@@ -205,6 +217,7 @@ mauvais dossier.
 En développement interactif, un module déjà importé n'est pas relu :
 
 ```python
+# Exemple : Recharger un module.
 import importlib
 import calculs
 
@@ -216,6 +229,7 @@ importlib.reload(calculs)
 ## 9. Inspecter un module
 
 ```python
+# Exemple : Inspecter un module.
 import math
 
 print(math.__name__)

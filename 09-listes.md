@@ -15,6 +15,7 @@ Une liste est une séquence **ordonnée** et **mutable**, délimitée par des
 crochets. Elle peut contenir des types hétérogènes.
 
 ```python
+# Exemple : Créer une liste.
 vide = []
 nombres = [1, 2, 3]
 mixte = [1, "deux", 3.0, True, None, [4, 5]]
@@ -35,6 +36,7 @@ print(list("abc"))
 ## 2. Accès et slicing
 
 ```python
+# Exemple : Accès et slicing.
 fruits = ["pomme", "banane", "cerise", "datte"]
 print(fruits[0])
 print(fruits[-1])
@@ -56,6 +58,7 @@ datte
 ## 3. Modifier une liste
 
 ```python
+# Exemple : Modifier une liste.
 fruits = ["pomme", "banane", "cerise"]
 fruits[1] = "kiwi"
 print(fruits)
@@ -76,6 +79,7 @@ L'affectation de slice peut changer la longueur de la liste.
 ## 4. Ajouter des éléments
 
 ```python
+# Exemple : Ajouter des éléments.
 liste = [1, 2]
 liste.append(3)
 liste.extend([4, 5])
@@ -96,6 +100,7 @@ print(liste)
 Piège classique :
 
 ```python
+# Exemple : Ajouter des éléments.
 a = [1, 2]
 a.append([3, 4])
 print(a)
@@ -115,6 +120,7 @@ print(b)
 ## 5. Supprimer des éléments
 
 ```python
+# Exemple : Supprimer des éléments.
 liste = ["a", "b", "c", "b"]
 
 liste.remove("b")
@@ -141,6 +147,7 @@ a ['c']
 - `clear()` vide la liste.
 
 ```python
+# Exemple : Supprimer des éléments.
 liste = [1, 2, 3]
 del liste[1]
 print(liste)
@@ -158,6 +165,7 @@ print(liste)
 ## 6. Rechercher
 
 ```python
+# Exemple : Rechercher.
 liste = ["a", "b", "c", "b"]
 print(liste.index("b"))
 print(liste.count("b"))
@@ -180,6 +188,7 @@ True
 liste.
 
 ```python
+# Exemple : Trier.
 nombres = [3, 1, 2]
 resultat = nombres.sort()
 print(resultat)
@@ -200,6 +209,7 @@ None
 Tri décroissant et clé de tri :
 
 ```python
+# Exemple : Trier.
 mots = ["banane", "kiwi", "ananas"]
 print(sorted(mots))
 print(sorted(mots, key=len))
@@ -220,6 +230,7 @@ relatif.
 En Python 3, trier des types incompatibles lève `TypeError` :
 
 ```python
+# Exemple : Trier.
 sorted([1, "a"])
 ```
 
@@ -230,6 +241,7 @@ TypeError: '<' not supported between instances of 'str' and 'int'
 Inverser l'ordre d'une liste :
 
 ```python
+# Exemple : Trier.
 liste = [1, 2, 3]
 liste.reverse()
 print(liste)
@@ -244,6 +256,7 @@ print(liste)
 ## 8. Copier une liste
 
 ```python
+# Exemple : Copier une liste.
 a = [1, 2, 3]
 b = a.copy()
 b.append(4)
@@ -264,6 +277,7 @@ False
 La copie est **superficielle** : les objets imbriqués restent partagés.
 
 ```python
+# Exemple : Copier une liste.
 a = [[1], [2]]
 b = a.copy()
 b[0].append(99)
@@ -282,6 +296,7 @@ print(b)
 Pour une copie profonde :
 
 ```python
+# Exemple : Copier une liste.
 import copy
 
 a = [[1], [2]]
@@ -301,6 +316,7 @@ print(b)
 ## 9. Concaténer et répéter
 
 ```python
+# Exemple : Concaténer et répéter.
 print([1, 2] + [3, 4])
 print([0] * 3)
 ```
@@ -315,6 +331,7 @@ print([0] * 3)
 Piège de la répétition d'objets mutables :
 
 ```python
+# Exemple : Concaténer et répéter.
 grille = [[0] * 3] * 3
 grille[0][0] = 1
 print(grille)
@@ -329,6 +346,7 @@ print(grille)
 Les trois lignes référencent la même liste. Il faut écrire :
 
 ```python
+# Exemple : Concaténer et répéter.
 grille = [[0] * 3 for _ in range(3)]
 grille[0][0] = 1
 print(grille)
@@ -343,6 +361,7 @@ print(grille)
 ## 10. Compréhensions de liste
 
 ```python
+# Exemple : Compréhensions de liste.
 carres = [n * n for n in range(5)]
 print(carres)
 
@@ -367,6 +386,7 @@ liste. Au-delà de deux `for`, la lisibilité justifie une boucle classique.
 ## 11. Parcourir une liste
 
 ```python
+# Exemple : Parcourir une liste.
 fruits = ["pomme", "kiwi"]
 for fruit in fruits:
     print(fruit)
@@ -388,6 +408,7 @@ Ne modifiez pas une liste pendant que vous la parcourez. Une suppression décale
 les éléments suivants, et la boucle peut en sauter un. Exemple :
 
 ```python
+# Exemple : Parcourir une liste.
 liste = [1, 2, 3]
 for x in liste:
     if x == 2:
@@ -405,6 +426,7 @@ Ici le résultat est correct, mais il dépend des positions. Avec `[2, 4, 6]`, l
 même code laisse `[4]` :
 
 ```python
+# Exemple : Parcourir une liste.
 liste = [2, 4, 6]
 for x in liste:
     if x % 2 == 0:
@@ -422,6 +444,7 @@ Pour un comportement fiable, parcourez une copie ou construisez une nouvelle
 liste :
 
 ```python
+# Exemple : Parcourir une liste.
 liste = [x for x in [2, 4, 6] if x % 2 != 0]
 print(liste)
 ```

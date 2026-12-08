@@ -15,6 +15,7 @@ Une exception signale qu'une opération a échoué. Non traitée, elle interromp
 programme et affiche une trace.
 
 ```python
+# Exemple : Pourquoi les exceptions.
 print(10 / 0)
 ```
 
@@ -29,6 +30,7 @@ Plutôt que de laisser le programme s'arrêter, on peut réagir.
 ## 2. `try` / `except`
 
 ```python
+# Exemple : try / except.
 try:
     resultat = 10 / 0
 except ZeroDivisionError:
@@ -46,6 +48,7 @@ Le bloc `try` contient le code risqué ; `except` traite l'erreur.
 ## 3. Plusieurs exceptions
 
 ```python
+# Exemple : Plusieurs exceptions.
 try:
     valeur = int("abc")
 except (ValueError, TypeError) as e:
@@ -61,6 +64,7 @@ ValueError invalid literal for int() with base 10: 'abc'
 On peut aussi utiliser plusieurs blocs `except` :
 
 ```python
+# Exemple : Plusieurs exceptions.
 try:
     x = int("abc")
 except ValueError:
@@ -83,6 +87,7 @@ L'ordre compte : un `except` plus général doit venir après les plus spécifiq
 - `finally` s'exécute toujours.
 
 ```python
+# Exemple : else et finally.
 try:
     x = int("42")
 except ValueError:
@@ -103,6 +108,7 @@ fin
 `finally` sert à libérer une ressource :
 
 ```python
+# Exemple : else et finally.
 f = open("data.txt", "w")
 try:
     f.write("bonjour")
@@ -115,6 +121,7 @@ L'usage de `with` est préférable (voir plus bas).
 ## 5. Lever une exception
 
 ```python
+# Exemple : Lever une exception.
 def racine(x):
     if x < 0:
         raise ValueError("x doit être positif")
@@ -131,6 +138,7 @@ ValueError: x doit être positif
 Relancer l'exception courante :
 
 ```python
+# Exemple : Lever une exception.
 try:
     int("abc")
 except ValueError:
@@ -143,6 +151,7 @@ except ValueError:
 ## 6. Chaîner les exceptions
 
 ```python
+# Exemple : Chaîner les exceptions.
 try:
     int("abc")
 except ValueError as e:
@@ -154,6 +163,7 @@ La cause d'origine reste accessible via `__cause__` et apparaît dans la trace.
 ## 7. Exception personnalisée
 
 ```python
+# Exemple : Exception personnalisée.
 class StockInsuffisant(Exception):
     def __init__(self, produit, reste):
         super().__init__(f"{produit} : stock insuffisant ({reste})")
@@ -217,6 +227,7 @@ N'attrapez pas `BaseException` : cela intercepte aussi `KeyboardInterrupt` et
 ## 10. `except` nu : à éviter
 
 ```python
+# Exemple : except nu : à éviter.
 try:
     ...
 except:
@@ -229,6 +240,7 @@ le débogage très difficile.
 Préférez :
 
 ```python
+# Exemple : except nu : à éviter.
 try:
     ...
 except ValueError:
@@ -270,6 +282,7 @@ reste le plus simple.
 Le mot-clé `with` garantit la libération de la ressource, même en cas d'erreur.
 
 ```python
+# Exemple : with et gestionnaires de contexte.
 with open("fichier.txt", "w", encoding="utf-8") as f:
     f.write("bonjour")
 ```
@@ -280,6 +293,7 @@ Un objet est un gestionnaire de contexte s'il implémente `__enter__` et
 `__exit__`.
 
 ```python
+# Exemple : with et gestionnaires de contexte.
 class Ressource:
     def __enter__(self):
         print("ouverture")
@@ -304,6 +318,7 @@ fermeture
 ## 13. Groupes d'exceptions (Python 3.11)
 
 ```python
+# Exemple : Groupes d'exceptions (Python 3.11).
 try:
     raise ExceptionGroup("erreurs", [ValueError("a"), TypeError("b")])
 except* ValueError as e:
@@ -318,6 +333,7 @@ les traitements parallèles.
 `assert` vérifie une condition de développement :
 
 ```python
+# Exemple : assert.
 def moyenne(valeurs):
     assert valeurs, "la liste ne doit pas être vide"
     return sum(valeurs) / len(valeurs)
@@ -329,6 +345,7 @@ valider des entrées utilisateur : levez une exception explicite.
 ## 15. Journaliser plutôt qu'afficher
 
 ```python
+# Exemple : Journaliser plutôt qu'afficher.
 import logging
 
 logging.basicConfig(level=logging.INFO)

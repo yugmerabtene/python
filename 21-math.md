@@ -12,6 +12,7 @@
 ## 1. Importer
 
 ```python
+# Exemple : Importer.
 import math
 ```
 
@@ -21,6 +22,7 @@ pas les nombres complexes : pour cela, utilisez `cmath`.
 ## 2. Arrondis
 
 ```python
+# Exemple : Arrondis.
 import math
 
 print(math.ceil(2.3))
@@ -48,6 +50,7 @@ arrondi au pair.
 ## 3. Valeur absolue et signe
 
 ```python
+# Exemple : Valeur absolue et signe.
 import math
 
 print(abs(-5))
@@ -69,6 +72,7 @@ argument.
 ## 4. Puissances et racines
 
 ```python
+# Exemple : Puissances et racines.
 import math
 
 print(math.sqrt(25))
@@ -92,6 +96,7 @@ la racine carrée entière.
 ## 5. Logarithmes et exponentielles
 
 ```python
+# Exemple : Logarithmes et exponentielles.
 import math
 
 print(math.log(math.e))
@@ -117,6 +122,7 @@ base.
 ## 6. Trigonométrie
 
 ```python
+# Exemple : Trigonométrie.
 import math
 
 print(math.pi)
@@ -143,6 +149,7 @@ Les fonctions trigonométriques travaillent en radians.
 ## 7. Combinatoire
 
 ```python
+# Exemple : Combinatoire.
 import math
 
 print(math.factorial(5))
@@ -167,6 +174,7 @@ print(math.prod([2, 3, 4]))
 ## 8. PGCD et PPCM
 
 ```python
+# Exemple : PGCD et PPCM.
 import math
 
 print(math.gcd(12, 18))
@@ -187,6 +195,7 @@ print(math.lcm(4, 6))
 ## 9. Distance et hypoténuse
 
 ```python
+# Exemple : Distance et hypoténuse.
 import math
 
 print(math.hypot(3, 4))
@@ -205,6 +214,7 @@ print(math.dist((0, 0), (3, 4)))
 ## 10. Comparer des flottants
 
 ```python
+# Exemple : Comparer des flottants.
 import math
 
 print(0.1 + 0.2 == 0.3)
@@ -225,6 +235,7 @@ True
 ## 11. `inf`, `nan` et valeurs spéciales
 
 ```python
+# Exemple : inf, nan et valeurs spéciales.
 import math
 
 print(math.inf)
@@ -251,6 +262,7 @@ True
 ## 12. Somme compensée
 
 ```python
+# Exemple : Somme compensée.
 import math
 
 print(sum([0.1] * 10))
@@ -273,6 +285,7 @@ extrêmes.
 `random` ne fait pas partie de `math`, mais complète les besoins numériques.
 
 ```python
+# Exemple : Module random.
 import random
 
 random.seed(0)

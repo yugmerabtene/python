@@ -13,6 +13,7 @@
 ## 1. Définir une fonction
 
 ```python
+# Exemple : Définir une fonction.
 def saluer(nom):
     return f"Bonjour {nom}"
 
@@ -29,6 +30,7 @@ Bonjour Alice
 Une fonction sans `return` renvoie `None` :
 
 ```python
+# Exemple : Définir une fonction.
 def rien():
     pass
 
@@ -45,6 +47,7 @@ None
 ## 2. Paramètres et arguments
 
 ```python
+# Exemple : Paramètres et arguments.
 def soustraire(a, b):
     return a - b
 
@@ -66,12 +69,14 @@ print(soustraire(b=3, a=10))
 Mélange : les positionnels d'abord, les nommés ensuite.
 
 ```python
+# Exemple : Paramètres et arguments.
 print(soustraire(10, b=3))
 ```
 
 ## 3. Valeurs par défaut
 
 ```python
+# Exemple : Valeurs par défaut.
 def puissance(base, exposant=2):
     return base ** exposant
 
@@ -92,6 +97,7 @@ Les paramètres avec défaut doivent suivre ceux sans défaut.
 ### Piège des défauts mutables
 
 ```python
+# Exemple : Piège des défauts mutables.
 def ajouter(x, liste=[]):
     liste.append(x)
     return liste
@@ -112,6 +118,7 @@ La liste par défaut est créée **une seule fois** et partagée entre les appel
 Correction :
 
 ```python
+# Exemple : Piège des défauts mutables.
 def ajouter(x, liste=None):
     if liste is None:
         liste = []
@@ -133,6 +140,7 @@ print(ajouter(2))
 ## 4. `*args` : arguments positionnels variables
 
 ```python
+# Exemple : *args : arguments positionnels variables.
 def somme(*args):
     print(args)
     return sum(args)
@@ -153,6 +161,7 @@ print(somme(1, 2, 3))
 ## 5. `**kwargs` : arguments nommés variables
 
 ```python
+# Exemple : **kwargs : arguments nommés variables.
 def afficher(**kwargs):
     print(kwargs)
     for cle, valeur in kwargs.items():
@@ -177,6 +186,7 @@ age 30
 Ordre recommandé :
 
 ```python
+# Exemple : Combiner les paramètres.
 def f(a, b=0, *args, c, d=0, **kwargs):
     return a, b, args, c, d, kwargs
 
@@ -199,6 +209,7 @@ print(f(1, 2, 3, 4, c=5, e=6))
 ## 7. Paramètres nommés obligatoires (`*`)
 
 ```python
+# Exemple : Paramètres nommés obligatoires (*).
 def creer(*, nom, age):
     return nom, age
 
@@ -238,6 +249,7 @@ dans la bibliothèque standard.
 Une fonction peut renvoyer plusieurs valeurs via un tuple :
 
 ```python
+# Exemple : Valeur de retour.
 def stats(valeurs):
     return min(valeurs), max(valeurs)
 
@@ -264,6 +276,7 @@ Python recherche un nom selon l'ordre :
 4. **B**uilt-in (fonctions intégrées)
 
 ```python
+# Exemple : Portée des variables (LEGB).
 x = "global"
 
 
@@ -289,6 +302,7 @@ local
 ## 11. `global` et `nonlocal`
 
 ```python
+# Exemple : global et nonlocal.
 compteur = 0
 
 
@@ -310,6 +324,7 @@ print(compteur)
 `global` vise le module. `nonlocal` vise la fonction englobante :
 
 ```python
+# Exemple : global et nonlocal.
 def fabriquer_compteur():
     n = 0
 
@@ -336,6 +351,7 @@ print(c())
 ## 12. Affectation locale et `UnboundLocalError`
 
 ```python
+# Exemple : Affectation locale et UnboundLocalError.
 x = 1
 
 
@@ -357,6 +373,7 @@ la fonction. Utilisez `global` ou renommez.
 ## 13. Fonctions anonymes (`lambda`)
 
 ```python
+# Exemple : Fonctions anonymes (lambda).
 carre = lambda x: x * x
 print(carre(5))
 
@@ -374,6 +391,7 @@ Une lambda est une fonction à une seule expression. Elle est utile comme
 argument :
 
 ```python
+# Exemple : Fonctions anonymes (lambda).
 mots = ["banane", "kiwi", "ananas"]
 print(sorted(mots, key=lambda m: len(m)))
 ```
@@ -387,6 +405,7 @@ print(sorted(mots, key=lambda m: len(m)))
 ## 14. `map`, `filter`, `sum`
 
 ```python
+# Exemple : map, filter, sum.
 nombres = [1, 2, 3, 4]
 
 print(list(map(lambda x: x * 2, nombres)))
@@ -405,6 +424,7 @@ print(sum(nombres))
 Une compréhension est souvent plus lisible :
 
 ```python
+# Exemple : map, filter, sum.
 print([x * 2 for x in nombres])
 print([x for x in nombres if x % 2 == 0])
 ```
@@ -415,6 +435,7 @@ Un décorateur est une fonction qui prend une fonction et renvoie une fonction
 enveloppée.
 
 ```python
+# Exemple : Décorateurs.
 def logue(fonction):
     def enveloppe(*args, **kwargs):
         print(f"appel de {fonction.__name__}")
@@ -448,6 +469,7 @@ cache, aux contrôles d'accès, etc.
 Une fonction récursive s'appelle elle-même.
 
 ```python
+# Exemple : Récursion.
 def factorielle(n):
     if n <= 1:
         return 1
@@ -471,6 +493,7 @@ défaut). Pour des calculs profonds, préférez une boucle.
 Un générateur produit des valeurs à la demande avec `yield`.
 
 ```python
+# Exemple : Générateurs.
 def compte(maximum):
     n = 1
     while n <= maximum:
@@ -497,6 +520,7 @@ Un générateur est paresseux : il ne calcule qu'à l'itération. Il est épuis�
 après usage.
 
 ```python
+# Exemple : Générateurs.
 g = compte(2)
 print(list(g))
 print(list(g))
@@ -512,6 +536,7 @@ print(list(g))
 ## 18. Docstrings et annotations
 
 ```python
+# Exemple : Docstrings et annotations.
 def aire(largeur: float, hauteur: float) -> float:
     """Renvoie l'aire d'un rectangle."""
     return largeur * hauteur
@@ -534,6 +559,7 @@ alimentent les outils (IDE, mypy).
 ## 19. Les fonctions sont des objets
 
 ```python
+# Exemple : Les fonctions sont des objets.
 def saluer():
     return "salut"
 

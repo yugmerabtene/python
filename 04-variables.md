@@ -15,6 +15,7 @@ Une variable est créée par une affectation. Aucune déclaration préalable n'e
 nécessaire :
 
 ```python
+# Exemple : Créer une variable.
 age = 30
 nom = "Alice"
 print(age, nom)
@@ -127,6 +128,7 @@ False
 Plusieurs variables en une ligne :
 
 ```python
+# Exemple : Affectation multiple.
 x, y, z = "Orange", "Banane", "Cerise"
 print(x, y, z)
 ```
@@ -140,6 +142,7 @@ Orange Banane Cerise
 Même valeur pour plusieurs variables :
 
 ```python
+# Exemple : Affectation multiple.
 a = b = c = 0
 print(a, b, c)
 ```
@@ -155,6 +158,7 @@ print(a, b, c)
 Déballer une séquence :
 
 ```python
+# Exemple : Déballage (unpacking).
 fruits = ["pomme", "banane", "cerise"]
 x, y, z = fruits
 print(x)
@@ -178,6 +182,7 @@ print(reste)     # [2, 3, 4]
 Échanger deux variables sans variable temporaire :
 
 ```python
+# Exemple : Déballage (unpacking).
 a, b = 1, 2
 a, b = b, a
 print(a, b)
@@ -202,6 +207,7 @@ Règles obligatoires :
 Valides :
 
 ```python
+# Exemple : Noms de variables.
 age = 1
 _age = 2
 nom_complet = "Alice"
@@ -231,6 +237,7 @@ Python n'a pas de constante imposée par le langage. La convention est d'écrire
 le nom en majuscules :
 
 ```python
+# Exemple : Constantes.
 TAUX_TVA = 0.20
 ```
 
@@ -265,6 +272,7 @@ global : 0
 Pour modifier la globale, il faut le déclarer :
 
 ```python
+# Exemple : Variables globales et locales.
 compteur = 0
 
 
@@ -289,6 +297,7 @@ des valeurs.
 `nonlocal` concerne une variable d'une fonction englobante (voir chapitre 16) :
 
 ```python
+# Exemple : Variables globales et locales.
 def externe():
     valeur = 0
 
@@ -303,6 +312,7 @@ def externe():
 ## 10. Supprimer une variable
 
 ```python
+# Exemple : Supprimer une variable.
 x = 10
 del x
 print(x)
@@ -318,6 +328,7 @@ tard si plus aucun nom ne le référence.
 ## 11. Afficher des variables
 
 ```python
+# Exemple : Afficher des variables.
 x = 5
 y = "Jean"
 print(x, y)
@@ -332,6 +343,7 @@ print(x, y)
 Avec concaténation, il faut convertir :
 
 ```python
+# Exemple : Afficher des variables.
 print("x vaut " + str(x))
 ```
 
@@ -344,6 +356,7 @@ x vaut 5
 Les f-strings restent la méthode la plus lisible :
 
 ```python
+# Exemple : Afficher des variables.
 print(f"x vaut {x} et y vaut {y}")
 ```
 

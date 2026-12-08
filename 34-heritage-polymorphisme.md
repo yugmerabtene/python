@@ -13,6 +13,7 @@
 ## 1. Héritage simple
 
 ```python
+# Exemple : Héritage simple.
 class Animal:
     def __init__(self, nom):
         self.nom = nom
@@ -43,6 +44,7 @@ Wouf
 ## 2. `super()`
 
 ```python
+# Exemple : super().
 class Animal:
     def __init__(self, nom):
         self.nom = nom
@@ -70,6 +72,7 @@ l'héritage multiple.
 ## 3. Redéfinition (override)
 
 ```python
+# Exemple : Redéfinition (override).
 class Animal:
     def crier(self):
         return "un bruit"
@@ -100,6 +103,7 @@ On peut appeler la version parente avec `super().crier()`.
 Une même instruction produit des comportements différents selon l'objet.
 
 ```python
+# Exemple : Polymorphisme.
 class Chien(Animal):
     def crier(self):
         return "Wouf"
@@ -127,6 +131,7 @@ l'héritage.
 ## 5. `isinstance` et `issubclass`
 
 ```python
+# Exemple : isinstance et issubclass.
 rex = Chien()
 print(isinstance(rex, Chien))
 print(isinstance(rex, Animal))
@@ -148,6 +153,7 @@ Préférez `isinstance` à une comparaison exacte de type.
 Avec plusieurs parents, Python suit un ordre de résolution des méthodes.
 
 ```python
+# Exemple : MRO.
 class A:
     pass
 
@@ -178,6 +184,7 @@ print([c.__name__ for c in D.__mro__])
 Un exemple avec méthode :
 
 ```python
+# Exemple : MRO.
 class A:
     def qui(self):
         return "A"
@@ -209,6 +216,7 @@ B
 ## 7. Héritage multiple
 
 ```python
+# Exemple : Héritage multiple.
 class Nageur:
     def nager(self):
         return "je nage"
@@ -241,6 +249,7 @@ comportement) sont un usage courant.
 ## 8. Classes abstraites
 
 ```python
+# Exemple : Classes abstraites.
 from abc import ABC, abstractmethod
 
 
@@ -273,6 +282,7 @@ toutes les méthodes abstraites.
 ## 9. Héritage et constructeurs
 
 ```python
+# Exemple : Héritage et constructeurs.
 class Produit:
     def __init__(self, nom, prix):
         self.nom = nom
@@ -317,6 +327,7 @@ Thé (3.00 €) [AB]
 Si la relation n'est pas « est un », utilisez la composition :
 
 ```python
+# Exemple : Composition plutôt qu'héritage.
 class Moteur:
     def demarrer(self):
         return "vroum"

@@ -15,6 +15,7 @@ Les méthodes magiques (ou dunder, pour *double underscore*) commencent et
 finissent par `__`. Python les appelle automatiquement selon le contexte.
 
 ```python
+# Exemple : Principe.
 class Livre:
     def __init__(self, titre):
         self.titre = titre
@@ -37,6 +38,7 @@ Livre : Python
 ## 2. `__repr__` et `__str__`
 
 ```python
+# Exemple : __repr__ et __str__.
 class Point:
     def __init__(self, x, y):
         self.x = x
@@ -66,6 +68,7 @@ Dans une liste, c'est `__repr__` qui s'affiche.
 ## 3. `__len__` et `__bool__`
 
 ```python
+# Exemple : __len__ et __bool__.
 class Panier:
     def __init__(self):
         self.articles = []
@@ -102,6 +105,7 @@ Sans `__bool__`, Python utilise `__len__` : un objet de longueur nulle est faux.
 ## 4. `__getitem__`
 
 ```python
+# Exemple : __getitem__.
 class Panier:
     def __init__(self, articles):
         self.articles = articles
@@ -127,6 +131,7 @@ Si l'index est un slice, `self.articles[index]` fonctionne aussi.
 ## 5. `__iter__`
 
 ```python
+# Exemple : __iter__.
 class Panier:
     def __init__(self, articles):
         self.articles = articles
@@ -153,6 +158,7 @@ aussi à l'itération dans l'ancien protocole, mais `__iter__` est explicite.
 ## 6. `__contains__`
 
 ```python
+# Exemple : __contains__.
 class Panier:
     def __init__(self, articles):
         self.articles = articles
@@ -176,6 +182,7 @@ False
 ## 7. `__eq__` et `__hash__`
 
 ```python
+# Exemple : __eq__ et __hash__.
 class Point:
     def __init__(self, x, y):
         self.x = x
@@ -203,6 +210,7 @@ Quand vous définissez `__eq__`, Python rend l'objet non hachable par défaut
 définissez `__hash__` de façon cohérente :
 
 ```python
+# Exemple : __eq__ et __hash__.
 class Point:
     def __init__(self, x, y):
         self.x = x
@@ -223,6 +231,7 @@ peuvent avoir le même hash (collision), c'est permis.
 ## 8. `__add__`
 
 ```python
+# Exemple : __add__.
 class Vecteur:
     def __init__(self, x, y):
         self.x = x
@@ -249,6 +258,7 @@ Pour un opérande à gauche d'un autre type, définissez `__radd__`.
 ## 9. `__call__`
 
 ```python
+# Exemple : __call__.
 class Multiplicateur:
     def __init__(self, facteur):
         self.facteur = facteur
@@ -272,6 +282,7 @@ Un objet devient appelable comme une fonction.
 ## 10. `__enter__` et `__exit__`
 
 ```python
+# Exemple : __enter__ et __exit__.
 class Ressource:
     def __enter__(self):
         print("ouverture")
@@ -300,6 +311,7 @@ dans `__exit__` étouffe l'exception ; c'est rarement souhaitable.
 ## 11. Comparaisons
 
 ```python
+# Exemple : Comparaisons.
 class Version:
     def __init__(self, numero):
         self.numero = numero

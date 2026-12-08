@@ -38,6 +38,7 @@ print(type(sans_parentheses))
 La virgule est obligatoire :
 
 ```python
+# Exemple : Le tuple à un élément.
 pas_un_tuple = (42)
 un_tuple = (42,)
 
@@ -57,6 +58,7 @@ C'est l'un des pièges les plus fréquents.
 ## 3. Immuabilité
 
 ```python
+# Exemple : Immuabilité.
 t = (1, 2, 3)
 t[0] = 10
 ```
@@ -69,6 +71,7 @@ On ne peut pas ajouter ni supprimer d'élément. Une « modification » crée un
 nouveau tuple :
 
 ```python
+# Exemple : Immuabilité.
 t = (1, 2, 3)
 u = t + (4,)
 print(u)
@@ -83,6 +86,7 @@ print(u)
 Attention : un tuple peut contenir des objets mutables.
 
 ```python
+# Exemple : Immuabilité.
 t = ([1], [2])
 t[0].append(99)
 print(t)
@@ -99,6 +103,7 @@ Le tuple est immuable, mais les objets qu'il contient ne le sont pas forcément.
 ## 4. Accès et slicing
 
 ```python
+# Exemple : Accès et slicing.
 t = ("a", "b", "c", "d")
 print(t[0])
 print(t[-1])
@@ -118,6 +123,7 @@ d
 ## 5. Déballage
 
 ```python
+# Exemple : Déballage.
 coordonnees = (3, 5)
 x, y = coordonnees
 print(x, y)
@@ -132,6 +138,7 @@ print(x, y)
 Avec étoile :
 
 ```python
+# Exemple : Déballage.
 premier, *milieu, dernier = (1, 2, 3, 4, 5)
 print(premier)
 print(milieu)
@@ -155,6 +162,7 @@ Le nombre d'éléments doit correspondre, sinon `ValueError`.
 Le tuple est le mécanisme naturel pour renvoyer plusieurs valeurs :
 
 ```python
+# Exemple : Retour multiple de fonction.
 def min_max(valeurs):
     return min(valeurs), max(valeurs)
 
@@ -176,6 +184,7 @@ print(min_max([4, 1, 9]))
 Un tuple possède peu de méthodes, car il est immuable :
 
 ```python
+# Exemple : Méthodes disponibles.
 t = (1, 2, 2, 3)
 print(t.count(2))
 print(t.index(2))
@@ -193,6 +202,7 @@ print(t.index(2))
 Un tuple hachable peut servir de clé :
 
 ```python
+# Exemple : Tuple comme clé de dictionnaire.
 distances = {(0, 0): 0, (1, 2): 5}
 print(distances[(1, 2)])
 ```
@@ -225,6 +235,7 @@ Comparaison :
 ## 10. Convertir
 
 ```python
+# Exemple : Convertir.
 print(tuple([1, 2, 3]))
 print(list((1, 2, 3)))
 ```
@@ -242,6 +253,7 @@ La bibliothèque standard fournit des tuples nommés, plus lisibles qu'un tuple
 positionnel :
 
 ```python
+# Exemple : namedtuple (bonus).
 from collections import namedtuple
 
 Point = namedtuple("Point", ["x", "y"])

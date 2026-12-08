@@ -14,6 +14,7 @@
 Un ensemble est une collection **non ordonnée** d'éléments **uniques**.
 
 ```python
+# Exemple : Créer un ensemble.
 nombres = {1, 2, 3}
 depuis_liste = set([1, 2, 2, 3])
 vide = set()
@@ -35,6 +36,7 @@ Piège : `{}` crée un **dictionnaire** vide, pas un ensemble vide. Utilisez
 `set()`.
 
 ```python
+# Exemple : Créer un ensemble.
 print(type({}))
 print(type(set()))
 ```
@@ -49,6 +51,7 @@ print(type(set()))
 ## 2. Unicité
 
 ```python
+# Exemple : Unicité.
 lettres = set("banane")
 print(sorted(lettres))
 ```
@@ -65,6 +68,7 @@ ordonné.
 ## 3. Ajouter et supprimer
 
 ```python
+# Exemple : Ajouter et supprimer.
 s = {1, 2}
 s.add(3)
 s.update([3, 4, 5])
@@ -92,6 +96,7 @@ print(s)
 ## 4. Opérations ensemblistes
 
 ```python
+# Exemple : Opérations ensemblistes.
 a = {1, 2, 3}
 b = {3, 4, 5}
 
@@ -120,6 +125,7 @@ print(a ^ b)
 Les variantes `_update` modifient l'ensemble de gauche :
 
 ```python
+# Exemple : Opérations ensemblistes.
 a = {1, 2, 3}
 a |= {4}
 a &= {2, 3, 4}
@@ -135,6 +141,7 @@ print(a)
 ## 5. Sous-ensembles et sur-ensembles
 
 ```python
+# Exemple : Sous-ensembles et sur-ensembles.
 a = {1, 2}
 b = {1, 2, 3}
 
@@ -165,6 +172,7 @@ Un `frozenset` est un ensemble **immuable** et hachable. Il peut donc servir de
 clé de dictionnaire ou d'élément d'un autre ensemble.
 
 ```python
+# Exemple : frozenset.
 f = frozenset([1, 2, 3])
 print(f)
 
@@ -182,6 +190,7 @@ valeur
 Un `set` classique ne peut pas être clé :
 
 ```python
+# Exemple : frozenset.
 d = {{1, 2}: "x"}
 ```
 
@@ -195,6 +204,7 @@ Les éléments doivent être **hachables** : donc immuables. Un tuple d'immuable
 convient ; une liste non.
 
 ```python
+# Exemple : Éléments autorisés.
 s = {(1, 2), (3, 4)}
 print(s)
 
@@ -218,6 +228,7 @@ TypeError: unhashable type: 'list'
 La recherche dans un ensemble est en moyenne O(1), contre O(n) pour une liste :
 
 ```python
+# Exemple : Appartenance rapide.
 grand = set(range(1_000_000))
 print(999_999 in grand)
 ```
@@ -234,6 +245,7 @@ répétés.
 ## 9. Parcourir un ensemble
 
 ```python
+# Exemple : Parcourir un ensemble.
 for x in {3, 1, 2}:
     print(x)
 ```
@@ -247,6 +259,7 @@ Un `set` ne conserve pas l'ordre. Pour dédupliquer une séquence en gardant
 l'ordre d'apparition, utilisez un dictionnaire :
 
 ```python
+# Exemple : Dédupliquer en conservant l'ordre.
 def uniques(seq):
     return list(dict.fromkeys(seq))
 
@@ -266,6 +279,7 @@ Depuis Python 3.7, un dictionnaire conserve l'ordre d'insertion. `dict.fromkeys`
 ## 11. Compréhensions d'ensemble
 
 ```python
+# Exemple : Compréhensions d'ensemble.
 carres = {n * n for n in range(5)}
 print(sorted(carres))
 ```

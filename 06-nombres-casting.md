@@ -12,6 +12,7 @@
 ## 1. Les trois types numériques
 
 ```python
+# Exemple : Les trois types numériques.
 entier = 42
 flottant = 3.14
 complexe = 2 + 3j
@@ -34,6 +35,7 @@ print(type(complexe))
 En Python 3, un `int` a une taille arbitraire (limitée par la mémoire) :
 
 ```python
+# Exemple : Les entiers int.
 grand = 10 ** 100
 print(grand)
 print(len(str(grand)))
@@ -51,6 +53,7 @@ Contrairement à C ou Java, pas de débordement silencieux.
 On peut écrire les entiers avec des séparateurs `_` :
 
 ```python
+# Exemple : Les entiers int.
 population = 1_000_000
 print(population)
 ```
@@ -85,6 +88,7 @@ Un `float` suit la norme IEEE 754 en double précision. Conséquence : certains
 nombres décimaux ne sont pas représentables exactement.
 
 ```python
+# Exemple : Les flottants float.
 print(0.1 + 0.2)
 print(0.1 + 0.2 == 0.3)
 ```
@@ -99,6 +103,7 @@ False
 Pour comparer des flottants, on utilise une tolérance :
 
 ```python
+# Exemple : Les flottants float.
 import math
 
 print(math.isclose(0.1 + 0.2, 0.3))
@@ -113,6 +118,7 @@ True
 Notation scientifique :
 
 ```python
+# Exemple : Les flottants float.
 print(35e3)
 print(12E4)
 print(1.5e-4)
@@ -129,6 +135,7 @@ print(1.5e-4)
 Valeurs spéciales :
 
 ```python
+# Exemple : Les flottants float.
 print(float("inf"))
 print(float("-inf"))
 print(float("nan"))
@@ -149,6 +156,7 @@ False
 ## 4. Les complexes `complex`
 
 ```python
+# Exemple : Les complexes complex.
 z = 3 + 4j
 print(z.real)
 print(z.imag)
@@ -196,6 +204,7 @@ print(a ** b)   # 49   (puissance)
 `//` et `%` avec des négatifs :
 
 ```python
+# Exemple : Opérateurs numériques.
 print(-7 // 2)
 print(-7 % 2)
 ```
@@ -213,6 +222,7 @@ Python arrondit la division entière vers moins l'infini. La relation
 `divmod()` renvoie le quotient et le reste :
 
 ```python
+# Exemple : Opérateurs numériques.
 print(divmod(7, 2))
 ```
 
@@ -228,6 +238,7 @@ Pour les calculs financiers, `float` est inadapté. `decimal` travaille en base
 10 :
 
 ```python
+# Exemple : Précision décimale : decimal.
 from decimal import Decimal
 
 print(Decimal("0.1") + Decimal("0.2"))
@@ -244,6 +255,7 @@ True
 Important : créer le `Decimal` depuis une **chaîne**, pas depuis un `float` :
 
 ```python
+# Exemple : Précision décimale : decimal.
 print(Decimal(0.1))
 ```
 
@@ -256,6 +268,7 @@ print(Decimal(0.1))
 ## 7. Fractions exactes : `fractions`
 
 ```python
+# Exemple : Fractions exactes : fractions.
 from fractions import Fraction
 
 print(Fraction(1, 3) + Fraction(1, 6))
@@ -274,6 +287,7 @@ Utile pour des rapports exacts, moins performant que `float`.
 ### Vers `int`
 
 ```python
+# Exemple : Vers int.
 print(int(2.8))
 print(int(-2.8))
 print(int("42"))
@@ -294,6 +308,7 @@ print(int(True))
 ### Vers `float`
 
 ```python
+# Exemple : Vers float.
 print(float(3))
 print(float("3.5"))
 print(float(True))
@@ -310,6 +325,7 @@ print(float(True))
 ### Vers `str`
 
 ```python
+# Exemple : Vers str.
 print(str(3.0))
 print(str(True))
 print(str(None))
@@ -326,6 +342,7 @@ None
 ### Vers `bool`
 
 ```python
+# Exemple : Vers bool.
 print(bool(0))
 print(bool(1))
 print(bool(""))
@@ -351,6 +368,7 @@ nulle est vraie (voir chapitre 08).
 ## 9. Arrondi
 
 ```python
+# Exemple : Arrondi.
 print(round(2.4))
 print(round(2.6))
 print(round(2.5))
@@ -374,6 +392,7 @@ exactement à mi-chemin, et la représentation binaire explique le `2.67`.
 ## 10. Erreurs de conversion
 
 ```python
+# Exemple : Erreurs de conversion.
 int("3.5")
 ```
 
@@ -384,6 +403,7 @@ ValueError: invalid literal for int() with base 10: '3.5'
 Il faut passer par `float` puis `int`, ou `int(float("3.5"))`.
 
 ```python
+# Exemple : Erreurs de conversion.
 float("abc")
 ```
 
@@ -397,6 +417,7 @@ Une conversion invalide lève `ValueError`, pas `TypeError`. On l'attrape avec
 ## 11. Conversion d'un complexe
 
 ```python
+# Exemple : Conversion d'un complexe.
 int(3 + 0j)
 ```
 

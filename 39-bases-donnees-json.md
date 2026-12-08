@@ -55,6 +55,7 @@ Séparer les deux évite d'écraser le catalogue quand on enregistre une vente.
 ## 3. Charger avec des valeurs par défaut
 
 ```python
+# Exemple : Charger avec des valeurs par défaut.
 import json
 from pathlib import Path
 
@@ -78,6 +79,7 @@ Une écriture directe peut laisser un fichier incomplet si le programme s'arrêt
 On écrit dans un fichier temporaire puis on remplace :
 
 ```python
+# Exemple : Sauvegarder de façon atomique.
 import os
 import json
 from pathlib import Path
@@ -99,6 +101,7 @@ fichiers.
 ## 5. Une petite couche de stockage
 
 ```python
+# Exemple : Une petite couche de stockage.
 class StockJSON:
     def __init__(self, chemin):
         self.chemin = Path(chemin)
@@ -155,6 +158,7 @@ directement.
 ## 6. Utilisation
 
 ```python
+# Exemple : Utilisation.
 stock = StockJSON("demo_produits.json")
 stock.ajouter({"id": 1, "nom": "Café", "prix": 150, "stock": 5})
 stock.ajouter({"id": 2, "nom": "Thé", "prix": 120, "stock": 3})
@@ -178,6 +182,7 @@ Un fichier JSON valide peut contenir des données incohérentes. Validez les
 champs :
 
 ```python
+# Exemple : Valider avant d'écrire.
 def valider_produit(produit):
     champs = {"id", "nom", "prix", "stock"}
     if set(produit) != champs:
@@ -199,6 +204,7 @@ Appelez cette fonction avant `ajouter` ou `modifier`.
 Pour un identifiant auto-incrémenté :
 
 ```python
+# Exemple : Identifiants.
 def prochain_id(produits):
     if not produits:
         return 1

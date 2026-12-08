@@ -11,10 +11,11 @@ externe obligatoire, aucun emoji.
 
 Ce cours fait partie d'un parcours en deux temps. Il se termine par un projet
 complet, un distributeur de snacks et de café qui accepte les pièces de 0,10 €,
-0,20 €, 0,50 €, 1 € et 2 € et stocke ses données en JSON. Ce projet reste dans le
-cours Python. Le [cours FastAPI](https://github.com/yugmerabtene/fastApi), qui
-vient ensuite, approfondit le web et les bases de données avec son propre projet
-et MongoDB.
+0,20 €, 0,50 €, 1 € et 2 €. Le projet existe en deux versions : une version
+procédurale sans JSON, qui garde les données en mémoire, et une version avec
+stockage JSON. Ce projet reste dans le cours Python. Le
+[cours FastAPI](https://github.com/yugmerabtene/fastApi), qui vient ensuite,
+approfondit le web et les bases de données avec son propre projet et MongoDB.
 
 ## Public visé
 
@@ -133,10 +134,11 @@ standard, sauf mention contraire.
 | # | Chapitre | Contenu |
 |---|----------|---------|
 | 39 | [Une base de données avec JSON](39-bases-donnees-json.md) | Schéma, chargement, validation, sauvegarde atomique |
-| 40 | [Projet : distributeur](40-projet-distributeur.md) | Assemblage, rendu de monnaie, tests, extensions |
+| 40 | [Projet : distributeur](40-projet-distributeur.md) | Deux versions, rendu de monnaie, tests, extensions |
 
 Le code du projet se trouve dans [`projet/`](projet/) avec un
-[README](projet/README.md) pour l'installation et l'exécution.
+[README](projet/README.md) pour l'installation et l'exécution. Deux versions sont
+fournies : procédurale sans JSON et orientée objet avec JSON.
 
 ## Conventions
 

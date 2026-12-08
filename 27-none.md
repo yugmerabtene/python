@@ -13,6 +13,7 @@
 `None` représente l'absence de valeur. Il n'existe qu'un seul objet `None`.
 
 ```python
+# Exemple : Une valeur unique.
 x = None
 print(x)
 print(type(x))
@@ -36,6 +37,7 @@ False
 Une fonction sans `return` renvoie `None`.
 
 ```python
+# Exemple : Fonctions sans return.
 def saluer():
     print("bonjour")
 
@@ -54,6 +56,7 @@ None
 Les méthodes qui modifient sur place renvoient souvent `None` :
 
 ```python
+# Exemple : Fonctions sans return.
 nombres = [3, 1, 2]
 resultat = nombres.sort()
 print(resultat)
@@ -70,6 +73,7 @@ None
 ## 3. `is None`, pas `== None`
 
 ```python
+# Exemple : is None, pas == None.
 x = None
 print(x is None)
 print(x == None)
@@ -89,6 +93,7 @@ ce qui est correct pour un singleton, et ne dépend pas d'une éventuelle métho
 ## 4. `None` n'est pas `False`
 
 ```python
+# Exemple : None n'est pas False.
 print(None == False)
 print(None == 0)
 print(None == "")
@@ -109,6 +114,7 @@ False
 ## 5. Valeur par défaut
 
 ```python
+# Exemple : Valeur par défaut.
 def afficher(message=None):
     if message is None:
         message = "aucun message"
@@ -130,6 +136,7 @@ N'utilisez pas un type mutable comme valeur par défaut (`def f(x=[])`) : la lis
 serait partagée entre les appels. Utilisez `None` :
 
 ```python
+# Exemple : Valeur par défaut.
 def ajouter(element, liste=None):
     if liste is None:
         liste = []
@@ -140,6 +147,7 @@ def ajouter(element, liste=None):
 ## 6. Attribut optionnel
 
 ```python
+# Exemple : Attribut optionnel.
 class Client:
     def __init__(self, nom, email=None):
         self.nom = nom
@@ -163,6 +171,7 @@ True
 `None` sert parfois de marqueur « pas encore défini » :
 
 ```python
+# Exemple : Sentinelle.
 def chercher(valeurs, cible):
     for i, v in enumerate(valeurs):
         if v == cible:
@@ -184,6 +193,7 @@ None
 Si `None` est une valeur valide possible, utilisez une sentinelle dédiée :
 
 ```python
+# Exemple : Sentinelle.
 ABSENT = object()
 
 def chercher(valeurs, cible):
@@ -198,6 +208,7 @@ def chercher(valeurs, cible):
 1. Faire une opération avec `None` :
 
 ```python
+# Exemple : Pièges.
 None + 1
 ```
 
@@ -208,6 +219,7 @@ TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'
 2. Confondre absence et valeur vide :
 
 ```python
+# Exemple : Pièges.
 d = {"email": None}
 print("email" in d)
 print(d.get("email"))
@@ -234,6 +246,7 @@ seule la clé `email` existe. Utilisez `"cle" in d` pour distinguer.
 Avec les annotations :
 
 ```python
+# Exemple : Typage optionnel.
 def trouver(nom: str) -> str | None:
     if nom == "Alice":
         return "trouvé"

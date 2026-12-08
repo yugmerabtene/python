@@ -48,6 +48,7 @@ Python délimite les blocs par l'indentation, pas par des accolades. Quatre
 espaces par niveau sont la convention (PEP 8).
 
 ```python
+# Exemple : Indentation significative.
 if True:
     print("dans le bloc")
 print("hors du bloc")
@@ -70,6 +71,7 @@ Règles :
 Exemple d'erreur volontaire :
 
 ```python
+# Exemple : Indentation significative.
 if True:
 print("erreur")
 ```
@@ -119,6 +121,7 @@ Signature simplifiée :
 - `flush` : force l'écriture immédiate.
 
 ```python
+# Exemple : La fonction print().
 print("a", "b", "c")
 print("a", "b", "c", sep="-")
 print("sans retour", end="")
@@ -136,6 +139,7 @@ sans retour à la ligne
 `print()` renvoie toujours `None` :
 
 ```python
+# Exemple : La fonction print().
 resultat = print("x")
 print(resultat)
 ```
@@ -150,6 +154,7 @@ None
 ## 6. Afficher des nombres et des calculs
 
 ```python
+# Exemple : Afficher des nombres et des calculs.
 print(3 + 3)
 print(2 * 5)
 print("J'ai", 35, "ans")
@@ -174,6 +179,7 @@ Avec `print()` et une virgule, les types sont convertis automatiquement en
 chaînes :
 
 ```python
+# Exemple : Mélanger types et chaînes.
 age = 20
 print("Âge :", age)
 ```
@@ -187,6 +193,7 @@ print("Âge :", age)
 Avec l'opérateur `+`, la conversion n'est pas automatique :
 
 ```python
+# Exemple : Mélanger types et chaînes.
 print("Âge : " + age)
 ```
 
@@ -225,6 +232,7 @@ Une chaîne placée immédiatement après une définition de fonction, classe ou
 module est une **docstring**, pas un commentaire :
 
 ```python
+# Exemple : Docstrings.
 def aire(largeur, hauteur):
     """Renvoie l'aire d'un rectangle."""
     return largeur * hauteur
@@ -247,6 +255,7 @@ accessible via `__doc__`. Elle est utilisée par `help()`.
 Une chaîne entre triples guillemets peut couvrir plusieurs lignes :
 
 ```python
+# Exemple : Chaînes multilignes.
 texte = """Première ligne
 Deuxième ligne"""
 print(texte)

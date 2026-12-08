@@ -12,6 +12,7 @@
 ## 1. Importer et utiliser des chaînes brutes
 
 ```python
+# Exemple : Importer et utiliser des chaînes brutes.
 import re
 
 texte = "Le prix est 12 euros"
@@ -51,6 +52,7 @@ ne sont pas interprétés deux fois.
 | `\b` | frontière de mot |
 
 ```python
+# Exemple : Métacaractères de base.
 import re
 
 print(re.findall(r"\d+", "a1 b22 c333"))
@@ -73,6 +75,7 @@ print(re.findall(r"\bcat\b", "cat concat cat."))
 - `fullmatch` exige que **toute** la chaîne corresponde.
 
 ```python
+# Exemple : match, search, fullmatch.
 import re
 
 print(re.match(r"\d+", "123abc"))
@@ -98,6 +101,7 @@ Les objets `Match` ont une adresse et une représentation qui varient. Utilisez
 ## 4. `findall` et `finditer`
 
 ```python
+# Exemple : findall et finditer.
 import re
 
 texte = "a1 b22 c333"
@@ -120,6 +124,7 @@ for m in re.finditer(r"\d+", texte):
 Avec des groupes, `findall` renvoie les groupes :
 
 ```python
+# Exemple : findall et finditer.
 import re
 
 print(re.findall(r"(\w)(\d+)", "a1 b22"))
@@ -134,6 +139,7 @@ print(re.findall(r"(\w)(\d+)", "a1 b22"))
 ## 5. Groupes nommés
 
 ```python
+# Exemple : Groupes nommés.
 import re
 
 m = re.search(r"(?P<annee>\d{4})-(?P<mois>\d{2})", "date 2026-01")
@@ -171,6 +177,7 @@ a# b22
 `sub` accepte une chaîne ou une fonction :
 
 ```python
+# Exemple : Remplacer et découper.
 import re
 
 print(re.sub(r"\d+", lambda m: str(int(m.group()) * 2), "a1 b22"))
@@ -188,6 +195,7 @@ Par défaut, les quantificateurs sont **gourmands** : ils prennent le plus
 possible. Ajoutez `?` pour être minimal.
 
 ```python
+# Exemple : Greedy et non-greedy.
 import re
 
 texte = "<a><b>"
@@ -205,6 +213,7 @@ print(re.findall(r"<.*?>", texte))
 ## 8. Options (flags)
 
 ```python
+# Exemple : Options (flags).
 import re
 
 print(re.findall(r"python", "Python python", re.IGNORECASE))
@@ -258,6 +267,7 @@ print(m.groupdict())
 Si le même motif sert souvent, compilez-le :
 
 ```python
+# Exemple : Compiler un motif.
 import re
 
 motif = re.compile(r"\d+")
@@ -275,6 +285,7 @@ Python met déjà en cache les motifs récents, mais `compile` clarifie le code.
 ## 11. Assertions (lookaround)
 
 ```python
+# Exemple : Assertions (lookaround).
 import re
 
 print(re.findall(r"\d+(?= €)", "10 € 20 $ 30 €"))
@@ -296,6 +307,7 @@ print(re.findall(r"(?<=\$)\d+", "10 € $20 $30"))
 ## 12. Échapper un texte littéral
 
 ```python
+# Exemple : Échapper un texte littéral.
 import re
 
 print(re.escape("a.b*c"))

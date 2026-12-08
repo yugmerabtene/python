@@ -28,6 +28,7 @@ Le module standard s'appelle `json`.
 ## 2. `dumps` : Python vers JSON
 
 ```python
+# Exemple : dumps : Python vers JSON.
 import json
 
 data = {"nom": "Café", "prix": 1.5, "stock": 10, "disponible": True}
@@ -45,6 +46,7 @@ print(texte)
 Par défaut, les caractères non ASCII sont échappés. Pour les conserver :
 
 ```python
+# Exemple : dumps : Python vers JSON.
 print(json.dumps(data, ensure_ascii=False))
 ```
 
@@ -57,6 +59,7 @@ print(json.dumps(data, ensure_ascii=False))
 ## 3. Indentation et tri
 
 ```python
+# Exemple : Indentation et tri.
 import json
 
 data = {"b": 2, "a": 1}
@@ -76,6 +79,7 @@ print(json.dumps(data, indent=2, sort_keys=True))
 compact, utilisez `separators` :
 
 ```python
+# Exemple : Indentation et tri.
 print(json.dumps(data, separators=(",", ":")))
 ```
 
@@ -88,6 +92,7 @@ print(json.dumps(data, separators=(",", ":")))
 ## 4. `loads` : JSON vers Python
 
 ```python
+# Exemple : loads : JSON vers Python.
 import json
 
 texte = '{"nom": "Café", "prix": 1.5, "stock": 10}'
@@ -125,6 +130,7 @@ Un JSON invalide lève `json.JSONDecodeError`.
 Écrire :
 
 ```python
+# Exemple : Fichiers JSON.
 import json
 
 data = {"nom": "Café", "prix": 1.5}
@@ -136,6 +142,7 @@ with open("produits.json", "w", encoding="utf-8") as f:
 Lire :
 
 ```python
+# Exemple : Fichiers JSON.
 import json
 
 with open("produits.json", encoding="utf-8") as f:
@@ -160,6 +167,7 @@ Un `set`, un `datetime` ou un objet personnalisé ne sont pas sérialisables
 directement.
 
 ```python
+# Exemple : Types non sérialisables.
 import json
 
 json.dumps({"tags": {"a", "b"}})
@@ -172,6 +180,7 @@ TypeError: Object of type set is not JSON serializable
 Solutions : convertir avant.
 
 ```python
+# Exemple : Types non sérialisables.
 import json
 
 data = {"tags": sorted({"a", "b"})}
@@ -187,6 +196,7 @@ print(json.dumps(data))
 Pour les dates, fournissez une fonction `default` :
 
 ```python
+# Exemple : Types non sérialisables.
 import json
 from datetime import datetime
 
@@ -209,6 +219,7 @@ print(json.dumps({"date": datetime(2026, 1, 15, 10, 30)}, default=encoder))
 `object_hook` permet de convertir les objets JSON en objets Python adaptés :
 
 ```python
+# Exemple : Transformer à la lecture.
 import json
 from datetime import datetime
 
@@ -233,6 +244,7 @@ Par défaut, `NaN` et `Infinity` sont écrits sans guillemets, ce qui n'est pas 
 JSON strict :
 
 ```python
+# Exemple : Nombres spéciaux.
 import json
 import math
 
@@ -248,6 +260,7 @@ print(json.dumps({"x": math.inf}))
 Pour interdire ces valeurs :
 
 ```python
+# Exemple : Nombres spéciaux.
 print(json.dumps({"x": math.inf}, allow_nan=False))
 ```
 
@@ -274,6 +287,7 @@ les types avant usage.
 JSON peut servir de « base de données » pour de petits volumes :
 
 ```python
+# Exemple : JSON comme stockage simple.
 import json
 from pathlib import Path
 

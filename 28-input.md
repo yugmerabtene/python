@@ -12,6 +12,7 @@
 ## 1. `input` renvoie une chaîne
 
 ```python
+# Exemple : input renvoie une chaîne.
 nom = input("Votre nom : ")
 print("Bonjour", nom)
 ```
@@ -27,6 +28,7 @@ La valeur saisie est **toujours** une chaîne, même si l'utilisateur tape un
 nombre.
 
 ```python
+# Exemple : input renvoie une chaîne.
 age = input("Votre âge : ")
 print(type(age))
 ```
@@ -38,6 +40,7 @@ print(type(age))
 ## 2. Convertir
 
 ```python
+# Exemple : Convertir.
 age = int(input("Votre âge : "))
 print(age + 1)
 ```
@@ -47,6 +50,7 @@ Si l'utilisateur entre autre chose qu'un entier, le programme lève `ValueError`
 ## 3. Valider avec une boucle
 
 ```python
+# Exemple : Valider avec une boucle.
 def demander_entier(prompt):
     while True:
         try:
@@ -71,6 +75,7 @@ Votre âge : 30
 ## 4. Plusieurs valeurs
 
 ```python
+# Exemple : Plusieurs valeurs.
 a, b = input("Deux nombres séparés par un espace : ").split()
 print(int(a) + int(b))
 ```
@@ -83,6 +88,7 @@ Deux nombres séparés par un espace : 3 4
 Pour une liste de nombres :
 
 ```python
+# Exemple : Plusieurs valeurs.
 valeurs = [int(x) for x in input("Nombres : ").split(",")]
 print(sum(valeurs))
 ```
@@ -95,6 +101,7 @@ Nombres : 1,2,3
 ## 5. Oui / non
 
 ```python
+# Exemple : Oui / non.
 def demander_oui_non(prompt):
     while True:
         reponse = input(prompt).strip().lower()
@@ -117,6 +124,7 @@ else:
 - `KeyboardInterrupt` : `Ctrl+C`.
 
 ```python
+# Exemple : Fin de flux et interruption.
 try:
     nom = input("Votre nom : ")
 except EOFError:
@@ -150,6 +158,7 @@ rend testables sans terminal.
 explicite.
 
 ```python
+# Exemple : Sécurité : jamais eval.
 texte = input("Nombre : ")
 nombre = float(texte)
 ```

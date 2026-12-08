@@ -25,6 +25,7 @@ Ajoutez `"b"` pour le binaire (`"rb"`, `"wb"`).
 ## 2. Écrire avec `"w"`
 
 ```python
+# Exemple : Écrire avec "w".
 with open("notes.txt", "w", encoding="utf-8") as f:
     f.write("première ligne\n")
     f.write("deuxième ligne\n")
@@ -33,6 +34,7 @@ with open("notes.txt", "w", encoding="utf-8") as f:
 Le fichier est créé s'il n'existe pas, **écrasé** s'il existe.
 
 ```python
+# Exemple : Écrire avec "w".
 with open("notes.txt", "w", encoding="utf-8") as f:
     f.write("nouveau contenu\n")
 ```
@@ -42,6 +44,7 @@ Après cette seconde écriture, l'ancien contenu a disparu.
 ## 3. Ajouter avec `"a"`
 
 ```python
+# Exemple : Ajouter avec "a".
 with open("notes.txt", "a", encoding="utf-8") as f:
     f.write("ligne ajoutée\n")
 ```
@@ -51,6 +54,7 @@ with open("notes.txt", "a", encoding="utf-8") as f:
 ## 4. Créer avec `"x"`
 
 ```python
+# Exemple : Créer avec "x".
 try:
     with open("unique.txt", "x", encoding="utf-8") as f:
         f.write("créé une seule fois\n")
@@ -63,6 +67,7 @@ except FileExistsError:
 ## 5. `writelines`
 
 ```python
+# Exemple : writelines.
 lignes = ["Café\n", "Snack\n", "Eau\n"]
 with open("produits.txt", "w", encoding="utf-8") as f:
     f.writelines(lignes)
@@ -73,6 +78,7 @@ with open("produits.txt", "w", encoding="utf-8") as f:
 ## 6. `print` vers un fichier
 
 ```python
+# Exemple : print vers un fichier.
 with open("sortie.txt", "w", encoding="utf-8") as f:
     print("bonjour", file=f)
     print("monde", file=f)
@@ -83,6 +89,7 @@ with open("sortie.txt", "w", encoding="utf-8") as f:
 ## 7. Vérifier le résultat
 
 ```python
+# Exemple : Vérifier le résultat.
 with open("sortie.txt", encoding="utf-8") as f:
     print(f.read())
 ```
@@ -97,6 +104,7 @@ monde
 ## 8. `pathlib` : `write_text`
 
 ```python
+# Exemple : pathlib : write_text.
 from pathlib import Path
 
 Path("message.txt").write_text("contenu\n", encoding="utf-8")
@@ -105,6 +113,7 @@ Path("message.txt").write_text("contenu\n", encoding="utf-8")
 `write_text` écrase le fichier. Pour ajouter, ouvrez en mode `"a"`.
 
 ```python
+# Exemple : pathlib : write_text.
 with open("message.txt", "a", encoding="utf-8") as f:
     f.write("suite\n")
 ```
@@ -117,6 +126,7 @@ Sous Windows, le saut de ligne natif est `\r\n`. En mode texte, Python traduit
 Pour contrôler précisément :
 
 ```python
+# Exemple : Nouvelle ligne portable.
 with open("fichier.txt", "w", encoding="utf-8", newline="\n") as f:
     f.write("a\nb\n")
 ```
@@ -126,6 +136,7 @@ Pour un échange de données, `newline="\n"` garantit un contenu identique parto
 ## 10. Fichiers binaires
 
 ```python
+# Exemple : Fichiers binaires.
 donnees = b"\x00\x01\x02"
 with open("donnees.bin", "wb") as f:
     f.write(donnees)
@@ -139,6 +150,7 @@ On n'utilise pas `encoding` en mode binaire.
 programme s'arrête. Écrivez dans un fichier temporaire puis renommez :
 
 ```python
+# Exemple : Écriture atomique.
 from pathlib import Path
 import os
 
@@ -161,6 +173,7 @@ fichiers.
 6. Écrire dans un chemin dont le dossier n'existe pas :
 
 ```python
+# Exemple : Pièges.
 with open("dossier/absent/f.txt", "w") as f:
     f.write("x")
 ```
@@ -172,6 +185,7 @@ FileNotFoundError: [Errno 2] No such file or directory
 Créez le dossier d'abord :
 
 ```python
+# Exemple : Pièges.
 from pathlib import Path
 
 Path("dossier/absent").mkdir(parents=True, exist_ok=True)

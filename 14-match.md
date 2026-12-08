@@ -15,6 +15,7 @@
 un simple `switch` : les motifs peuvent déstructurer des données.
 
 ```python
+# Exemple : Principe.
 def classer(code):
     match code:
         case 200:
@@ -43,6 +44,7 @@ autre
 ## 2. Alternatives
 
 ```python
+# Exemple : Alternatives.
 def categorie(code):
     match code:
         case 200 | 201 | 204:
@@ -69,6 +71,7 @@ erreur client
 Un nom non qualifié capture la valeur :
 
 ```python
+# Exemple : Capture de valeur.
 def decrire(x):
     match x:
         case 0:
@@ -94,6 +97,7 @@ avant d'autres cas les rend inaccessibles.
 Un motif peut être précisé par une garde :
 
 ```python
+# Exemple : Gardes (if).
 def signe(x):
     match x:
         case n if n > 0:
@@ -116,6 +120,7 @@ négatif
 ## 5. Motifs de séquence
 
 ```python
+# Exemple : Motifs de séquence.
 def paire(valeurs):
     match valeurs:
         case []:
@@ -149,6 +154,7 @@ reste sous forme de liste.
 ## 6. Motifs de dictionnaire
 
 ```python
+# Exemple : Motifs de dictionnaire.
 def decrire_utilisateur(data):
     match data:
         case {"nom": nom, "age": age}:
@@ -174,6 +180,7 @@ Un motif de dictionnaire ne vérifie que les clés mentionnées. Les autres clé
 sont ignorées, sauf si vous demandez le reste avec `**reste`.
 
 ```python
+# Exemple : Motifs de dictionnaire.
 data = {"nom": "Alice", "age": 30, "ville": "Lyon"}
 
 match data:
@@ -190,6 +197,7 @@ Alice {'age': 30, 'ville': 'Lyon'}
 ## 7. Motifs de classe
 
 ```python
+# Exemple : Motifs de classe.
 class Point:
     __match_args__ = ("x", "y")
 
@@ -230,6 +238,7 @@ Pour comparer à une constante (au lieu de capturer), utilisez un nom qualifié
 (pointé) :
 
 ```python
+# Exemple : Motifs de valeur.
 from enum import Enum
 
 
@@ -263,6 +272,7 @@ Contrairement au `switch` de C, il n'y a pas de passage automatique au cas
 suivant. Un seul cas s'exécute.
 
 ```python
+# Exemple : Pas de « fallthrough ».
 def test(x):
     match x:
         case 1:

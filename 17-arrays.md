@@ -15,6 +15,7 @@ Une liste Python est un tableau de **références** vers des objets. Un `array`
 du module `array` stocke des **valeurs brutes** d'un seul type.
 
 ```python
+# Exemple : Liste ou tableau.
 import array
 
 nombres = array.array("i", [1, 2, 3])
@@ -54,6 +55,7 @@ Inconvénient : un seul type d'élément, opérations plus limitées qu'une list
 La taille exacte dépend de la plateforme. `itemsize` la donne :
 
 ```python
+# Exemple : Codes de type.
 import array
 
 a = array.array("i", [1, 2, 3])
@@ -71,6 +73,7 @@ print(len(a))
 ## 3. Créer un tableau
 
 ```python
+# Exemple : Créer un tableau.
 import array
 
 a = array.array("i", [1, 2, 3])
@@ -93,6 +96,7 @@ array('i', [0, 0, 0, 0])
 Un type incompatible lève `TypeError` :
 
 ```python
+# Exemple : Créer un tableau.
 array.array("i", [1, 2.5])
 ```
 
@@ -103,6 +107,7 @@ TypeError: 'float' object cannot be interpreted as an integer
 ## 4. Accès et modification
 
 ```python
+# Exemple : Accès et modification.
 import array
 
 a = array.array("i", [10, 20, 30])
@@ -127,6 +132,7 @@ Le slicing d'un `array` renvoie un `array`, pas une liste.
 ## 5. Ajouter et insérer
 
 ```python
+# Exemple : Ajouter et insérer.
 import array
 
 a = array.array("i", [1, 2])
@@ -147,6 +153,7 @@ array('i', [0, 1, 2, 3, 4, 5])
 ## 6. Supprimer
 
 ```python
+# Exemple : Supprimer.
 import array
 
 a = array.array("i", [1, 2, 2, 3])
@@ -171,6 +178,7 @@ array('i', [1, 2])
 ## 7. Rechercher
 
 ```python
+# Exemple : Rechercher.
 import array
 
 a = array.array("i", [1, 2, 2, 3])
@@ -190,6 +198,7 @@ True
 ## 8. Inverser et trier
 
 ```python
+# Exemple : Inverser et trier.
 import array
 
 a = array.array("i", [3, 1, 2])
@@ -210,6 +219,7 @@ array('i', [2, 1, 3])
 ## 9. Conversion avec d'autres types
 
 ```python
+# Exemple : Conversion avec d'autres types.
 import array
 
 a = array.array("i", [1, 2, 3])
@@ -227,6 +237,7 @@ print(array.array("i", (4, 5)).tolist())
 ## 10. Représentation binaire
 
 ```python
+# Exemple : Représentation binaire.
 import array
 
 a = array.array("i", [1, 2])
@@ -244,6 +255,7 @@ b'\x01\x00\x00\x00\x02\x00\x00\x00'
 `tobytes()` produit les octets bruts. `frombytes()` fait l'inverse :
 
 ```python
+# Exemple : Représentation binaire.
 import array
 
 brut = array.array("i", [7]).tobytes()
@@ -261,6 +273,7 @@ array('i', [7])
 ## 11. Fichiers binaires
 
 ```python
+# Exemple : Fichiers binaires.
 import array
 
 a = array.array("i", [1, 2, 3])
@@ -285,6 +298,7 @@ plateforme (taille et ordre des octets).
 ## 12. Comparaison avec une liste
 
 ```python
+# Exemple : Comparaison avec une liste.
 import array
 import sys
 

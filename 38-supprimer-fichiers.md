@@ -12,6 +12,7 @@
 ## 1. Supprimer un fichier avec `os`
 
 ```python
+# Exemple : Supprimer un fichier avec os.
 import os
 
 with open("notes.txt", "w", encoding="utf-8") as f:
@@ -31,6 +32,7 @@ fichier supprimé
 `FileNotFoundError` est levée.
 
 ```python
+# Exemple : Supprimer un fichier avec os.
 import os
 
 try:
@@ -48,6 +50,7 @@ déjà absent
 ## 2. Supprimer avec `pathlib`
 
 ```python
+# Exemple : Supprimer avec pathlib.
 from pathlib import Path
 
 Path("notes_pathlib.txt").write_text("à supprimer", encoding="utf-8")
@@ -64,6 +67,7 @@ fichier supprimé
 Pour ignorer l'absence :
 
 ```python
+# Exemple : Supprimer avec pathlib.
 Path("notes_pathlib.txt").unlink(missing_ok=True)
 print("aucune erreur")
 ```
@@ -73,6 +77,7 @@ print("aucune erreur")
 ## 3. Supprimer un dossier vide
 
 ```python
+# Exemple : Supprimer un dossier vide.
 from pathlib import Path
 
 Path("dossier_vide").mkdir(exist_ok=True)
@@ -91,6 +96,7 @@ dossier supprimé
 Avec `os` :
 
 ```python
+# Exemple : Supprimer un dossier vide.
 import os
 
 os.makedirs("dossier_vide_os", exist_ok=True)
@@ -103,6 +109,7 @@ print("dossier supprimé")
 Utilisez `shutil.rmtree` avec prudence.
 
 ```python
+# Exemple : Supprimer un dossier et son contenu.
 import shutil
 from pathlib import Path
 
@@ -124,6 +131,7 @@ Cette opération est **irréversible** et supprime tout le contenu. Vérifiez le
 chemin avant.
 
 ```python
+# Exemple : Supprimer un dossier et son contenu.
 import shutil
 from pathlib import Path
 
@@ -139,6 +147,7 @@ if cible.is_dir():
 ## 5. Vérifier avant de supprimer
 
 ```python
+# Exemple : Vérifier avant de supprimer.
 from pathlib import Path
 
 p = Path("notes_verif.txt")
@@ -162,6 +171,7 @@ fichier supprimé
 ## 6. Permissions
 
 ```python
+# Exemple : Permissions.
 import os
 import shutil
 from pathlib import Path
@@ -202,6 +212,7 @@ Quelques règles :
 5. Préférez déplacer vers une corbeille pour les données importantes.
 
 ```python
+# Exemple : Suppression sécurisée.
 from pathlib import Path
 
 def supprimer_fichier(chemin):
@@ -219,6 +230,7 @@ Ce garde-fou est volontairement simple ; adaptez-le à votre contexte.
 `tempfile` crée des fichiers et dossiers temporaires, supprimés proprement.
 
 ```python
+# Exemple : Fichiers temporaires.
 import tempfile
 from pathlib import Path
 
@@ -232,6 +244,7 @@ Path(nom).unlink()
 Pour un dossier temporaire :
 
 ```python
+# Exemple : Fichiers temporaires.
 import tempfile
 from pathlib import Path
 
@@ -259,6 +272,7 @@ dossier peut coûter cher. Avant toute suppression récursive, affichez le chemi
 absolu et demandez confirmation si l'opération est lancée par un humain.
 
 ```python
+# Exemple : Ne pas supprimer .venv par erreur.
 from pathlib import Path
 
 cible = Path("a_supprimer").resolve()

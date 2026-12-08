@@ -14,6 +14,7 @@
 On crée d'abord un petit fichier d'exemple, puis on le lit :
 
 ```python
+# Exemple : Ouvrir avec with.
 with open("exemple.txt", "w", encoding="utf-8") as f:
     f.write("ligne 1\nligne 2\nligne 3\n")
 
@@ -40,6 +41,7 @@ Le mode par défaut est `"r"` (lecture, texte). Précisez toujours
 ## 2. Préparer un fichier d'exemple
 
 ```python
+# Exemple : Préparer un fichier d'exemple.
 with open("exemple.txt", "w", encoding="utf-8") as f:
     f.write("ligne 1\nligne 2\nligne 3\n")
 ```
@@ -47,6 +49,7 @@ with open("exemple.txt", "w", encoding="utf-8") as f:
 ## 3. `read()` : tout le contenu
 
 ```python
+# Exemple : read() : tout le contenu.
 with open("exemple.txt", encoding="utf-8") as f:
     contenu = f.read()
 
@@ -66,6 +69,7 @@ ligne 3
 ## 4. `readline()` : une ligne
 
 ```python
+# Exemple : readline() : une ligne.
 with open("exemple.txt", encoding="utf-8") as f:
     print(repr(f.readline()))
     print(repr(f.readline()))
@@ -83,6 +87,7 @@ La chaîne contient le `\n` final.
 ## 5. `readlines()` : toutes les lignes
 
 ```python
+# Exemple : readlines() : toutes les lignes.
 with open("exemple.txt", encoding="utf-8") as f:
     lignes = f.readlines()
 
@@ -100,6 +105,7 @@ print(lignes)
 Plus économe en mémoire pour les gros fichiers :
 
 ```python
+# Exemple : Itérer sur le fichier.
 with open("exemple.txt", encoding="utf-8") as f:
     for numero, ligne in enumerate(f, start=1):
         print(numero, ligne.strip())
@@ -118,6 +124,7 @@ with open("exemple.txt", encoding="utf-8") as f:
 ## 7. Lire par morceaux
 
 ```python
+# Exemple : Lire par morceaux.
 with open("exemple.txt", encoding="utf-8") as f:
     morceau = f.read(7)
 
@@ -135,6 +142,7 @@ Un argument de `read(n)` limite à `n` caractères.
 ## 8. `seek` et `tell`
 
 ```python
+# Exemple : seek et tell.
 with open("exemple.txt", encoding="utf-8") as f:
     print(f.tell())
     f.read(5)
@@ -160,6 +168,7 @@ aléatoires.
 ## 9. Fichier absent
 
 ```python
+# Exemple : Fichier absent.
 try:
     with open("absent.txt", encoding="utf-8") as f:
         contenu = f.read()
@@ -176,6 +185,7 @@ fichier introuvable
 Vérifier d'abord est aussi possible :
 
 ```python
+# Exemple : Fichier absent.
 from pathlib import Path
 
 if Path("absent.txt").exists():
@@ -195,6 +205,7 @@ absent
 On fabrique un fichier binaire qui n'est pas de l'UTF-8 valide :
 
 ```python
+# Exemple : Erreur d'encodage.
 from pathlib import Path
 
 Path("binaire.dat").write_bytes(b"\xff\xfe\x00")
@@ -217,6 +228,7 @@ Pour un vrai fichier binaire, ouvrez en mode `"rb"` et lisez des octets.
 ## 11. `pathlib` : alternative moderne
 
 ```python
+# Exemple : pathlib : alternative moderne.
 from pathlib import Path
 
 p = Path("exemple.txt")
@@ -239,6 +251,7 @@ reste préférable.
 ## 12. Compteur de lignes et de mots
 
 ```python
+# Exemple : Compteur de lignes et de mots.
 with open("exemple.txt", encoding="utf-8") as f:
     lignes = 0
     mots = 0

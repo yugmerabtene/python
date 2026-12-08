@@ -14,6 +14,7 @@
 Elle reçoit `self` et travaille sur un objet précis.
 
 ```python
+# Exemple : Méthode d'instance.
 class Produit:
     def __init__(self, nom, prix):
         self.nom = nom
@@ -38,6 +39,7 @@ Café : 1.50 €
 Décorée par `@classmethod`, elle reçoit la classe (`cls`), pas l'instance.
 
 ```python
+# Exemple : Méthode de classe.
 class Produit:
     def __init__(self, nom, prix):
         self.nom = nom
@@ -63,6 +65,7 @@ Café 1.5
 `depuis_chaine` obtient une instance de la sous-classe.
 
 ```python
+# Exemple : Méthode de classe.
 class ProduitBio(Produit):
     pass
 
@@ -83,6 +86,7 @@ Décorée par `@staticmethod`, elle ne reçoit ni `self` ni `cls`. C'est une fon
 rangée dans la classe pour des raisons d'organisation.
 
 ```python
+# Exemple : Méthode statique.
 class Produit:
     @staticmethod
     def tva(prix, taux=0.20):
@@ -116,6 +120,7 @@ dépend du besoin.
 Un `@classmethod` sert souvent à proposer une autre façon de construire un objet.
 
 ```python
+# Exemple : Constructeurs alternatifs.
 from datetime import datetime
 
 
@@ -145,6 +150,7 @@ On trouve ce schéma dans la bibliothèque standard (`dict.fromkeys`,
 ## 6. Compteur de classe
 
 ```python
+# Exemple : Compteur de classe.
 class Produit:
     total = 0
 

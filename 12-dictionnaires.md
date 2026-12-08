@@ -14,6 +14,7 @@
 Un dictionnaire associe des **clés** hachables à des **valeurs**.
 
 ```python
+# Exemple : Créer un dictionnaire.
 personne = {
     "nom": "Alice",
     "age": 30,
@@ -36,6 +37,7 @@ print(len(personne))
 Autres constructeurs :
 
 ```python
+# Exemple : Créer un dictionnaire.
 vide = {}
 depuis_paires = dict([("a", 1), ("b", 2)])
 depuis_mots_cles = dict(a=1, b=2)
@@ -57,6 +59,7 @@ Les clés doivent être **hachables** : chaînes, nombres, tuples d'immuables,
 `frozenset`. Une liste ne peut pas être clé.
 
 ```python
+# Exemple : Contraintes sur les clés.
 d = {(1, 2): "ok"}
 print(d[(1, 2)])
 
@@ -80,6 +83,7 @@ Les clés sont uniques. Réaffecter une clé remplace la valeur.
 ## 3. Accéder aux valeurs
 
 ```python
+# Exemple : Accéder aux valeurs.
 personne = {"nom": "Alice", "age": 30}
 
 print(personne["nom"])
@@ -102,6 +106,7 @@ KeyError: 'email'
 Pour éviter l'exception, utilisez `get()` :
 
 ```python
+# Exemple : Accéder aux valeurs.
 print(personne.get("email"))
 print(personne.get("email", "inconnu"))
 ```
@@ -117,6 +122,7 @@ inconnu
 manque :
 
 ```python
+# Exemple : Accéder aux valeurs.
 personne.setdefault("email", "a@example.com")
 print(personne)
 ```
@@ -130,6 +136,7 @@ print(personne)
 ## 4. Ajouter et modifier
 
 ```python
+# Exemple : Ajouter et modifier.
 personne = {"nom": "Alice"}
 
 personne["age"] = 30
@@ -146,6 +153,7 @@ print(personne)
 Mise à jour en masse avec `update()` ou `|` :
 
 ```python
+# Exemple : Ajouter et modifier.
 personne = {"nom": "Alice", "age": 30}
 personne.update({"age": 31, "ville": "Lyon"})
 print(personne)
@@ -167,6 +175,7 @@ print(fusion)
 ## 5. Supprimer
 
 ```python
+# Exemple : Supprimer.
 d = {"a": 1, "b": 2, "c": 3}
 
 print(d.pop("b"))
@@ -188,6 +197,7 @@ print(d)
 - `clear()` vide le dictionnaire.
 
 ```python
+# Exemple : Supprimer.
 d = {"a": 1, "b": 2}
 print(d.popitem())
 print(d)
@@ -203,6 +213,7 @@ print(d)
 ## 6. Parcourir
 
 ```python
+# Exemple : Parcourir.
 d = {"a": 1, "b": 2}
 
 for cle in d:
@@ -234,6 +245,7 @@ Itérer sur un dictionnaire donne les **clés** par défaut.
 reflètent les modifications du dictionnaire.
 
 ```python
+# Exemple : Vues dynamiques.
 d = {"a": 1}
 cles = d.keys()
 d["b"] = 2
@@ -251,6 +263,7 @@ print(list(cles))
 Depuis Python 3.7, l'ordre d'insertion est garanti :
 
 ```python
+# Exemple : Ordre d'insertion.
 d = {}
 d["z"] = 1
 d["a"] = 2
@@ -268,6 +281,7 @@ Ce n'est pas un tri : c'est l'ordre d'ajout.
 ## 9. Dictionnaires imbriqués
 
 ```python
+# Exemple : Dictionnaires imbriqués.
 utilisateurs = {
     "alice": {"age": 30, "ville": "Paris"},
     "bob": {"age": 25, "ville": "Lyon"},
@@ -291,6 +305,7 @@ cascade si nécessaire.
 ## 10. Compréhensions de dictionnaire
 
 ```python
+# Exemple : Compréhensions de dictionnaire.
 carres = {n: n * n for n in range(4)}
 print(carres)
 
@@ -308,6 +323,7 @@ print(inverse)
 ## 11. Copier
 
 ```python
+# Exemple : Copier.
 a = {"x": [1, 2]}
 b = a.copy()
 b["x"].append(3)
@@ -328,6 +344,7 @@ False
 La copie est superficielle. Pour une copie profonde :
 
 ```python
+# Exemple : Copier.
 import copy
 
 a = {"x": [1, 2]}
@@ -347,6 +364,7 @@ print(b)
 ## 12. Mesurer et vérifier
 
 ```python
+# Exemple : Mesurer et vérifier.
 d = {"a": 1, "b": 2}
 print("a" in d)
 print("z" in d)

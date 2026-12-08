@@ -13,19 +13,38 @@ Construire une application en ligne de commande qui :
 Le code complet et commenté se trouve dans le dossier [`projet/`](projet/). Ce
 chapitre explique les décisions et les points délicats.
 
+## Deux versions
+
+Le dossier contient deux programmes qui répondent au même cahier des charges :
+
+| Fichier | Style | Données |
+|---------|-------|---------|
+| `distributeur_procedural.py` | fonctions et dictionnaires | en mémoire, perdues à la fermeture |
+| `distributeur.py` | classes | fichiers JSON, conservées entre deux lancements |
+
+La version procédurale est la plus directe : un dictionnaire `etat` regroupe le
+catalogue, le stock de pièces, le crédit et les ventes ; des fonctions le
+modifient. Elle ne contient ni classe ni `import json`.
+
+La version JSON ajoute la persistance et range les opérations dans une classe
+`Distributeur`. Les deux versions partagent la même fonction de calcul de rendu
+et les mêmes règles d'achat.
+
 ## 1. Structure
 
 ```text
 projet/
 ├── distributeur.py
+├── distributeur_procedural.py
 ├── produits.json
 ├── etat.json
 └── README.md
 ```
 
-- `produits.json` : catalogue stable.
-- `etat.json` : stock des pièces et historique.
-- `distributeur.py` : logique et interface.
+- `produits.json` : catalogue stable de la version JSON.
+- `etat.json` : stock des pièces et historique de la version JSON.
+- `distributeur.py` : logique et interface de la version JSON.
+- `distributeur_procedural.py` : même logique avec des fonctions, sans JSON.
 
 ## 2. Les montants en centimes
 
@@ -36,6 +55,7 @@ Pourquoi éviter les flottants ? `0.1 + 0.2` ne vaut pas exactement `0.3`. Avec 
 entiers, les additions et les comparaisons sont exactes.
 
 ```python
+# Exemple : Les montants en centimes.
 PIECES = (10, 20, 50, 100, 200)
 ```
 
@@ -55,6 +75,7 @@ L'identifiant sert à sélectionner un produit. Le stock décrémente à chaque 
 ## 4. La classe `Produit`
 
 ```python
+# Exemple : La classe Produit.
 class Produit:
     def __init__(self, identifiant, nom, prix, stock):
         self.identifiant = identifiant
@@ -94,6 +115,7 @@ trois pièces de 0,20 €.
 Le projet utilise une programmation dynamique bornée :
 
 ```python
+# Exemple : Rendre la monnaie.
 def calculer_rendu(montant, stock_pieces):
     if montant < 0:
         raise ValueError("montant négatif")
@@ -153,6 +175,7 @@ Elle regroupe l'état et les opérations. L'extrait ci-dessous vient de
 plus haut dans ce fichier.
 
 ```python
+# Exemple : La classe Distributeur.
 class Distributeur:
     def __init__(self, catalogue=CATALOGUE, etat=ETAT):
         self.catalogue_path = Path(catalogue)
@@ -168,6 +191,7 @@ class Distributeur:
 ### Chargement
 
 ```python
+# Exemple : Chargement.
 def charger(self):
     with self.catalogue_path.open(encoding="utf-8") as fichier:
         self.produits = [Produit.depuis_dict(p) for p in json.load(fichier)]
@@ -192,6 +216,7 @@ Les clés JSON sont des chaînes : `"10"` doit redevenir `10` pour les calculs.
 ### Insertion d'une pièce
 
 ```python
+# Exemple : Insertion d'une pièce.
 def inserer_piece(self, piece):
     if piece not in PIECES:
         raise ValueError("pièce non acceptée")
@@ -205,6 +230,7 @@ et lors d'une annulation.
 ### Achat
 
 ```python
+# Exemple : Achat.
 def acheter(self, identifiant):
     produit = self.trouver_produit(identifiant)
     if produit is None:
@@ -240,6 +266,7 @@ vont entrer dans la machine. Si le rendu échoue, rien n'est modifié.
 ### Annulation
 
 ```python
+# Exemple : Annulation.
 def annuler(self):
     if self.credit == 0:
         return {}
@@ -255,6 +282,7 @@ toujours rendre la somme.
 ## 7. Sauvegarde
 
 ```python
+# Exemple : Sauvegarde.
 def sauvegarder(self):
     with self.catalogue_path.open("w", encoding="utf-8") as fichier:
         json.dump(
@@ -281,6 +309,7 @@ def sauvegarder(self):
 ## 8. Le menu
 
 ```python
+# Exemple : Le menu.
 def main():
     distributeur = Distributeur()
     while True:
@@ -297,6 +326,7 @@ def main():
 Les erreurs métier sont attrapées :
 
 ```python
+# Exemple : Le menu.
 try:
     ...
 except (ValueError, RuntimeError) as erreur:
@@ -306,6 +336,8 @@ except (ValueError, RuntimeError) as erreur:
 Le programme redemande au lieu de s'arrêter.
 
 ## 9. Lancer le projet
+
+### Version avec JSON
 
 Dans VSCode, ouvrir le dossier `projet`, ouvrir `distributeur.py`, puis exécuter.
 Dans un terminal :
@@ -321,6 +353,25 @@ Sous Windows :
 cd projet
 python distributeur.py
 ```
+
+### Version procédurale sans JSON
+
+Ouvrir `distributeur_procedural.py` dans VSCode, ou lancer :
+
+```bash
+cd projet
+python3 distributeur_procedural.py
+```
+
+Sous Windows :
+
+```bat
+cd projet
+python distributeur_procedural.py
+```
+
+Les deux programmes affichent le même menu. La version procédurale ne lit et
+n'écrit aucun fichier : le stock et les ventes sont perdus à la fermeture.
 
 ## 10. Scénarios de test
 
@@ -374,7 +425,22 @@ Le programme rend automatiquement le crédit restant avant de quitter.
 6. Gérer les entrées invalides avec `try` / `except`.
 7. Vérifier le stock du produit avant l'achat.
 
-## 12. Extensions
+## 12. Version procédurale sans JSON
+
+La version `distributeur_procedural.py` suit le même algorithme, mais elle
+remplace les objets par un dictionnaire `etat` et des fonctions. `creer_etat`
+regroupe le catalogue, le stock de pièces, les ventes, le crédit et les pièces
+insérées. `inserer_piece`, `acheter` et `annuler` prennent ce dictionnaire en
+paramètre et le modifient.
+
+Les fonctions `calculer_rendu`, `formater_pieces` et `demander_entier` sont
+identiques dans les deux versions. Seule l'organisation change : dictionnaire
+d'état et fonctions d'un côté, classe `Distributeur` de l'autre.
+
+Cette version ne sauvegarde rien. Elle est utile pour comprendre le rôle des
+fonctions et des structures de données avant d'ajouter la persistance.
+
+## 13. Extensions
 
 - Réapprovisionnement protégé par un mot de passe.
 - Rapport des ventes par produit.
@@ -390,6 +456,8 @@ un autre projet : une API de tâches, puis MongoDB.
 
 - Un projet complet combine structures de données, fonctions, classes, fichiers
   et validation.
+- Le même projet peut être écrit en procédural sans JSON, ou en objets avec
+  persistance JSON.
 - Les entiers en centimes évitent les erreurs d'arrondi.
 - Le rendu de monnaie avec stock limité demande un algorithme, pas une simple
   boucle gloutonne.

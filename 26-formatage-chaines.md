@@ -35,6 +35,7 @@ historique.
 ## 2. Expressions dans les f-strings
 
 ```python
+# Exemple : Expressions dans les f-strings.
 prix = 1.5
 quantite = 3
 print(f"Total : {prix * quantite} €")
@@ -49,6 +50,7 @@ Total : 4.5 €
 On peut appeler des fonctions et accéder à des attributs :
 
 ```python
+# Exemple : Expressions dans les f-strings.
 nom = "alice"
 print(f"{nom.upper()} a {len(nom)} lettres")
 ```
@@ -64,6 +66,7 @@ ALICE a 5 lettres
 Syntaxe : `{valeur:[remplissage][alignement][largeur]}`.
 
 ```python
+# Exemple : Alignement et remplissage.
 print(f"|{42:5}|")
 print(f"|{42:<5}|")
 print(f"|{42:^5}|")
@@ -91,6 +94,7 @@ print(f"|{'abc':*^9}|")
 ## 4. Signe et zéros
 
 ```python
+# Exemple : Signe et zéros.
 print(f"{42:+d}")
 print(f"{-42:+d}")
 print(f"{42:08.2f}")
@@ -109,6 +113,7 @@ Le `0` devant la largeur remplit avec des zéros.
 ## 5. Nombres
 
 ```python
+# Exemple : Nombres.
 print(f"{3.14159:.2f}")
 print(f"{1234567:,}")
 print(f"{1234.5:.2e}")
@@ -155,6 +160,7 @@ ff
 ## 7. Conversion `!r` et `!s`
 
 ```python
+# Exemple : Conversion !r et !s.
 nom = "Alice"
 print(f"{nom!r}")
 print(f"{nom!s}")
@@ -172,6 +178,7 @@ Alice
 ## 8. Mode débogage `=`
 
 ```python
+# Exemple : Mode débogage =.
 x = 10
 nom = "Alice"
 print(f"{x=}")
@@ -190,6 +197,7 @@ Très pratique pendant la mise au point.
 ## 9. Largeur dynamique
 
 ```python
+# Exemple : Largeur dynamique.
 for nom in ["a", "abc", "abcdef"]:
     print(f"{nom:>8}")
 ```
@@ -205,6 +213,7 @@ for nom in ["a", "abc", "abcdef"]:
 On peut passer la largeur en variable :
 
 ```python
+# Exemple : Largeur dynamique.
 largeur = 8
 print(f"{'abc':>{largeur}}")
 ```
@@ -218,6 +227,7 @@ print(f"{'abc':>{largeur}}")
 ## 10. Formatage de dates
 
 ```python
+# Exemple : Formatage de dates.
 from datetime import datetime
 
 dt = datetime(2026, 1, 15, 10, 30)
@@ -233,6 +243,7 @@ print(f"{dt:%d/%m/%Y %H:%M}")
 ## 11. `format()` avec champs nommés
 
 ```python
+# Exemple : format() avec champs nommés.
 modele = "{nom} a {age} ans"
 print(modele.format(nom="Alice", age=30))
 print(modele.format_map({"nom": "Bob", "age": 25}))
@@ -250,6 +261,7 @@ Un modèle peut être réutilisé sans répéter les f-strings.
 ## 12. Opérateur `%`
 
 ```python
+# Exemple : Opérateur %.
 print("%s a %d ans" % ("Alice", 30))
 print("%.2f" % 3.14159)
 print("%05d" % 42)
@@ -270,6 +282,7 @@ Ce style est déconseillé pour du code neuf, mais reste présent dans l'existan
 Pour des modèles avec des substitutions simples et sûres :
 
 ```python
+# Exemple : string.Template.
 from string import Template
 
 t = Template("$nom a $age ans")

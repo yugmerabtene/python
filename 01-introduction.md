@@ -77,6 +77,7 @@ print("1" + str(1))  # "11"
 La philosophie du langage est résumée dans le PEP 20. On peut l'afficher :
 
 ```python
+# Exemple : Le Zen de Python.
 import this
 ```
 
@@ -112,6 +113,7 @@ lisible, erreurs explicites.
 ## 7. Premier exemple
 
 ```python
+# Exemple : Premier exemple.
 nom = "monde"
 print(f"Bonjour, {nom} !")
 ```

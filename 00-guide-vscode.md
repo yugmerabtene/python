@@ -117,6 +117,7 @@ Si l'interpréteur n'apparaît pas :
 3. Écrire :
 
 ```python
+# Exemple : Créer un fichier Python.
 print("Bonjour")
 ```
 
