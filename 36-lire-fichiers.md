@@ -11,11 +11,24 @@
 
 ## 1. Ouvrir avec `with`
 
+On crée d'abord un petit fichier d'exemple, puis on le lit :
+
 ```python
+with open("exemple.txt", "w", encoding="utf-8") as f:
+    f.write("ligne 1\nligne 2\nligne 3\n")
+
 with open("exemple.txt", encoding="utf-8") as f:
     contenu = f.read()
 
 print(contenu)
+```
+
+**Sortie attendue**
+
+```text
+ligne 1
+ligne 2
+ligne 3
 ```
 
 `with` ferme le fichier à la fin du bloc, même en cas d'exception. C'est la
@@ -179,12 +192,24 @@ absent
 
 ## 10. Erreur d'encodage
 
+On fabrique un fichier binaire qui n'est pas de l'UTF-8 valide :
+
 ```python
+from pathlib import Path
+
+Path("binaire.dat").write_bytes(b"\xff\xfe\x00")
+
 try:
     with open("binaire.dat", encoding="utf-8") as f:
         f.read()
 except UnicodeDecodeError:
     print("encodage incompatible")
+```
+
+**Sortie attendue**
+
+```text
+encodage incompatible
 ```
 
 Pour un vrai fichier binaire, ouvrez en mode `"rb"` et lisez des octets.
@@ -244,6 +269,11 @@ print(lignes, mots)
 Lire une liste de produits depuis un fichier texte :
 
 ```python
+# Écrit trois produits, un par ligne.
+with open("produits.txt", "w", encoding="utf-8") as f:
+    f.write("Café\nSnack\nEau\n")
+
+# Relit le fichier et ignore les lignes vides.
 with open("produits.txt", encoding="utf-8") as f:
     produits = [ligne.strip() for ligne in f if ligne.strip()]
 
@@ -260,14 +290,17 @@ Avec un fichier contenant `Café`, `Snack`, `Eau` :
 
 ## Projet — le distributeur
 
-Au démarrage, le programme lit le catalogue.
+Au démarrage, le programme lit le catalogue du projet.
 
 ```python
 import json
+from pathlib import Path
 
-with open("produits.json", encoding="utf-8") as fichier:
+# Depuis la racine du cours, le catalogue est dans projet/produits.json.
+with Path("projet/produits.json").open(encoding="utf-8") as fichier:
     produits = json.load(fichier)
 
+# Le catalogue contient une liste de produits.
 print(len(produits))
 ```
 
@@ -277,8 +310,8 @@ print(len(produits))
 4
 ```
 
-Le fichier doit être lu depuis le dossier `projet/`, sinon `FileNotFoundError` est
-levée.
+Si vous lancez le script depuis le dossier `projet/`, utilisez simplement
+`produits.json`.
 
 ## Points clés
 

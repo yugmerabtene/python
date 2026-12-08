@@ -14,7 +14,17 @@
 ```python
 import os
 
+with open("notes.txt", "w", encoding="utf-8") as f:
+    f.write("à supprimer\n")
+
 os.remove("notes.txt")
+print("fichier supprimé")
+```
+
+**Sortie attendue**
+
+```text
+fichier supprimé
 ```
 
 `os.remove` et `os.unlink` sont équivalents. Si le fichier n'existe pas, une
@@ -40,13 +50,22 @@ déjà absent
 ```python
 from pathlib import Path
 
-Path("notes.txt").unlink()
+Path("notes_pathlib.txt").write_text("à supprimer", encoding="utf-8")
+Path("notes_pathlib.txt").unlink()
+print("fichier supprimé")
+```
+
+**Sortie attendue**
+
+```text
+fichier supprimé
 ```
 
 Pour ignorer l'absence :
 
 ```python
-Path("notes.txt").unlink(missing_ok=True)
+Path("notes_pathlib.txt").unlink(missing_ok=True)
+print("aucune erreur")
 ```
 
 `missing_ok=True` évite l'exception si le fichier n'existe pas.
@@ -56,7 +75,15 @@ Path("notes.txt").unlink(missing_ok=True)
 ```python
 from pathlib import Path
 
+Path("dossier_vide").mkdir(exist_ok=True)
 Path("dossier_vide").rmdir()
+print("dossier supprimé")
+```
+
+**Sortie attendue**
+
+```text
+dossier supprimé
 ```
 
 `rmdir` échoue si le dossier contient des fichiers (`OSError`).
@@ -66,7 +93,9 @@ Avec `os` :
 ```python
 import os
 
-os.rmdir("dossier_vide")
+os.makedirs("dossier_vide_os", exist_ok=True)
+os.rmdir("dossier_vide_os")
+print("dossier supprimé")
 ```
 
 ## 4. Supprimer un dossier et son contenu
@@ -75,8 +104,20 @@ Utilisez `shutil.rmtree` avec prudence.
 
 ```python
 import shutil
+from pathlib import Path
 
-shutil.rmtree("dossier")
+cible = Path("dossier")
+cible.mkdir(exist_ok=True)
+(cible / "fichier.txt").write_text("x", encoding="utf-8")
+
+shutil.rmtree(cible)
+print("dossier supprimé")
+```
+
+**Sortie attendue**
+
+```text
+dossier supprimé
 ```
 
 Cette opération est **irréversible** et supprime tout le contenu. Vérifiez le
@@ -87,9 +128,12 @@ import shutil
 from pathlib import Path
 
 cible = Path("dossier")
+cible.mkdir(exist_ok=True)
+(cible / "fichier.txt").write_text("x", encoding="utf-8")
 
 if cible.is_dir():
     shutil.rmtree(cible)
+    print("dossier supprimé")
 ```
 
 ## 5. Vérifier avant de supprimer
@@ -97,7 +141,8 @@ if cible.is_dir():
 ```python
 from pathlib import Path
 
-p = Path("notes.txt")
+p = Path("notes_verif.txt")
+p.write_text("x", encoding="utf-8")
 
 if p.is_file():
     p.unlink()
@@ -117,16 +162,34 @@ fichier supprimé
 ## 6. Permissions
 
 ```python
+import os
+import shutil
 from pathlib import Path
 
+dossier = Path("dossier_protege")
+dossier.mkdir(exist_ok=True)
+fichier = dossier / "protege.txt"
+fichier.write_text("x", encoding="utf-8")
+os.chmod(dossier, 0o500)
+
 try:
-    Path("protege.txt").unlink()
+    fichier.unlink()
+    print("fichier supprimé")
 except PermissionError:
     print("suppression refusée")
+finally:
+    os.chmod(dossier, 0o700)
+    shutil.rmtree(dossier)
 ```
 
-Sous Linux, un fichier en lecture seule dans un dossier non modifiable lève
-`PermissionError`. Ne contournez pas les permissions sans raison.
+**Sortie attendue** sous Linux, avec un utilisateur non privilégié :
+
+```text
+suppression refusée
+```
+
+Sous Linux, un fichier dans un dossier non modifiable lève `PermissionError`. Ne
+contournez pas les permissions sans raison.
 
 ## 7. Suppression sécurisée
 
@@ -216,15 +279,17 @@ if reponse.strip().lower() == "oui":
 6. Supprimer des données utilisateur sans sauvegarde.
 
 ## 11. Mise en pratique
-
 ```python
 from pathlib import Path
 
+
 def nettoyer(dossier):
+    # Vérifie que le dossier existe avant de le parcourir.
     dossier = Path(dossier)
     if not dossier.is_dir():
         print("dossier absent")
         return
+    # Supprime chaque fichier .tmp du dossier.
     for fichier in dossier.glob("*.tmp"):
         fichier.unlink()
         print("supprimé :", fichier.name)

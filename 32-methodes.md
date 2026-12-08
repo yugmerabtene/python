@@ -190,17 +190,21 @@ de classe, ou simplement une fonction au niveau du module.
 ```python
 class Montant:
     def __init__(self, centimes):
+        # Stocke toujours des centimes.
         self.centimes = centimes
 
     @classmethod
     def depuis_euros(cls, euros):
+        # Constructeur alternatif : convertit les euros en centimes.
         return cls(round(euros * 100))
 
     @staticmethod
     def formater(centimes):
+        # Fonction utilitaire indépendante de l'instance.
         return f"{centimes / 100:.2f} €"
 
     def __str__(self):
+        # Utilise le formatage statique.
         return self.formater(self.centimes)
 
 

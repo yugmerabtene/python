@@ -326,7 +326,9 @@ durée de conservation en jours.
 ```python
 from datetime import date, timedelta
 
+# Date d'achat.
 achat = date(2026, 1, 15)
+# Date d'expiration : 30 jours plus tard.
 expiration = achat + timedelta(days=30)
 print(expiration.isoformat())
 ```

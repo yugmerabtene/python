@@ -184,14 +184,16 @@ Path("dossier/absent").mkdir(parents=True, exist_ok=True)
 ```python
 produits = ["Café", "Snack", "Eau"]
 
+# Ouvre le fichier en écriture : le contenu précédent est remplacé.
 with open("produits.txt", "w", encoding="utf-8") as f:
     for produit in produits:
-        f.write(produit + "\n")
+        f.write(produit + "\n")  # un produit par ligne
 ```
 
 Vérification :
 
 ```python
+# Relit tout le fichier d'un coup.
 with open("produits.txt", encoding="utf-8") as f:
     print(f.read())
 ```

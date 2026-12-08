@@ -299,6 +299,7 @@ Afficher un ticket de caisse aligné :
 ```python
 produits = [("Café", 1.50), ("Snack", 2.00), ("Eau", 0.80)]
 for nom, prix in produits:
+    # Nom aligné à gauche sur 10 caractères, prix à droite sur 6.
     print(f"{nom:<10}{prix:>6.2f} €")
 ```
 

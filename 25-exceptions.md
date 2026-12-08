@@ -245,6 +245,8 @@ journalisez.
   l'erreur.
 
 ```python
+d = {"cle": 42}
+
 # LBYL
 if "cle" in d:
     valeur = d["cle"]
@@ -256,6 +258,8 @@ try:
     valeur = d["cle"]
 except KeyError:
     valeur = None
+
+print(valeur)
 ```
 
 En Python, EAFP est souvent idiomatique. Pour un dictionnaire, `d.get("cle")`
@@ -351,6 +355,7 @@ except ValueError:
 
 ```python
 def saisir_entier(texte):
+    # Redemande tant que l'utilisateur ne saisit pas un entier valide.
     while True:
         try:
             return int(input(texte))
@@ -366,10 +371,12 @@ Les erreurs métier sont explicites.
 
 ```python
 class RenduImpossible(Exception):
+    # Exception levée quand le stock de pièces ne permet pas le rendu.
     pass
 
 
 def verifier_achat(credit, prix, rendu):
+    # Vérifie le crédit puis la possibilité de rendre la monnaie.
     if credit < prix:
         raise ValueError("crédit insuffisant")
     if rendu is None:
@@ -378,6 +385,7 @@ def verifier_achat(credit, prix, rendu):
 
 
 try:
+    # Crédit insuffisant : on attrape ValueError.
     verifier_achat(100, 150, None)
 except ValueError as erreur:
     print(erreur)

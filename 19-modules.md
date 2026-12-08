@@ -265,15 +265,19 @@ Le fichier `distributeur.py` peut être exécuté ou importé. Le garde suivant 
 de lancer le menu lors d'un import :
 
 ```python
+# Ce bloc n'est exécuté que si le fichier est lancé directement.
 if __name__ == "__main__":
     main()
 ```
 
-On peut alors réutiliser les fonctions :
+On peut alors réutiliser les fonctions. Depuis la racine du cours (le dossier qui
+contient `projet/`) :
 
 ```python
-from distributeur import calculer_rendu
+# Importe la fonction de calcul depuis le projet.
+from projet.distributeur import calculer_rendu
 
+# 30 centimes à rendre avec une pièce de 20 et une de 10.
 print(calculer_rendu(30, {20: 1, 10: 1}))
 ```
 

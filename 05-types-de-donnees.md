@@ -251,11 +251,12 @@ L'objet `1` reste un `int` ; le nom `x` pointe vers un autre objet.
 Un produit combine plusieurs types.
 
 ```python
+# Un produit du catalogue : un dictionnaire avec plusieurs types.
 produit = {"id": 1, "nom": "Café", "prix": 150, "stock": 5}
 
-print(type(produit["nom"]).__name__)
-print(type(produit["prix"]).__name__)
-print(type(produit["stock"] > 0).__name__)
+print(type(produit["nom"]).__name__)        # str
+print(type(produit["prix"]).__name__)       # int
+print(type(produit["stock"] > 0).__name__)  # bool
 ```
 
 **Sortie attendue**

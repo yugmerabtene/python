@@ -209,7 +209,7 @@ import math
 
 print(0.1 + 0.2 == 0.3)
 print(math.isclose(0.1 + 0.2, 0.3))
-print(math.isclose(1.0, 1.000000001))
+print(math.isclose(1.0, 1.000000001, rel_tol=1e-6))
 ```
 
 **Sortie attendue**
@@ -260,12 +260,13 @@ print(math.fsum([0.1] * 10))
 **Sortie attendue**
 
 ```text
-0.9999999999999999
+1.0
 1.0
 ```
 
-`fsum` réduit les erreurs d'accumulation. Utile pour des sommes de flottants
-nombreux.
+Sur Python 3.12, `sum` utilise déjà une sommation compensée pour les flottants.
+`fsum` reste garanti et utile sur les versions antérieures ou pour des cas
+extrêmes.
 
 ## 13. Module `random`
 
@@ -283,7 +284,7 @@ print(random.choice(["pomme", "kiwi"]))
 
 ```text
 4
-pomme
+kiwi
 ```
 
 `seed` rend les résultats reproductibles pendant les tests.

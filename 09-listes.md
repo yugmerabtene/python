@@ -210,7 +210,7 @@ print(sorted(mots, reverse=True))
 
 ```text
 ['ananas', 'banane', 'kiwi']
-['kiwi', 'ananas', 'banane']
+['kiwi', 'banane', 'ananas']
 ['kiwi', 'banane', 'ananas']
 ```
 
@@ -384,7 +384,8 @@ kiwi
 1 kiwi
 ```
 
-Ne modifiez pas une liste pendant que vous la parcourez :
+Ne modifiez pas une liste pendant que vous la parcourez. Une suppression décale
+les éléments suivants, et la boucle peut en sauter un. Exemple :
 
 ```python
 liste = [1, 2, 3]
@@ -394,13 +395,44 @@ for x in liste:
 print(liste)
 ```
 
-Le résultat est fragile (ici `[1, 3]`, mais pas garanti dans tous les cas).
-Parcourez une copie :
+**Sortie attendue**
+
+```text
+[1, 3]
+```
+
+Ici le résultat est correct, mais il dépend des positions. Avec `[2, 4, 6]`, le
+même code laisse `[4]` :
 
 ```python
-for x in liste.copy():
-    ...
+liste = [2, 4, 6]
+for x in liste:
+    if x % 2 == 0:
+        liste.remove(x)
+print(liste)
 ```
+
+**Sortie attendue**
+
+```text
+[4]
+```
+
+Pour un comportement fiable, parcourez une copie ou construisez une nouvelle
+liste :
+
+```python
+liste = [x for x in [2, 4, 6] if x % 2 != 0]
+print(liste)
+```
+
+**Sortie attendue**
+
+```text
+[]
+```
+
+Le chapitre 15 détaille le déroulé pas à pas.
 
 ## 12. Coûts des opérations
 
@@ -420,11 +452,13 @@ Accoler des chaînes ou des listes en boucle avec `+` est coûteux. Utilisez
 Le catalogue est une liste de dictionnaires.
 
 ```python
+# Catalogue simplifié : une liste de dictionnaires.
 catalogue = [
     {"nom": "Café", "prix": 150},
     {"nom": "Snack", "prix": 200},
 ]
 
+# On parcourt chaque produit et on affiche son prix en euros.
 for produit in catalogue:
     print(f"{produit['nom']} : {produit['prix'] / 100:.2f} €")
 ```

@@ -314,15 +314,18 @@ données (MongoDB dans le cours FastAPI).
 ## Projet — le distributeur
 
 Le projet sépare deux fichiers JSON. `produits.json` contient une liste de
-produits ; `etat.json` contient le stock des pièces et les ventes.
+produits ; `etat.json` contient le stock des pièces et les ventes. Depuis la
+racine du cours, le catalogue se trouve donc dans `projet/produits.json` :
 
 ```python
 import json
 from pathlib import Path
 
-with Path("produits.json").open(encoding="utf-8") as fichier:
+# Ouvre le catalogue du projet en lecture.
+with Path("projet/produits.json").open(encoding="utf-8") as fichier:
     produits = json.load(fichier)
 
+# Nombre de produits et nom du premier.
 print(len(produits))
 print(produits[0]["nom"])
 ```

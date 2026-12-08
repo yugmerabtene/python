@@ -140,7 +140,10 @@ Le code du projet se trouve dans [`projet/`](projet/) avec un
 
 ## Conventions
 
-- Les blocs `python` sont exécutables tels quels.
+- Les blocs `python` sont exécutables tels quels, sauf lorsqu'ils montrent
+  volontairement une erreur ou le contenu d'un fichier à créer.
+- Les extraits de projet sont signalés ; le code complet se trouve dans
+  [`projet/`](projet/).
 - La section « Sortie attendue » donne le résultat exact dans la console.
 - Les commentaires `# ->` dans le code indiquent une valeur, pas une sortie.
 - Les exercices sont indicatifs : la correction n'est pas fournie pour laisser

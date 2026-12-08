@@ -174,9 +174,17 @@ Un motif de dictionnaire ne vérifie que les clés mentionnées. Les autres clé
 sont ignorées, sauf si vous demandez le reste avec `**reste`.
 
 ```python
+data = {"nom": "Alice", "age": 30, "ville": "Lyon"}
+
 match data:
     case {"nom": nom, **reste}:
         print(nom, reste)
+```
+
+**Sortie attendue**
+
+```text
+Alice {'age': 30, 'ville': 'Lyon'}
 ```
 
 ## 7. Motifs de classe
@@ -280,6 +288,8 @@ quand il faut déstructurer des données.
 Comparaison :
 
 ```python
+code = 200
+
 # if / elif
 if code == 200 or code == 201:
     ...

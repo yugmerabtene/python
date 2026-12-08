@@ -378,11 +378,14 @@ False
 Le stock des pièces est un dictionnaire `{centimes: nombre}`.
 
 ```python
+# Stock de pièces : clé = valeur en centimes, valeur = nombre de pièces.
 stock = {10: 20, 20: 15, 50: 10, 100: 8, 200: 5}
 
+# get évite KeyError et renvoie 0 si la pièce n'existe pas.
 print(stock.get(50, 0))
 print(stock.get(500, 0))
 
+# On retire une pièce de 50 centimes.
 stock[50] -= 1
 print(stock[50])
 ```

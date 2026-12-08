@@ -237,12 +237,61 @@ for i in range(2):
 1 1
 ```
 
-`break` ne sort que de la boucle interne. Pour sortir des deux, utilisez un
-drapeau ou une fonction avec `return`.
+`break` ne sort que de la boucle interne. Pour arrêter aussi la boucle externe,
+il faut le signaler explicitement. Deux solutions lisibles existent.
+
+Avec un drapeau, c'est-à-dire une variable booléenne qui retient ce qui s'est
+passé :
+
+```python
+trouve = False
+
+for i in range(3):
+    for j in range(3):
+        if i * j == 4:
+            trouve = True
+            break          # sort de la boucle interne
+    if trouve:
+        break              # sort de la boucle externe
+
+print(trouve)
+```
+
+**Sortie attendue**
+
+```text
+True
+```
+
+La première `break` quitte la boucle `j`, puis le `if trouve` placé dans la
+boucle `i` déclenche la seconde `break`.
+
+Avec une fonction et `return`, le code est souvent plus simple : `return` quitte
+immédiatement toute la fonction, donc les deux boucles s'arrêtent.
+
+```python
+def chercher():
+    for i in range(3):
+        for j in range(3):
+            if i * j == 4:
+                return i, j
+    return None
+
+
+print(chercher())
+```
+
+**Sortie attendue**
+
+```text
+(2, 2)
+```
 
 ## 11. La variable de boucle persiste
 
-En Python, la variable de boucle reste définie après la boucle :
+Une boucle `for` ne crée pas une nouvelle portée en Python. La variable de boucle
+est une variable ordinaire, définie dans la fonction ou le module courant. Elle
+garde donc sa dernière valeur après la boucle :
 
 ```python
 for x in range(3):
@@ -257,23 +306,48 @@ print(x)
 2
 ```
 
-Ce n'est pas une portée de bloc comme en C.
+En C, une variable déclarée entre accolades `{ ... }` disparaît à la fin du bloc.
+Python ne fonctionne pas comme cela : il n'y a pas d'accolades et la boucle `for`
+ne crée pas de portée de bloc. C'est pourquoi `x` est encore accessible ici.
+
+Conséquence : si la boucle ne s'exécute jamais, la variable peut ne pas exister.
+
+```python
+for jamais_visite in []:
+    pass
+
+# print(jamais_visite)  # NameError : la boucle n'a jamais tourné
+```
+
+Pour isoler une variable, placez la boucle dans une fonction. Une compréhension a
+aussi sa propre portée en Python 3 :
+
+```python
+carres = [z * z for z in range(3)]
+print(carres)
+
+# print(z)  # NameError : z est local à la compréhension
+```
+
+**Sortie attendue**
+
+```text
+[0, 1, 4]
+```
+
+Une fonction crée une portée locale, mais une boucle `for` seule n'en crée pas.
 
 ## 12. Ne modifiez pas une liste pendant l'itération
+
+Une boucle `for x in liste` parcourt la liste d'origine, pas une copie. Si vous
+supprimez un élément, les suivants se décalent vers la gauche, mais l'indice
+interne de la boucle continue d'avancer. Un élément peut donc être sauté.
+
+Exemple qui semble fonctionner :
 
 ```python
 liste = [1, 2, 3, 4]
 for x in liste:
-    if x % 2 == 0:
-        liste.remove(x)
-print(liste)
-```
-
-Le résultat est imprévisible. Parcourez une copie :
-
-```python
-liste = [1, 2, 3, 4]
-for x in liste.copy():
     if x % 2 == 0:
         liste.remove(x)
 print(liste)
@@ -285,7 +359,68 @@ print(liste)
 [1, 3]
 ```
 
-Ou construisez une nouvelle liste avec une compréhension.
+Déroulé :
+
+| Étape | Indice | Élément visité | Action | Liste après l'action |
+|-------|--------|----------------|--------|----------------------|
+| 1 | 0 | 1 | rien | [1, 2, 3, 4] |
+| 2 | 1 | 2 | on retire 2 | [1, 3, 4] |
+| 3 | 2 | 4 | on retire 4 | [1, 3] |
+
+Après la suppression de 2, la liste devient [1, 3, 4]. Le 3 est passé à l'indice
+1, mais la boucle passe directement à l'indice 2, qui contient 4 : le 3 a été
+sauté. Ici le résultat final est correct, mais c'est lié aux positions des
+éléments.
+
+Avec une autre liste, le même code laisse un nombre pair :
+
+```python
+liste = [2, 4, 6]
+for x in liste:
+    if x % 2 == 0:
+        liste.remove(x)
+print(liste)
+```
+
+**Sortie attendue**
+
+```text
+[4]
+```
+
+Le 4 n'a jamais été visité : après le retrait de 2, il est passé à l'indice 0,
+puis la boucle a avancé à l'indice 1, qui contenait 6.
+
+Pour un résultat fiable, parcourez une copie :
+
+```python
+liste = [2, 4, 6]
+for x in liste.copy():
+    if x % 2 == 0:
+        liste.remove(x)
+print(liste)
+```
+
+**Sortie attendue**
+
+```text
+[]
+```
+
+Ou construisez une nouvelle liste avec une compréhension, sans supprimer pendant
+le parcours :
+
+```python
+liste = [2, 4, 6]
+liste = [x for x in liste if x % 2 != 0]
+print(liste)
+```
+
+**Sortie attendue**
+
+```text
+[]
+```
 
 ## 13. Boucle avec accumulateur
 
@@ -325,25 +460,109 @@ print(compteur)
 
 ## 15. `for` avec `else` et `break`
 
+La clause `else` d'une boucle s'exécute seulement si la boucle se termine sans
+`break`. Elle permet d'exprimer « je n'ai rien trouvé » sans variable drapeau.
+
+Version avec un drapeau :
+
+```python
+nombres = [1, 3, 5]
+trouve = False
+
+for n in nombres:
+    if n % 2 == 0:
+        trouve = True
+        break
+
+if trouve:
+    print("pair trouvé")
+else:
+    print("aucun pair")
+```
+
+**Sortie attendue**
+
+```text
+aucun pair
+```
+
+Version avec `for ... else` :
+
+```python
+nombres = [1, 3, 5]
+
+for n in nombres:
+    if n % 2 == 0:
+        print("pair trouvé :", n)
+        break
+else:
+    print("aucun pair")
+```
+
+**Sortie attendue**
+
+```text
+aucun pair
+```
+
+Le `else` appartient au `for`, pas au `if`. Il s'exécute uniquement si la boucle
+n'a pas rencontré de `break`. Si un pair est trouvé, le `break` sort de la boucle
+et le `else` est ignoré :
+
+```python
+nombres = [1, 4, 5]
+
+for n in nombres:
+    if n % 2 == 0:
+        print("pair trouvé :", n)
+        break
+else:
+    print("aucun pair")
+```
+
+**Sortie attendue**
+
+```text
+pair trouvé : 4
+```
+
+Dans une fonction, `return` est encore plus direct : il quitte immédiatement la
+fonction, donc inutile d'utiliser un drapeau ou un `else`.
+
 ```python
 def premier_pair(valeurs):
     for v in valeurs:
         if v % 2 == 0:
             return v
     return None
+
+
+print(premier_pair([1, 3, 5]))
+print(premier_pair([1, 4, 5]))
 ```
 
-Pour chercher sans `return`, la clause `else` évite un drapeau.
+**Sortie attendue**
+
+```text
+None
+4
+```
+
+Le `return None` final gère le cas où la boucle n'a rien trouvé.
 
 ## Projet — le distributeur
 
 Le menu tourne jusqu'à ce que l'utilisateur choisisse de quitter.
 
 ```python
+# Choix de l'utilisateur : "1" pour démarrer, "0" pour quitter.
 choix = "1"
+
+# Le menu tourne tant que l'utilisateur ne choisit pas "0".
 while choix != "0":
     print("menu")
-    choix = "0"
+    choix = "0"  # simulation d'un choix de sortie
+
 print("arrêt")
 ```
 
@@ -361,7 +580,7 @@ catalogue pour trouver un produit.
 
 - `while` répète selon une condition ; `for` parcourt un itérable.
 - `break` sort ; `continue` saute l'itération.
-- Le `else` d'une boucle s'exécute sans `break`.
+- Le `else` d'une boucle s'exécute si la boucle se termine sans `break`.
 - `range` est paresseux et accepte un pas négatif.
 - `enumerate` et `zip` remplacent les indices manuels.
 - La variable de boucle reste définie après la boucle.

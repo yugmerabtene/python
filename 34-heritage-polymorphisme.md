@@ -346,23 +346,28 @@ Une voiture **a** un moteur ; elle n'**est pas** un moteur.
 ```python
 class Employe:
     def __init__(self, nom, salaire):
+        # Attributs communs aux employés.
         self.nom = nom
         self.salaire = salaire
 
     def paie(self):
+        # Salaire de base.
         return self.salaire
 
 
 class Manager(Employe):
     def __init__(self, nom, salaire, prime):
+        # Réutilise l'initialisation de la classe parente.
         super().__init__(nom, salaire)
         self.prime = prime
 
     def paie(self):
+        # Salaire de base + prime.
         return super().paie() + self.prime
 
 
 for e in [Employe("Alice", 2000), Manager("Bob", 2500, 500)]:
+    # Le même appel paie() se comporte différemment selon la classe.
     print(f"{e.nom} : {e.paie()} €")
 ```
 

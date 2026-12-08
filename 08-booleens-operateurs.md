@@ -138,7 +138,7 @@ print(any([]))
 ```text
 False
 True
-False
+True
 False
 ```
 
@@ -282,8 +282,13 @@ Piège d'implémentation : les petits entiers et certaines chaînes peuvent êtr
 mutualisés. Ne vous fiez jamais à `is` pour comparer des valeurs.
 
 ```python
-print(256 is 256)   # True (souvent)
-print(257 is 257)   # résultat non garanti
+a = 256
+b = 256
+print(a is b)   # True (souvent)
+
+a = 257
+b = 257
+print(a is b)   # résultat non garanti
 ```
 
 ## 11. Appartenance : `in`, `not in`

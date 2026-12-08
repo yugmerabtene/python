@@ -10,8 +10,8 @@ Construire une application en ligne de commande qui :
 - rend la monnaie avec les pièces disponibles ;
 - enregistre le stock et les ventes dans des fichiers JSON.
 
-Le code complet se trouve dans le dossier [`projet/`](projet/). Ce chapitre
-explique les décisions et les points délicats.
+Le code complet et commenté se trouve dans le dossier [`projet/`](projet/). Ce
+chapitre explique les décisions et les points délicats.
 
 ## 1. Structure
 
@@ -148,7 +148,9 @@ Le résultat est un dictionnaire `{centimes: nombre}`.
 
 ## 6. La classe `Distributeur`
 
-Elle regroupe l'état et les opérations.
+Elle regroupe l'état et les opérations. L'extrait ci-dessous vient de
+`projet/distributeur.py` ; les constantes `CATALOGUE` et `ETAT` sont définies
+plus haut dans ce fichier.
 
 ```python
 class Distributeur:

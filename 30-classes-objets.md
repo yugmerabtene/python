@@ -292,15 +292,18 @@ class Panier:
 ```python
 class Compte:
     def __init__(self, titulaire, solde=0.0):
+        # Attributs de l'instance.
         self.titulaire = titulaire
         self.solde = solde
 
     def deposer(self, montant):
+        # Refuse les montants nuls ou négatifs.
         if montant <= 0:
             raise ValueError("montant invalide")
         self.solde += montant
 
     def __str__(self):
+        # Représentation lisible du compte.
         return f"{self.titulaire} : {self.solde:.2f} €"
 
 
@@ -322,6 +325,7 @@ La classe `Produit` regroupe les données et le comportement d'un article.
 ```python
 class Produit:
     def __init__(self, identifiant, nom, prix, stock):
+        # Un produit connaît son identifiant, son nom, son prix et son stock.
         self.identifiant = identifiant
         self.nom = nom
         self.prix = prix
@@ -329,9 +333,11 @@ class Produit:
 
     @property
     def disponible(self):
+        # Propriété calculée : vrai s'il reste au moins un produit.
         return self.stock > 0
 
     def __str__(self):
+        # Affiche le prix en euros.
         return f"{self.nom} : {self.prix / 100:.2f} €"
 
 

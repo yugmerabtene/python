@@ -113,8 +113,8 @@ for m in re.finditer(r"\d+", texte):
 ```text
 ['1', '22', '333']
 1 1 2
-22 3 5
-333 6 9
+22 4 6
+333 8 11
 ```
 
 Avec des groupes, `findall` renvoie les groupes :
@@ -164,7 +164,7 @@ print(re.split(r"\s+", "a  b   c"))
 
 ```text
 a# b# c#
-a# b22 c333
+a# b22
 ['a', 'b', 'c']
 ```
 
@@ -278,7 +278,7 @@ Python met déjà en cache les motifs récents, mais `compile` clarifie le code.
 import re
 
 print(re.findall(r"\d+(?= €)", "10 € 20 $ 30 €"))
-print(re.findall(r"(?<=\$)\d+", "10 € 20 $ 30 $"))
+print(re.findall(r"(?<=\$)\d+", "10 € $20 $30"))
 ```
 
 **Sortie attendue**
@@ -328,6 +328,7 @@ Extraire les prix en euros d'un ticket :
 import re
 
 ticket = "Café 1.50 €, Snack 2 €, Eau 0.80 €"
+# Cherche les nombres suivis de " €" : 1.50, 2 et 0.80.
 print(re.findall(r"\d+(?:[.,]\d+)?(?= €)", ticket))
 ```
 

@@ -164,6 +164,7 @@ nombre = float(texte)
 
 ```python
 def demander_montant():
+    # Boucle jusqu'à obtenir un nombre positif.
     while True:
         try:
             euros = float(input("Montant en euros : "))
@@ -173,6 +174,7 @@ def demander_montant():
         if euros <= 0:
             print("Le montant doit être positif.")
             continue
+        # Conversion en centimes pour éviter les flottants.
         return round(euros * 100)
 
 

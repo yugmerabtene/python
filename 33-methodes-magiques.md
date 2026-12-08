@@ -337,18 +337,23 @@ d'un opérateur d'ordre.
 ```python
 class Stock:
     def __init__(self):
+        # Dictionnaire interne nom -> quantité.
         self._produits = {}
 
     def __setitem__(self, nom, quantite):
+        # Permet s["Café"] = 10.
         self._produits[nom] = quantite
 
     def __getitem__(self, nom):
+        # Permet s["Café"].
         return self._produits[nom]
 
     def __contains__(self, nom):
+        # Permet "Café" in s.
         return nom in self._produits
 
     def __len__(self):
+        # Permet len(s).
         return len(self._produits)
 
 

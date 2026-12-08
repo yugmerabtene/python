@@ -283,20 +283,24 @@ Utilisez un attribut interne `self._x`.
 ```python
 class Stock:
     def __init__(self, quantite=0):
+        # Affecte via le setter pour valider la valeur.
         self.quantite = quantite
 
     @property
     def quantite(self):
+        # Lecture de l'attribut protégé.
         return self._quantite
 
     @quantite.setter
     def quantite(self, valeur):
+        # Refuse les quantités négatives.
         if valeur < 0:
             raise ValueError("quantité négative")
         self._quantite = valeur
 
     @property
     def disponible(self):
+        # Propriété calculée à partir de la quantité.
         return self._quantite > 0
 
 

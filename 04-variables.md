@@ -358,11 +358,16 @@ x vaut 5 et y vaut Jean
 Les prix et le crédit se stockent en centimes, dans des variables entières.
 
 ```python
+# Prix du café en centimes.
 PRIX_CAFE = 150
+# Nombre de cafés disponibles au départ.
 STOCK_CAFE = 5
+# Crédit inséré par l'utilisateur, en centimes.
 credit = 0
 
+# On insère 2 € (200 centimes).
 credit += 200
+# Le crédit suffit-il pour acheter un café ?
 print(credit >= PRIX_CAFE)
 ```
 

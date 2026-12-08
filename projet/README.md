@@ -2,7 +2,8 @@
 
 Ce projet conclut le cours Python. Il rassemble les notions vues dans les
 chapitres : variables, dictionnaires, boucles, fonctions, exceptions, classes,
-fichiers et JSON.
+fichiers et JSON. Le fichier `distributeur.py` est commenté pour expliquer le
+calcul de rendu, la gestion du stock et le cycle d'un achat.
 
 ## Règles de fonctionnement
 

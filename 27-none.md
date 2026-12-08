@@ -247,6 +247,7 @@ def trouver(nom: str) -> str | None:
 ```python
 produits = {"Café": 1.50, "Snack": 2.00}
 
+# get renvoie None si la clé est absente.
 prix = produits.get("Thé")
 if prix is None:
     print("produit inconnu")

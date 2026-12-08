@@ -109,7 +109,7 @@ print(total)  # 10
 Signature simplifiée :
 
 ```python
-print(*objects, sep=" ", end="\n", file=None, flush=False)
+# print(*objects, sep=" ", end="\n", file=None, flush=False)
 ```
 
 - `*objects` : un ou plusieurs objets à afficher.

@@ -381,7 +381,7 @@ print(sorted(mots, key=lambda m: len(m)))
 **Sortie attendue**
 
 ```text
-['kiwi', 'ananas', 'banane']
+['kiwi', 'banane', 'ananas']
 ```
 
 ## 14. `map`, `filter`, `sum`
@@ -568,9 +568,11 @@ Le calcul du rendu est isolé dans une fonction testable.
 
 ```python
 def formater_prix(centimes):
+    # Convertit des centimes en euros avec deux décimales.
     return f"{centimes / 100:.2f} €"
 
 
+# 150 centimes = 1,50 €
 print(formater_prix(150))
 ```
 
