@@ -1,0 +1,302 @@
+# Chapitre 19 — Modules et packages
+
+## Objectifs
+
+- Importer un module et utiliser son espace de noms.
+- Créer ses propres modules et packages.
+- Comprendre `if __name__ == "__main__"`.
+- Gérer les imports et éviter les cycles.
+
+---
+
+## 1. Importer un module
+
+Un module est un fichier `.py`. La bibliothèque standard en fournit des
+centaines.
+
+```python
+import math
+
+print(math.sqrt(16))
+print(math.pi)
+```
+
+**Sortie attendue**
+
+```text
+4.0
+3.141592653589793
+```
+
+L'import charge le module une seule fois, puis le met en cache dans
+`sys.modules`.
+
+## 2. Formes d'import
+
+```python
+import math
+from math import sqrt, pi
+from math import sqrt as racine
+import math as m
+```
+
+```python
+print(sqrt(9))
+print(racine(25))
+print(m.floor(3.7))
+```
+
+**Sortie attendue**
+
+```text
+3.0
+5.0
+3
+```
+
+Évitez `from module import *` : cela pollue l'espace de noms et masque l'origine
+des fonctions.
+
+## 3. Créer un module
+
+Créer `calculs.py` :
+
+```python
+def addition(a, b):
+    return a + b
+
+
+def multiplication(a, b):
+    return a * b
+
+
+PI = 3.14159
+```
+
+Créer `main.py` au même niveau :
+
+```python
+import calculs
+
+print(calculs.addition(2, 3))
+print(calculs.PI)
+```
+
+**Sortie attendue**
+
+```text
+5
+3.14159
+```
+
+Le nom du module est le nom du fichier sans `.py`.
+
+## 4. Le bloc `if __name__ == "__main__"`
+
+Quand un fichier est exécuté directement, `__name__` vaut `"__main__"`. Quand il
+est importé, `__name__` vaut le nom du module.
+
+`calculs.py` :
+
+```python
+def addition(a, b):
+    return a + b
+
+
+if __name__ == "__main__":
+    print(addition(1, 2))
+```
+
+- `python calculs.py` affiche `3`.
+- `import calculs` n'affiche rien.
+
+C'est le moyen standard de séparer le code réutilisable du code de
+démonstration.
+
+## 5. Packages
+
+Un package est un dossier contenant des modules et un fichier `__init__.py`.
+
+```text
+monsac/
+├── __init__.py
+├── monnaie.py
+└── produits.py
+```
+
+`monnaie.py` :
+
+```python
+PIECES = (10, 20, 50, 100, 200)
+```
+
+`produits.py` :
+
+```python
+PRODUITS = [{"nom": "Café", "prix": 150}]
+```
+
+`__init__.py` peut être vide ou exposer une API :
+
+```python
+from .monnaie import PIECES
+from .produits import PRODUITS
+
+__all__ = ["PIECES", "PRODUITS"]
+```
+
+Utilisation :
+
+```python
+from monsac import PIECES, PRODUITS
+
+print(PIECES)
+print(PRODUITS[0]["nom"])
+```
+
+**Sortie attendue**
+
+```text
+(10, 20, 50, 100, 200)
+Café
+```
+
+Depuis Python 3.3, `__init__.py` n'est plus obligatoire pour les packages
+« namespace », mais il reste recommandé pour les projets classiques.
+
+## 6. Imports relatifs
+
+Dans un package :
+
+```python
+from .monnaie import PIECES
+from ..utilitaires import log
+```
+
+- `.` désigne le package courant.
+- `..` désigne le package parent.
+
+Les imports relatifs ne fonctionnent que dans un package, pas dans un script
+exécuté directement.
+
+## 7. `sys.path` et résolution
+
+Python cherche les modules dans :
+
+1. le dossier du script ;
+2. les chemins de `PYTHONPATH` ;
+3. les dossiers d'installation de Python.
+
+```python
+import sys
+
+for chemin in sys.path:
+    print(chemin)
+```
+
+Si un module est introuvable, vérifiez que le dossier est dans `sys.path` et que
+le nom du fichier est correct.
+
+`ModuleNotFoundError` signifie souvent que l'on a lancé le script depuis le
+mauvais dossier.
+
+## 8. Recharger un module
+
+En développement interactif, un module déjà importé n'est pas relu :
+
+```python
+import importlib
+import calculs
+
+importlib.reload(calculs)
+```
+
+À éviter dans du code de production.
+
+## 9. Inspecter un module
+
+```python
+import math
+
+print(math.__name__)
+print(dir(math)[:5])
+```
+
+`dir()` liste les noms exposés. `__doc__` contient la docstring du module.
+
+## 10. Imports circulaires
+
+Un cycle d'imports se produit quand deux modules s'importent mutuellement :
+
+```text
+a.py  -> importe b
+b.py  -> importe a
+```
+
+Symptômes : `ImportError`, attributs manquants, comportements dépendants de
+l'ordre d'import.
+
+Solutions :
+
+- déplacer le code partagé dans un troisième module ;
+- importer à l'intérieur d'une fonction ;
+- utiliser des imports locaux ;
+- revoir l'architecture.
+
+## 11. Bonnes pratiques
+
+- Un module = une responsabilité claire.
+- Imports en haut du fichier, sauf raison particulière.
+- Ordre : bibliothèque standard, dépendances externes, modules locaux.
+- Noms de modules en `snake_case`.
+- Éviter `import *`.
+- Protéger le code de démonstration avec `if __name__ == "__main__"`.
+
+## 12. Mise en pratique
+
+1. Créer `monnaie.py` avec une fonction `centimes_en_euros`.
+2. Créer `main.py` qui l'importe et l'appelle.
+3. Ajouter `if __name__ == "__main__"` dans les deux fichiers.
+4. Exécuter chaque fichier et observer la différence.
+
+## Projet — le distributeur
+
+Le fichier `distributeur.py` peut être exécuté ou importé. Le garde suivant évite
+de lancer le menu lors d'un import :
+
+```python
+if __name__ == "__main__":
+    main()
+```
+
+On peut alors réutiliser les fonctions :
+
+```python
+from distributeur import calculer_rendu
+
+print(calculer_rendu(30, {20: 1, 10: 1}))
+```
+
+**Sortie attendue**
+
+```text
+{20: 1, 10: 1}
+```
+
+Un module bien isolé rend le code réutilisable et testable.
+
+## Points clés
+
+- Un module est un fichier `.py` ; un package est un dossier de modules.
+- `import` charge et met en cache.
+- `if __name__ == "__main__"` distingue exécution et import.
+- `__init__.py` structure un package classique.
+- Évitez les imports circulaires et `import *`.
+- `sys.path` détermine où Python cherche les modules.
+
+## Exercices
+
+1. Créer un module `geometrie.py` avec `aire_rectangle`.
+2. Créer un package `boutique` avec `monnaie.py` et `produits.py`.
+3. Provoquer un import circulaire, puis le corriger.
+4. Afficher les cinq premiers noms de `dir(math)`.
