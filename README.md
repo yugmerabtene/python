@@ -1,13 +1,4 @@
-# Cours Python complet
-
-Cours de Python en français, structuré par chapitres. Il reprend le syllabus du
-tutoriel Python de W3Schools (<https://www.w3schools.com/python/default.asp>) et
-le réécrit de manière plus rigoureuse et plus profonde : modèle d'exécution,
-mutabilité, gestion des erreurs, bonnes pratiques et cas limites sont ajoutés
-chaque fois que c'est utile.
-
-Le cours ne traite que les sujets demandés. Aucun framework, aucune bibliothèque
-externe obligatoire, aucun emoji.
+# Cours Python
 
 Ce cours fait partie d'un parcours en deux temps. Il se termine par un projet
 complet, un distributeur de snacks et de café qui accepte les pièces de 0,10 €,
