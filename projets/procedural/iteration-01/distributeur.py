@@ -13,6 +13,8 @@ Organisation du fichier :
 5. interface en ligne de commande.
 """
 
+from functools import lru_cache
+
 # Coupures acceptées, en centimes.
 PIECES = (10, 20, 50, 100, 200)
 
@@ -43,24 +45,30 @@ def creer_etat():
     }
 
 
+def formater_montant(centimes):
+    """Formate un montant en centimes avec la virgule décimale française."""
+    return f"{centimes / 100:.2f}".replace(".", ",")
+
+
 def formater_pieces(pieces):
     """Renvoie une chaîne lisible à partir d'un dictionnaire {centimes: nombre}."""
     if not pieces:
         return "aucune pièce"
 
     morceaux = [
-        f"{nombre} x {valeur / 100:.2f} €"
+        f"{nombre} x {formater_montant(valeur)} €"
         for valeur, nombre in sorted(pieces.items(), reverse=True)
     ]
     return ", ".join(morceaux)
 
 
 def calculer_rendu(montant, stock_pieces):
-    """Cherche une combinaison de pièces disponible pour rendre montant.
+    """Rend `montant` avec le moins de pièces possible.
 
-    Renvoie un dictionnaire {centimes: nombre} ou None si le rendu est
-    impossible. La programmation dynamique respecte le stock de chaque coupure
-    et minimise le nombre de pièces rendues.
+    Renvoie un dictionnaire {centimes: nombre}, ou None si c'est impossible.
+    On essaie chaque quantité de la coupure courante, puis on laisse les
+    coupures suivantes faire le reste. `lru_cache` évite de recalculer deux fois
+    le même sous-problème (programmation dynamique descendante).
     """
     if montant < 0:
         raise ValueError("montant négatif")
@@ -68,41 +76,33 @@ def calculer_rendu(montant, stock_pieces):
         return {}
 
     pieces = [p for p in PIECES if stock_pieces.get(p, 0) > 0]
-    infini = float("inf")
-    nombre_types = len(pieces)
 
-    # dp[i][cible] = nombre minimal de pièces pour faire "cible" avec les i
-    # premières coupures.
-    dp = [[infini] * (montant + 1) for _ in range(nombre_types + 1)]
-    dp[0][0] = 0
+    @lru_cache(maxsize=None)
+    def meilleur(reste, index):
+        if reste == 0:
+            return 0, ()
+        if index == len(pieces):
+            return None
 
-    for i, piece in enumerate(pieces, start=1):
-        maximum = stock_pieces[piece]
-        for cible in range(montant + 1):
-            meilleur = dp[i - 1][cible]
-            limite = min(maximum, cible // piece)
-            for nombre in range(1, limite + 1):
-                precedent = dp[i - 1][cible - nombre * piece]
-                if precedent + nombre < meilleur:
-                    meilleur = precedent + nombre
-            dp[i][cible] = meilleur
+        piece = pieces[index]
+        maximum = min(stock_pieces[piece], reste // piece)
+        resultat = None
+        for nombre in range(maximum + 1):
+            suite = meilleur(reste - nombre * piece, index + 1)
+            if suite is None:
+                continue
+            total, choix = suite
+            candidat = total + nombre, ((piece, nombre),) + choix
+            if resultat is None or candidat[0] < resultat[0]:
+                resultat = candidat
+        return resultat
 
-    if dp[nombre_types][montant] == infini:
+    solution = meilleur(montant, 0)
+    if solution is None:
         return None
 
-    # Reconstruction des pièces choisies depuis la fin du tableau.
-    rendu = {}
-    reste = montant
-    for i in range(nombre_types, 0, -1):
-        piece = pieces[i - 1]
-        maximum = stock_pieces[piece]
-        for nombre in range(min(maximum, reste // piece), -1, -1):
-            if dp[i - 1][reste - nombre * piece] + nombre == dp[i][reste]:
-                if nombre:
-                    rendu[piece] = nombre
-                reste -= nombre * piece
-                break
-
+    _, choix = solution
+    rendu = {piece: nombre for piece, nombre in choix if nombre}
     return dict(sorted(rendu.items(), reverse=True))
 
 
@@ -114,7 +114,7 @@ def afficher_catalogue(etat):
         etat_produit = "disponible" if produit["stock"] > 0 else "épuisé"
         print(
             f"{produit['id']}. {produit['nom']:<10} "
-            f"{produit['prix'] / 100:>5.2f} €  "
+            f"{formater_montant(produit['prix']):>5} €  "
             f"({produit['stock']} en stock, {etat_produit})"
         )
     print("-" * 56)
@@ -150,20 +150,31 @@ def inserer_piece(etat, piece):
     etat["credit"] += piece
 
 
+def finaliser_transaction(etat, rendu):
+    """Encaisse les pièces insérées, retire le rendu puis remet la transaction à zéro."""
+    for piece, nombre in etat["pieces_inserees"].items():
+        etat["stock_pieces"][piece] = etat["stock_pieces"].get(piece, 0) + nombre
+    for piece, nombre in rendu.items():
+        etat["stock_pieces"][piece] -= nombre
+
+    etat["credit"] = 0
+    etat["pieces_inserees"] = {}
+
+
 def acheter(etat, identifiant):
     """Effectue un achat et renvoie (produit, montant rendu, détail du rendu)."""
     produit = trouver_produit(etat, identifiant)
     if produit is None:
         raise ValueError("produit inconnu")
-    if produit["stock"] <= 0:
+    if produit["stock"] == 0:
         raise ValueError("produit épuisé")
-    if etat["credit"] < produit["prix"]:
-        manque = (produit["prix"] - etat["credit"]) / 100
-        raise ValueError(f"il manque {manque:.2f} €")
 
-    # On calcule le rendu avant toute modification : si c'est impossible, la
-    # transaction est refusée et le crédit reste disponible.
-    montant_rendu = etat["credit"] - produit["prix"]
+    insere = etat["credit"]
+    if insere < produit["prix"]:
+        manque = produit["prix"] - insere
+        raise ValueError(f"il manque {formater_montant(manque)} €")
+
+    montant_rendu = insere - produit["prix"]
     rendu = calculer_rendu(montant_rendu, stock_avec_insertion(etat))
     if rendu is None:
         raise ValueError(
@@ -171,25 +182,17 @@ def acheter(etat, identifiant):
             "ajoutez une pièce ou annulez"
         )
 
-    # Les pièces insérées entrent dans la machine, puis on retire le rendu.
-    for piece, nombre in etat["pieces_inserees"].items():
-        etat["stock_pieces"][piece] = etat["stock_pieces"].get(piece, 0) + nombre
-    for piece, nombre in rendu.items():
-        etat["stock_pieces"][piece] -= nombre
-
+    finaliser_transaction(etat, rendu)
     produit["stock"] -= 1
     etat["ventes"].append(
         {
             "produit": produit["nom"],
             "prix_centimes": produit["prix"],
-            "insere_centimes": etat["credit"],
+            "insere_centimes": insere,
             "rendu_centimes": montant_rendu,
             "rendu_detail": {str(p): n for p, n in rendu.items()},
         }
     )
-
-    etat["credit"] = 0
-    etat["pieces_inserees"] = {}
     return produit, montant_rendu, rendu
 
 
@@ -202,13 +205,7 @@ def annuler(etat):
     if rendu is None:
         raise RuntimeError("rendu impossible")
 
-    for piece, nombre in etat["pieces_inserees"].items():
-        etat["stock_pieces"][piece] = etat["stock_pieces"].get(piece, 0) + nombre
-    for piece, nombre in rendu.items():
-        etat["stock_pieces"][piece] -= nombre
-
-    etat["credit"] = 0
-    etat["pieces_inserees"] = {}
+    finaliser_transaction(etat, rendu)
     return rendu
 
 
@@ -222,46 +219,52 @@ def demander_entier(prompt):
             print("Entier attendu, réessayez.")
 
 
+def afficher_menu(etat):
+    """Affiche le menu principal et le crédit courant."""
+    print()
+    print(f"Crédit : {formater_montant(etat['credit'])} €")
+    print("1. Afficher le catalogue")
+    print("2. Insérer une pièce")
+    print("3. Acheter un produit")
+    print("4. Annuler et récupérer la monnaie")
+    print("0. Quitter")
+
+
 def main():
     """Boucle principale du menu en ligne de commande."""
     etat = creer_etat()
 
     while True:
-        print()
-        print(f"Crédit : {etat['credit'] / 100:.2f} €")
-        print("1. Afficher le catalogue")
-        print("2. Insérer une pièce")
-        print("3. Acheter un produit")
-        print("4. Annuler et récupérer la monnaie")
-        print("0. Quitter")
+        afficher_menu(etat)
         choix = input("Votre choix : ").strip()
 
         try:
-            if choix == "1":
-                afficher_catalogue(etat)
-            elif choix == "2":
-                afficher_pieces(etat)
-                piece = demander_entier(
-                    "Pièce en centimes (10, 20, 50, 100, 200) : "
-                )
-                inserer_piece(etat, piece)
-                print(f"Crédit : {etat['credit'] / 100:.2f} €")
-            elif choix == "3":
-                afficher_catalogue(etat)
-                identifiant = demander_entier("Numéro du produit : ")
-                produit, montant, rendu = acheter(etat, identifiant)
-                print(f"Produit distribué : {produit['nom']}")
-                if montant:
+            match choix:
+                case "1":
+                    afficher_catalogue(etat)
+                case "2":
+                    afficher_pieces(etat)
+                    piece = demander_entier(
+                        "Pièce en centimes (10, 20, 50, 100, 200) : "
+                    )
+                    inserer_piece(etat, piece)
+                    print(f"Crédit : {formater_montant(etat['credit'])} €")
+                case "3":
+                    afficher_catalogue(etat)
+                    identifiant = demander_entier("Numéro du produit : ")
+                    produit, montant, rendu = acheter(etat, identifiant)
+                    print(f"Produit distribué : {produit['nom']}")
+                    if montant:
+                        print(f"Rendu : {formater_pieces(rendu)}")
+                    else:
+                        print("Aucun rendu.")
+                case "4":
+                    rendu = annuler(etat)
                     print(f"Rendu : {formater_pieces(rendu)}")
-                else:
-                    print("Aucun rendu.")
-            elif choix == "4":
-                rendu = annuler(etat)
-                print(f"Rendu : {formater_pieces(rendu)}")
-            elif choix == "0":
-                break
-            else:
-                print("Choix inconnu.")
+                case "0":
+                    break
+                case _:
+                    print("Choix inconnu.")
         except (ValueError, RuntimeError) as erreur:
             print(f"Erreur : {erreur}")
 

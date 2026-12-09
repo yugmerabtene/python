@@ -52,7 +52,7 @@ python -m pip list
 python -m pip show requests
 ```
 
-`show` affiche la version, la dépendance, l'emplacement et les paquets requis.
+`show` affiche la version, la dependency, l'emplacement et les paquets requis.
 
 ## 4. Mettre à jour et désinstaller
 
@@ -61,7 +61,7 @@ python -m pip install --upgrade requests
 python -m pip uninstall requests
 ```
 
-`--upgrade` met aussi à jour les dépendances si nécessaire.
+`--upgrade` met aussi à jour les dependencies si nécessaire.
 
 ## 5. Geler un environnement
 
@@ -81,7 +81,7 @@ Installer depuis ce fichier :
 python -m pip install -r requirements.txt
 ```
 
-Un `requirements.txt` minimal pour le projet distributeur (aucune dépendance
+Un `requirements.txt` minimal pour le projet distributeur (aucune dependency
 externe) peut rester vide, mais le fichier sert de convention.
 
 ## 6. Versions et roues
@@ -95,10 +95,10 @@ Si l'installation d'un paquet échoue, vérifiez :
 - la présence de compilateurs système ;
 - la disponibilité d'une roue pour votre plateforme.
 
-## 7. Dépendances et conflits
+## 7. Dependencies et conflits
 
-`pip` installe les dépendances déclarées par un paquet. Deux paquets peuvent
-exiger des versions incompatibles d'une même dépendance.
+`pip` installe les dependencies déclarées par un paquet. Deux paquets peuvent
+exiger des versions incompatibles d'une même dependency.
 
 En cas de conflit :
 
@@ -185,7 +185,7 @@ Tant que l'environnement est actif, `python` et `pip` pointent vers `.venv`.
 
 - `python -m pip` cible l'interpréteur courant.
 - `requirements.txt` fige les versions.
-- Les environnements virtuels isolent les dépendances.
+- Les environnements virtuels isolent les dependencies.
 - `pip check` détecte les conflits.
 - Installez depuis des sources fiables.
 

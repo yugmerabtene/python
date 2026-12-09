@@ -5,7 +5,7 @@
 - Connaître les types natifs et leur rôle.
 - Distinguer types mutables et immuables.
 - Comprendre `type()`, `isinstance()` et la hiérarchie des types.
-- Savoir quand un type est hachable.
+- Savoir quand un type est hashable.
 
 ---
 
@@ -132,14 +132,15 @@ print(nouveau)        # abc
 La concaténation d'une chaîne ne modifie pas `texte` : elle crée une nouvelle
 chaîne.
 
-## 6. Hachabilité
+## 6. Hashability
 
-Un objet est **hachable** s'il possède une valeur de hachage stable. Seuls les
-objets hachables peuvent servir de clé de dictionnaire ou d'élément d'ensemble.
+Un objet est **hashable** s'il possède une hash value stable et une méthode
+`__eq__` cohérente : deux objets égaux doivent avoir le même hash. Seuls les
+objets hashables peuvent servir de clé de dictionnaire ou d'élément d'ensemble.
 
-- Les immuables sont généralement hachables.
+- Les immuables sont généralement hashables.
 - Les mutables (`list`, `dict`, `set`) ne le sont pas.
-- Un `tuple` n'est hachable que si tous ses éléments le sont.
+- Un `tuple` n'est hashable que si tous ses éléments le sont.
 
 ```python
 d = {}
@@ -281,12 +282,12 @@ booléen.
 - `bool` est une sous-classe de `int`.
 - Mutable : `list`, `dict`, `set`, `bytearray`.
 - Immuable : `int`, `float`, `str`, `tuple`, `frozenset`, `None`.
-- Seuls les objets hachables peuvent être clés ou éléments d'ensemble.
+- Seuls les objets hashables peuvent être clés ou éléments d'ensemble.
 - Les conversions sont explicites et peuvent lever `ValueError`.
 
 ## Exercices
 
 1. Afficher le type de dix valeurs différentes.
-2. Tester si un `tuple` contenant une liste est hachable.
+2. Tester si un `tuple` contenant une liste est hashable.
 3. Convertir une chaîne en liste, en tuple et en ensemble.
 4. Expliquer pourquoi `True + True` vaut `2`.

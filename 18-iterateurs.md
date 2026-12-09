@@ -1,25 +1,25 @@
-# Chapitre 18 — Itérateurs et générateurs
+# Chapitre 18 — Iterators et generators
 
 ## Objectifs
 
-- Distinguer itérable et itérateur.
+- Distinguer iterable et iterator.
 - Utiliser `iter()` et `next()`.
-- Créer un itérateur personnalisé.
-- Explorer `itertools` et les expressions génératrices.
+- Créer un iterator personnalisé.
+- Explorer `itertools` et les generator expressions.
 
 ---
 
-## 1. Itérable et itérateur
+## 1. Iterable et iterator
 
-- Un **itérable** est un objet qui peut fournir un itérateur (`__iter__`).
-- Un **itérateur** est un objet qui produit des valeurs une par une
+- Un **iterable** est un objet qui peut fournir un iterator (`__iter__`).
+- Un **iterator** est un objet qui produit des valeurs une par une
   (`__next__`) et garde un état interne.
 
-Exemples d'itérables : liste, tuple, chaîne, dictionnaire, ensemble, fichier,
+Exemples d'iterables : liste, tuple, chaîne, dictionnaire, ensemble, fichier,
 `range`.
 
 ```python
-# Exemple : Itérable et itérateur.
+# Exemple : Iterable et iterator.
 liste = [1, 2, 3]
 it = iter(liste)
 print(it)
@@ -40,7 +40,7 @@ print(next(it))
 Après la dernière valeur :
 
 ```python
-# Exemple : Itérable et itérateur.
+# Exemple : Iterable et iterator.
 next(it)
 ```
 
@@ -48,10 +48,10 @@ next(it)
 StopIteration
 ```
 
-## 2. `for` utilise un itérateur
+## 2. `for` utilise un iterator
 
 ```python
-# Exemple : for utilise un itérateur.
+# Exemple : for utilise un iterator.
 for x in [1, 2, 3]:
     print(x)
 ```
@@ -59,10 +59,10 @@ for x in [1, 2, 3]:
 Le `for` appelle `iter()` puis `next()` jusqu'à `StopIteration`. C'est pourquoi
 on peut parcourir un fichier ligne par ligne sans tout charger en mémoire.
 
-## 3. Itérateur personnalisé
+## 3. Iterator personnalisé
 
 ```python
-# Exemple : Itérateur personnalisé.
+# Exemple : Iterator personnalisé.
 class Compteur:
     def __init__(self, maximum):
         self.maximum = maximum
@@ -90,10 +90,10 @@ for n in Compteur(3):
 3
 ```
 
-Un itérateur est **à usage unique** : une fois épuisé, il le reste.
+Un iterator est **à usage unique** : une fois épuisé, il le reste.
 
 ```python
-# Exemple : Itérateur personnalisé.
+# Exemple : Iterator personnalisé.
 c = Compteur(2)
 print(list(c))
 print(list(c))
@@ -106,10 +106,10 @@ print(list(c))
 []
 ```
 
-## 4. Itérable et itérateur
+## 4. Iterable et iterator
 
 ```python
-# Exemple : itérable et itérateur.
+# Exemple : iterable et iterator.
 liste = [1, 2, 3]
 print(iter(liste) is liste)
 
@@ -124,7 +124,7 @@ False
 True
 ```
 
-Un itérateur est son propre itérateur : `__iter__` renvoie `self`.
+Un iterator est son propre iterator : `__iter__` renvoie `self`.
 
 ## 5. `StopIteration`
 
@@ -146,12 +146,12 @@ except StopIteration:
 plus rien
 ```
 
-## 6. Générateurs
+## 6. Generators
 
-Un générateur est une fonction contenant `yield`. Il produit un itérateur.
+Un generator est une fonction contenant `yield`. Il produit un iterator.
 
 ```python
-# Exemple : Générateurs.
+# Exemple : Generators.
 def pairs(maximum):
     for n in range(maximum):
         if n % 2 == 0:
@@ -167,11 +167,11 @@ print(list(pairs(10)))
 [0, 2, 4, 6, 8]
 ```
 
-Le générateur suspend son exécution à chaque `yield` et la reprend au `next()`
+Le generator suspend son exécution à chaque `yield` et la reprend au `next()`
 suivant.
 
 ```python
-# Exemple : Générateurs.
+# Exemple : Generators.
 def demonstration():
     print("début")
     yield 1
@@ -194,12 +194,12 @@ reçu 2
 fin
 ```
 
-## 7. Expression génératrice
+## 7. Generator expression
 
-Comme une compréhension, mais entre parenthèses, et paresseuse :
+Comme une list comprehension, mais entre parenthèses, et en lazy evaluation :
 
 ```python
-# Exemple : Expression génératrice.
+# Exemple : Generator expression.
 carres = (n * n for n in range(5))
 print(carres)
 print(list(carres))
@@ -212,11 +212,11 @@ print(list(carres))
 [0, 1, 4, 9, 16]
 ```
 
-Une expression génératrice ne crée pas de liste en mémoire. Très utile pour
+Une generator expression ne crée pas de liste en mémoire. Très utile pour
 `sum`, `max`, `any`, `all`.
 
 ```python
-# Exemple : Expression génératrice.
+# Exemple : Generator expression.
 print(sum(n * n for n in range(1, 4)))
 ```
 
@@ -228,7 +228,7 @@ print(sum(n * n for n in range(1, 4)))
 
 ## 8. `yield from`
 
-Délègue à un autre itérable :
+Délègue à un autre iterable :
 
 ```python
 # Exemple : yield from.
@@ -332,39 +332,39 @@ b [('b', 3)]
 
 `groupby` regroupe des éléments **consécutifs** : triez d'abord si nécessaire.
 
-## 10. Quand utiliser un générateur ?
+## 10. Quand utiliser un generator ?
 
 - Traiter de gros fichiers ligne par ligne.
 - Produire une séquence potentiellement infinie.
 - Économiser la mémoire.
 - Chaîner des traitements.
 
-Attention : un générateur ne peut être parcouru qu'une fois. Si vous devez
+Attention : un generator ne peut être parcouru qu'une fois. Si vous devez
 itérer plusieurs fois, matérialisez une liste.
 
 ## 11. Pièges
 
-1. Un itérateur épuisé renvoie `StopIteration`.
-2. `list(generator)` consomme le générateur.
+1. Appeler `next()` sur un iterator épuisé lève `StopIteration`.
+2. `list(generator)` consomme le generator.
 3. `itertools.count()` est infini : utilisez `islice`.
 4. `groupby` exige des clés consécutives.
-5. Ne levez pas `StopIteration` manuellement dans une fonction génératrice pour
+5. Ne levez pas `StopIteration` manuellement dans une generator function pour
    signaler une erreur métier (depuis Python 3.7, cela devient
    `RuntimeError`).
 
 ## Points clés
 
-- Un itérable fournit un itérateur ; un itérateur produit des valeurs.
+- Un iterable fournit un iterator ; un iterator produit des valeurs.
 - `iter()` et `next()` implémentent le protocole.
-- `yield` crée un générateur paresseux et à usage unique.
-- Les expressions génératrices évitent les listes intermédiaires.
-- `itertools` fournit des itérateurs puissants.
-- Limitez toujours les itérateurs infinis.
+- `yield` crée un lazy generator et à usage unique.
+- Les generator expressions évitent les listes intermédiaires.
+- `itertools` fournit des iterators puissants.
+- Limitez toujours les iterators infinis.
 
 ## Exercices
 
-1. Créer un itérateur qui renvoie les carrés jusqu'à un maximum.
-2. Écrire un générateur de lignes non vides d'une liste.
-3. Utiliser `itertools.chain` pour concaténer trois itérables.
+1. Créer un iterator qui renvoie les carrés jusqu'à un maximum.
+2. Écrire un generator de lignes non vides d'une liste.
+3. Utiliser `itertools.chain` pour concaténer trois iterables.
 4. Générer les combinaisons de deux lettres parmi quatre.
-5. Montrer qu'un générateur épuisé ne produit plus rien.
+5. Montrer qu'un generator épuisé ne produit plus rien.

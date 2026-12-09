@@ -15,13 +15,18 @@ Organisation du fichier :
 PIECES = (10, 20, 50, 100, 200)
 
 
+def formater_montant(centimes):
+    """Formate un montant en centimes avec la virgule décimale française."""
+    return f"{centimes / 100:.2f}".replace(".", ",")
+
+
 def formater_pieces(pieces):
     """Renvoie une chaîne lisible à partir d'un dictionnaire {centimes: nombre}."""
     if not pieces:
         return "aucune pièce"
 
     morceaux = [
-        f"{nombre} x {valeur / 100:.2f} €"
+        f"{nombre} x {formater_montant(valeur)} €"
         for valeur, nombre in sorted(pieces.items(), reverse=True)
     ]
     return ", ".join(morceaux)
@@ -94,7 +99,7 @@ class Produit:
         etat = "disponible" if self.disponible else "épuisé"
         return (
             f"{self.identifiant}. {self.nom:<10} "
-            f"{self.prix / 100:>5.2f} €  ({self.stock} en stock, {etat})"
+            f"{formater_montant(self.prix):>5} €  ({self.stock} en stock, {etat})"
         )
 
 
@@ -157,8 +162,8 @@ class Distributeur:
         if not produit.disponible:
             raise ValueError("produit épuisé")
         if self.credit < produit.prix:
-            manque = (produit.prix - self.credit) / 100
-            raise ValueError(f"il manque {manque:.2f} €")
+            manque = produit.prix - self.credit
+            raise ValueError(f"il manque {formater_montant(manque)} €")
 
         # On calcule le rendu avant toute modification : si c'est impossible, la
         # transaction est refusée et le crédit reste disponible.
@@ -225,7 +230,7 @@ def main():
 
     while True:
         print()
-        print(f"Crédit : {distributeur.credit / 100:.2f} €")
+        print(f"Crédit : {formater_montant(distributeur.credit)} €")
         print("1. Afficher le catalogue")
         print("2. Insérer une pièce")
         print("3. Acheter un produit")
@@ -242,7 +247,7 @@ def main():
                     "Pièce en centimes (10, 20, 50, 100, 200) : "
                 )
                 distributeur.inserer_piece(piece)
-                print(f"Crédit : {distributeur.credit / 100:.2f} €")
+                print(f"Crédit : {formater_montant(distributeur.credit)} €")
             elif choix == "3":
                 distributeur.afficher_catalogue()
                 identifiant = demander_entier("Numéro du produit : ")

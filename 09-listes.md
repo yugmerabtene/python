@@ -5,7 +5,7 @@
 - Créer, indexer et découper des listes.
 - Maîtriser les méthodes de modification et de tri.
 - Comprendre les copies superficielles et profondes.
-- Utiliser les compréhensions de liste et connaître les coûts.
+- Utiliser les list comprehensions et connaître les coûts.
 
 ---
 
@@ -358,10 +358,10 @@ print(grille)
 [[1, 0, 0], [0, 0, 0], [0, 0, 0]]
 ```
 
-## 10. Compréhensions de liste
+## 10. List comprehensions
 
 ```python
-# Exemple : Compréhensions de liste.
+# Exemple : List comprehensions.
 carres = [n * n for n in range(5)]
 print(carres)
 
@@ -422,8 +422,8 @@ print(liste)
 [1, 3]
 ```
 
-Ici le résultat est correct, mais il dépend des positions. Avec `[2, 4, 6]`, le
-même code laisse `[4]` :
+Ici le résultat est correct, mais il dépend des positions. Avec `[2, 4, 6]`, un
+code analogue qui teste `x % 2 == 0` laisse `[4]` :
 
 ```python
 # Exemple : Parcourir une liste.
@@ -503,7 +503,7 @@ des données structurées.
 - `sort()` modifie sur place et renvoie `None`.
 - `copy()` est superficiel ; `deepcopy()` est profond.
 - `[[0] * n] * m` partage les lignes : à éviter.
-- La compréhension de liste remplace souvent une boucle `append`.
+- La list comprehension remplace souvent une boucle `append`.
 
 ## Exercices
 

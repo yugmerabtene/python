@@ -31,7 +31,8 @@ Le projet utilise deux fichiers aux rôles distincts.
 [
   {"id": 1, "nom": "Café", "prix": 150, "stock": 5},
   {"id": 2, "nom": "Snack", "prix": 200, "stock": 4},
-  {"id": 3, "nom": "Eau", "prix": 100, "stock": 6}
+  {"id": 3, "nom": "Eau", "prix": 100, "stock": 6},
+  {"id": 4, "nom": "Thé", "prix": 120, "stock": 3}
 ]
 ```
 
@@ -109,14 +110,24 @@ class StockJSON:
 
     def charger(self):
         if not self.chemin.exists():
+            self.format_liste = True
             return {"produits": []}
         with self.chemin.open(encoding="utf-8") as fichier:
             data = json.load(fichier)
+        if isinstance(data, list):
+            self.format_liste = True
+            return {"produits": data}
+        if not isinstance(data, dict):
+            raise ValueError("format JSON invalide")
+        self.format_liste = False
         data.setdefault("produits", [])
         return data
 
     def sauvegarder(self):
-        sauvegarder_json(self.chemin, self.data)
+        if self.format_liste:
+            sauvegarder_json(self.chemin, self.data["produits"])
+        else:
+            sauvegarder_json(self.chemin, self.data)
 
     def produits(self):
         return list(self.data["produits"])
@@ -152,14 +163,21 @@ class StockJSON:
         return nouveau
 ```
 
-Cette classe centralise les accès. Le reste du programme ne manipule plus le JSON
+Cette classe centralise les accès. Elle accepte le format racine liste de
+`produits.json` ou un objet contenant une clé `produits`, et conserve ce format
+lors de la sauvegarde. Le reste du programme ne manipule plus le JSON
 directement.
 
 ## 6. Utilisation
 
 ```python
 # Exemple : Utilisation.
-stock = StockJSON("demo_produits.json")
+from pathlib import Path
+
+demo = Path("demo_produits.json")
+demo.unlink(missing_ok=True)
+
+stock = StockJSON(demo)
 stock.ajouter({"id": 1, "nom": "Café", "prix": 150, "stock": 5})
 stock.ajouter({"id": 2, "nom": "Thé", "prix": 120, "stock": 3})
 print(stock.modifier_stock(1, -1))
@@ -187,13 +205,13 @@ def valider_produit(produit):
     champs = {"id", "nom", "prix", "stock"}
     if set(produit) != champs:
         raise ValueError("champs invalides")
-    if not isinstance(produit["id"], int) or produit["id"] <= 0:
+    if type(produit["id"]) is not int or produit["id"] <= 0:
         raise ValueError("id invalide")
     if not isinstance(produit["nom"], str) or not produit["nom"].strip():
         raise ValueError("nom invalide")
-    if not isinstance(produit["prix"], int) or produit["prix"] < 0:
+    if type(produit["prix"]) is not int or produit["prix"] < 0:
         raise ValueError("prix invalide")
-    if not isinstance(produit["stock"], int) or produit["stock"] < 0:
+    if type(produit["stock"]) is not int or produit["stock"] < 0:
         raise ValueError("stock invalide")
 ```
 

@@ -2,7 +2,7 @@
 
 ## Objectifs
 
-- Isoler les dépendances de chaque projet.
+- Isoler les dependencies de chaque projet.
 - Créer, activer et désactiver un environnement virtuel.
 - Configurer VSCode pour utiliser le bon interpréteur.
 - Reproduire un environnement sur une autre machine.
@@ -21,7 +21,7 @@ Un environnement virtuel est un dossier contenant :
 - ses propres paquets ;
 - ses propres scripts `pip`.
 
-Chaque projet a le sien. Le projet distributeur n'a besoin d'aucune dépendance
+Chaque projet a le sien. Le projet distributeur n'a besoin d'aucune dependency
 externe, mais l'habitude reste utile dès qu'on ajoute un paquet.
 
 ## 2. Créer l'environnement
@@ -89,7 +89,7 @@ Le prompt redevient normal et `python` pointe vers l'interpréteur global.
 
 ## 7. Reproduire
 
-Geler les dépendances :
+Geler les dependencies :
 
 ```bash
 python -m pip freeze > requirements.txt
@@ -158,7 +158,7 @@ puis ajoute la persistance JSON.
 
 ## Points clés
 
-- Un environnement virtuel isole les dépendances par projet.
+- Un environnement virtuel isole les dependencies par projet.
 - `python -m venv .venv` le crée.
 - `source .venv/bin/activate` l'active sous Linux/macOS.
 - `deactivate` le quitte.

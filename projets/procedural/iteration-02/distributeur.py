@@ -15,6 +15,7 @@ Organisation du fichier :
 """
 
 import json
+import os
 from pathlib import Path
 
 # Coupures acceptées, en centimes.
@@ -42,24 +43,40 @@ def creer_stock_pieces():
     return {10: 20, 20: 20, 50: 10, 100: 10, 200: 5}
 
 
+def sauvegarder_json(chemin, data):
+    """Écrit data dans chemin via un fichier temporaire, puis remplace."""
+    chemin = Path(chemin)
+    temporaire = chemin.with_suffix(chemin.suffix + ".tmp")
+    with temporaire.open("w", encoding="utf-8") as fichier:
+        json.dump(data, fichier, ensure_ascii=False, indent=2)
+        fichier.write("\n")
+        fichier.flush()
+        os.fsync(fichier.fileno())
+    os.replace(temporaire, chemin)
+
+
 def charger_etat():
     """Charge le catalogue et l'état depuis les fichiers JSON."""
-    with CATALOGUE.open(encoding="utf-8") as fichier:
-        produits = json.load(fichier)
+    if CATALOGUE.exists():
+        with CATALOGUE.open(encoding="utf-8") as fichier:
+            produits = json.load(fichier)
+    else:
+        produits = creer_catalogue()
 
     if ETAT.exists():
         with ETAT.open(encoding="utf-8") as fichier:
             data = json.load(fichier)
+
+        # Les clés JSON sont des chaînes : on les convertit en entiers.
+        stock_pieces = {
+            int(piece): int(nombre)
+            for piece, nombre in data.get("stock_pieces", {}).items()
+        }
+        for piece in PIECES:
+            stock_pieces.setdefault(piece, 0)
     else:
         data = {}
-
-    # Les clés JSON sont des chaînes : on les convertit en entiers.
-    stock_pieces = {
-        int(piece): int(nombre)
-        for piece, nombre in data.get("stock_pieces", {}).items()
-    }
-    for piece in PIECES:
-        stock_pieces.setdefault(piece, 0)
+        stock_pieces = creer_stock_pieces()
 
     return {
         "produits": produits,
@@ -72,19 +89,19 @@ def charger_etat():
 
 def sauvegarder_etat(etat):
     """Écrit le catalogue et l'état courant dans les fichiers JSON."""
-    with CATALOGUE.open("w", encoding="utf-8") as fichier:
-        json.dump(etat["produits"], fichier, ensure_ascii=False, indent=2)
-        fichier.write("\n")
-
+    sauvegarder_json(CATALOGUE, etat["produits"])
     data = {
         "stock_pieces": {
             str(piece): nombre for piece, nombre in etat["stock_pieces"].items()
         },
         "ventes": etat["ventes"],
     }
-    with ETAT.open("w", encoding="utf-8") as fichier:
-        json.dump(data, fichier, ensure_ascii=False, indent=2)
-        fichier.write("\n")
+    sauvegarder_json(ETAT, data)
+
+
+def formater_montant(centimes):
+    """Formate un montant en centimes avec la virgule décimale française."""
+    return f"{centimes / 100:.2f}".replace(".", ",")
 
 
 def formater_pieces(pieces):
@@ -93,7 +110,7 @@ def formater_pieces(pieces):
         return "aucune pièce"
 
     morceaux = [
-        f"{nombre} x {valeur / 100:.2f} €"
+        f"{nombre} x {formater_montant(valeur)} €"
         for valeur, nombre in sorted(pieces.items(), reverse=True)
     ]
     return ", ".join(morceaux)
@@ -155,7 +172,7 @@ def afficher_catalogue(etat):
         etat_produit = "disponible" if produit["stock"] > 0 else "épuisé"
         print(
             f"{produit['id']}. {produit['nom']:<10} "
-            f"{produit['prix'] / 100:>5.2f} €  "
+            f"{formater_montant(produit['prix']):>5} €  "
             f"({produit['stock']} en stock, {etat_produit})"
         )
     print("-" * 56)
@@ -199,8 +216,8 @@ def acheter(etat, identifiant):
     if produit["stock"] <= 0:
         raise ValueError("produit épuisé")
     if etat["credit"] < produit["prix"]:
-        manque = (produit["prix"] - etat["credit"]) / 100
-        raise ValueError(f"il manque {manque:.2f} €")
+        manque = produit["prix"] - etat["credit"]
+        raise ValueError(f"il manque {formater_montant(manque)} €")
 
     # On calcule le rendu avant toute modification : si c'est impossible, la
     # transaction est refusée et le crédit reste disponible.
@@ -270,7 +287,7 @@ def main():
 
     while True:
         print()
-        print(f"Crédit : {etat['credit'] / 100:.2f} €")
+        print(f"Crédit : {formater_montant(etat['credit'])} €")
         print("1. Afficher le catalogue")
         print("2. Insérer une pièce")
         print("3. Acheter un produit")
@@ -287,7 +304,7 @@ def main():
                     "Pièce en centimes (10, 20, 50, 100, 200) : "
                 )
                 inserer_piece(etat, piece)
-                print(f"Crédit : {etat['credit'] / 100:.2f} €")
+                print(f"Crédit : {formater_montant(etat['credit'])} €")
             elif choix == "3":
                 afficher_catalogue(etat)
                 identifiant = demander_entier("Numéro du produit : ")

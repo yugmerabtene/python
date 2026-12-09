@@ -3,7 +3,7 @@
 ## Objectifs
 
 - Distinguer les trois types de méthodes.
-- Choisir le bon décorateur.
+- Choisir le bon decorator.
 - Créer des constructeurs alternatifs.
 - Regrouper des fonctions utilitaires dans une classe.
 

@@ -1,8 +1,8 @@
-# Chapitre 10 — Tuplets
+# Chapitre 10 — Tuples
 
 ## Objectifs
 
-- Créer des tuplets, y compris à un seul élément.
+- Créer des tuples, y compris à un seul élément.
 - Comprendre l'immuabilité et ses conséquences.
 - Maîtriser le déballage et les retours multiples.
 - Savoir quand préférer un tuple à une liste.
@@ -11,8 +11,8 @@
 
 ## 1. Créer un tuple
 
-Un tuple est une séquence **ordonnée** et **immuable**, délimitée par des
-parenthèses.
+Un tuple est une séquence **ordonnée** et **immuable**, généralement écrite
+entre parenthèses. C'est la virgule qui crée le tuple, pas les parenthèses.
 
 ```python
 vide = ()
@@ -155,7 +155,8 @@ print(dernier)
 
 Note : `milieu` est une **liste**, même lorsqu'on déballe un tuple.
 
-Le nombre d'éléments doit correspondre, sinon `ValueError`.
+Sans `*`, le nombre d'éléments doit correspondre, sinon `ValueError`. Avec `*`,
+l'étoile absorbe le reste.
 
 ## 6. Retour multiple de fonction
 
@@ -199,7 +200,7 @@ print(t.index(2))
 
 ## 8. Tuple comme clé de dictionnaire
 
-Un tuple hachable peut servir de clé :
+Un tuple hashable peut servir de clé :
 
 ```python
 # Exemple : Tuple comme clé de dictionnaire.
@@ -213,7 +214,7 @@ print(distances[(1, 2)])
 5
 ```
 
-Une liste ne peut pas être clé, car elle est mutable et non hachable.
+Une liste ne peut pas être clé, car elle est mutable et non hashable.
 
 ## 9. Pourquoi utiliser un tuple ?
 
@@ -229,7 +230,7 @@ Comparaison :
 |---------|-------|-------|
 | Mutabilité | oui | non |
 | Syntaxe | `[1, 2]` | `(1, 2)` |
-| Hachable | non | oui si éléments hachables |
+| Hashable | non | oui si éléments hashables |
 | Usage | collection variable | enregistrement fixe |
 
 ## 10. Convertir
@@ -272,7 +273,8 @@ Point(x=3, y=5)
 3
 ```
 
-Un `namedtuple` reste un tuple : il est immuable et hachable.
+Un `namedtuple` reste un tuple : il est immuable et hashable si tous ses
+éléments le sont.
 
 ## 12. Pièges
 
@@ -287,7 +289,7 @@ Un `namedtuple` reste un tuple : il est immuable et hachable.
 - Un tuple est ordonné et immuable.
 - La virgule fait le tuple : `(42,)`.
 - On peut déballer et utiliser `*` pour le reste.
-- Un tuple hachable peut être clé de dictionnaire.
+- Un tuple hashable peut être clé de dictionnaire.
 - Les objets mutables contenus dans un tuple restent mutables.
 - `namedtuple` ajoute des noms aux positions.
 

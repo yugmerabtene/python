@@ -83,8 +83,8 @@ Avec une liste contenant un pair, le `else` ne s'exécute pas.
 
 ## 4. La boucle `for`
 
-`for` parcourt un itérable : chaîne, liste, tuple, ensemble, dictionnaire,
-fichier, générateur, `range`.
+`for` parcourt un iterable : chaîne, liste, tuple, ensemble, dictionnaire,
+fichier, generator, `range`.
 
 ```python
 # Exemple : La boucle for.
@@ -124,7 +124,7 @@ print(list(range(5, 0, -2)))
 [5, 3, 1]
 ```
 
-`range` est paresseux : il ne crée pas la liste en mémoire.
+`range` utilise lazy evaluation : il ne crée pas la liste en mémoire.
 
 ```python
 # Exemple : range().
@@ -188,7 +188,7 @@ for i, fruit in enumerate(fruits, start=1):
 
 ## 8. `zip()`
 
-Parcourir plusieurs itérables en parallèle :
+Parcourir plusieurs iterables en parallèle :
 
 ```python
 # Exemple : zip().
@@ -332,14 +332,14 @@ for jamais_visite in []:
 # print(jamais_visite)  # NameError : la boucle n'a jamais tourné
 ```
 
-Pour isoler une variable, placez la boucle dans une fonction. Une compréhension a
+Pour isoler une variable, placez la boucle dans une fonction. Une list comprehension a
 aussi sa propre portée en Python 3 :
 
 ```python
 carres = [z * z for z in range(3)]
 print(carres)
 
-# print(z)  # NameError : z est local à la compréhension
+# print(z)  # NameError : z est local à la list comprehension
 ```
 
 **Sortie attendue**
@@ -423,7 +423,7 @@ print(liste)
 []
 ```
 
-Ou construisez une nouvelle liste avec une compréhension, sans supprimer pendant
+Ou construisez une nouvelle liste avec une list comprehension, sans supprimer pendant
 le parcours :
 
 ```python
@@ -601,10 +601,10 @@ catalogue pour trouver un produit.
 
 ## Points clés
 
-- `while` répète selon une condition ; `for` parcourt un itérable.
+- `while` répète selon une condition ; `for` parcourt un iterable.
 - `break` sort ; `continue` saute l'itération.
 - Le `else` d'une boucle s'exécute si la boucle se termine sans `break`.
-- `range` est paresseux et accepte un pas négatif.
+- `range` utilise lazy evaluation et accepte un pas négatif.
 - `enumerate` et `zip` remplacent les indices manuels.
 - La variable de boucle reste définie après la boucle.
 - Ne modifiez pas une liste pendant son parcours.

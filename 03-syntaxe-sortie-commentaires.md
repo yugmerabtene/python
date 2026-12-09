@@ -77,7 +77,7 @@ print("erreur")
 ```
 
 ```text
-IndentationError: expected an indented block
+IndentationError: expected an indented block after 'if' statement on line 2
 ```
 
 ## 4. Continuation de ligne

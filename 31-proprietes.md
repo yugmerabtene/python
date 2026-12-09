@@ -268,8 +268,9 @@ calcul
 2.0
 ```
 
-Le calcul n'a lieu qu'une fois. Le cache se réinitialise si la liste change de
-contenu sans que la propriété le sache : à utiliser avec discernement.
+Le calcul n'a lieu qu'une fois. Le cache ne se réinitialise pas automatiquement
+si la liste change de contenu : `s.moyenne` reste l'ancienne valeur. Pour forcer
+un nouveau calcul, supprimez le cache avec `del s.moyenne`.
 
 ## 10. Pièges
 

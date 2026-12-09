@@ -168,7 +168,7 @@ True
 
 ## 6. `frozenset`
 
-Un `frozenset` est un ensemble **immuable** et hachable. Il peut donc servir de
+Un `frozenset` est un ensemble **immuable** et hashable. Il peut donc servir de
 clé de dictionnaire ou d'élément d'un autre ensemble.
 
 ```python
@@ -200,8 +200,9 @@ TypeError: unhashable type: 'set'
 
 ## 7. Éléments autorisés
 
-Les éléments doivent être **hachables** : donc immuables. Un tuple d'immuables
-convient ; une liste non.
+Les éléments doivent être **hashables** : leur valeur doit rester stable, ce qui
+impose en pratique des objets immuables. Un tuple d'immuables convient ; une
+liste non.
 
 ```python
 # Exemple : Éléments autorisés.
@@ -296,8 +297,8 @@ print(sorted(carres))
 2. Un ensemble ne s'indexe pas : `s[0]` lève `TypeError`.
 3. L'ordre d'itération n'est pas garanti.
 4. `remove()` lève `KeyError`, `discard()` non.
-5. Un `set` n'est pas hachable ; `frozenset` l'est.
-6. Les éléments d'un ensemble doivent être hachables.
+5. Un `set` n'est pas hashable ; `frozenset` l'est.
+6. Les éléments d'un ensemble doivent être hashables.
 
 ## Points clés
 
@@ -306,7 +307,7 @@ print(sorted(carres))
 - `|`, `&`, `-`, `^` réalisent union, intersection, différence et différence
   symétrique.
 - L'appartenance est en moyenne O(1).
-- `frozenset` est immuable et hachable.
+- `frozenset` est immuable et hashable.
 - Pour dédupliquer en gardant l'ordre, utilisez `dict.fromkeys`.
 
 ## Exercices

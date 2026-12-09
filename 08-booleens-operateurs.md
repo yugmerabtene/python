@@ -3,7 +3,7 @@
 ## Objectifs
 
 - Comprendre la véracité (truthiness) des valeurs.
-- Maîtriser les opérateurs logiques et leur évaluation paresseuse.
+- Maîtriser les opérateurs logiques et leur short-circuit evaluation.
 - Distinguer opérateurs d'identité et d'appartenance.
 - Connaître les opérateurs binaires et la précédence.
 
@@ -87,12 +87,12 @@ Règles :
 - `a or b` : si `a` est vrai, renvoie `a` ; sinon renvoie `b`.
 - `not a` : renvoie toujours un booléen.
 
-## 4. Évaluation paresseuse (court-circuit)
+## 4. Short-circuit evaluation (court-circuit)
 
 `and` et `or` n'évaluent le second opérande que si nécessaire :
 
 ```python
-# Exemple : Évaluation paresseuse (court-circuit).
+# Exemple : Short-circuit evaluation (court-circuit).
 def couteux():
     print("évalué")
     return True
@@ -115,7 +115,7 @@ True
 C'est utilisé pour les valeurs par défaut :
 
 ```python
-# Exemple : Évaluation paresseuse (court-circuit).
+# Exemple : Short-circuit evaluation (court-circuit).
 nom = ""
 affiche = nom or "inconnu"
 print(affiche)
@@ -417,7 +417,7 @@ En POO, on peut redéfinir ces comportements via les méthodes magiques (chapitr
 
 ## Points clés
 
-- `and` et `or` renvoient un opérande et court-circuitent.
+- `and` et `or` renvoient un opérande et font du short-circuit.
 - Les valeurs vides et nulles sont fausses ; `"0"` et `[0]` sont vrais.
 - `==` compare les valeurs, `is` les identités.
 - `in` teste les clés pour un dictionnaire.

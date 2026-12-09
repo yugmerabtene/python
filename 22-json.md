@@ -5,7 +5,7 @@
 - Convertir des objets Python en JSON et inversement.
 - Lire et écrire des fichiers JSON.
 - Contrôler l'indentation et les caractères Unicode.
-- Sérialiser des types non pris en charge.
+- Serialize des types non pris en charge.
 
 ---
 
@@ -161,13 +161,13 @@ Café
 - `load` lit depuis un fichier.
 - `dumps` / `loads` travaillent sur des chaînes.
 
-## 6. Types non sérialisables
+## 6. Types non serializable
 
-Un `set`, un `datetime` ou un objet personnalisé ne sont pas sérialisables
+Un `set`, un `datetime` ou un objet personnalisé ne sont pas serializable
 directement.
 
 ```python
-# Exemple : Types non sérialisables.
+# Exemple : Types non serializable.
 import json
 
 json.dumps({"tags": {"a", "b"}})
@@ -180,7 +180,7 @@ TypeError: Object of type set is not JSON serializable
 Solutions : convertir avant.
 
 ```python
-# Exemple : Types non sérialisables.
+# Exemple : Types non serializable.
 import json
 
 data = {"tags": sorted({"a", "b"})}
@@ -196,14 +196,14 @@ print(json.dumps(data))
 Pour les dates, fournissez une fonction `default` :
 
 ```python
-# Exemple : Types non sérialisables.
+# Exemple : Types non serializable.
 import json
 from datetime import datetime
 
 def encoder(obj):
     if isinstance(obj, datetime):
         return obj.isoformat()
-    raise TypeError(f"Type non sérialisable : {type(obj).__name__}")
+    raise TypeError(f"Type non serializable : {type(obj).__name__}")
 
 print(json.dumps({"date": datetime(2026, 1, 15, 10, 30)}, default=encoder))
 ```
@@ -265,12 +265,12 @@ print(json.dumps({"x": math.inf}, allow_nan=False))
 ```
 
 ```text
-ValueError: Out of range float values are not JSON compliant
+ValueError: Out of range float values are not JSON compliant: inf
 ```
 
 ## 9. Sécurité
 
-Ne désérialisez jamais du JSON avec `eval()` ou `exec()`.
+Ne faites jamais de deserialization de JSON avec `eval()` ou `exec()`.
 
 ```python
 # À ne jamais faire
@@ -313,7 +313,7 @@ données (MongoDB dans le cours FastAPI).
 1. JSON utilise `true`, `false`, `null` (pas `True`, `False`, `None`).
 2. Les clés d'objet JSON sont toujours des chaînes.
 3. Les tuples deviennent des listes après un aller-retour.
-4. Les ensembles ne sont pas sérialisables.
+4. Les ensembles ne sont pas serializable.
 5. `NaN` et `Infinity` ne sont pas du JSON strict.
 6. Un JSON invalide lève `JSONDecodeError`.
 7. N'utilisez jamais `eval()` pour lire du JSON.
@@ -368,6 +368,6 @@ converti en entier avant les calculs.
 
 1. Convertir une liste de produits en JSON puis la relire.
 2. Écrire un fichier JSON lisible avec des accents.
-3. Sérialiser un objet contenant une date.
+3. Serialize un objet contenant une date.
 4. Provoquer puis corriger une `TypeError` avec un `set`.
 5. Écrire deux fonctions `charger` / `sauvegarder` pour un fichier JSON.

@@ -65,7 +65,7 @@ x = "bonjour"   # x référence maintenant un str : autorisé (dynamique)
 print("1" + 1)  # TypeError : pas de conversion implicite (fort)
 ```
 
-La deuxième ligne lève une `TypeError`. Python ne devine pas qu'on voulait
+La ligne `print("1" + 1)` lève une `TypeError`. Python ne devine pas qu'on voulait
 convertir `1` en chaîne. Il faut l'écrire explicitement :
 
 ```python
@@ -135,7 +135,7 @@ Le cours utilise exclusivement Python 3.
 - Les syntaxes `print "texte"` (Python 2) et `print("texte")` (Python 3) ne sont
   pas interchangeables.
 - `raw_input()` a été renommé `input()` en Python 3.
-- La division `/` renvoie toujours un `float` en Python 3.
+- La division de deux entiers (`int / int`) renvoie un `float` en Python 3.
 
 ## Points clés
 

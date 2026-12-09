@@ -411,8 +411,9 @@ float("abc")
 ValueError: could not convert string to float: 'abc'
 ```
 
-Une conversion invalide lève `ValueError`, pas `TypeError`. On l'attrape avec
-`try` / `except` (chapitre 25).
+Une chaîne invalide lève `ValueError` ; un type incompatible (par exemple
+`int(None)`) lève `TypeError`. On les attrape avec `try` / `except`
+(chapitre 25).
 
 ## 11. Conversion d'un complexe
 
@@ -422,7 +423,7 @@ int(3 + 0j)
 ```
 
 ```text
-TypeError: can't convert complex to int
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'complex'
 ```
 
 Il faut passer par `.real` si la partie imaginaire est nulle.
@@ -435,11 +436,12 @@ Il faut passer par `.real` si la partie imaginaire est nulle.
 - `int()` tronque vers zéro.
 - `//` arrondit vers moins l'infini.
 - `round()` peut surprendre à cause de la représentation binaire.
-- Une conversion invalide lève `ValueError`.
+- Une chaîne invalide lève `ValueError` ; un type incompatible lève `TypeError`.
 
 ## Exercices
 
 1. Calculer le reste et le quotient de `-17 // 5` et `-17 % 5`.
 2. Comparer `Decimal` et `float` sur trois additions.
-3. Convertir `"3.99"` en entier sans passer par une troncature incorrecte.
+3. Convertir `"3.99"` en entier en arrondissant au plus proche (résultat
+   attendu : `4`), puis expliquer pourquoi `int("3.99")` échoue.
 4. Afficher la représentation binaire, octale et hexadécimale de `255`.

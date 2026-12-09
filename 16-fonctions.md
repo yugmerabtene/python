@@ -5,8 +5,8 @@
 - Définir et appeler des fonctions.
 - Maîtriser paramètres positionnels, nommés, par défaut et variables.
 - Comprendre `*args`, `**kwargs`, `*` et `/`.
-- Connaître les portées, les décorateurs, les lambdas, la récursion et les
-  générateurs.
+- Connaître les portées, les decorators, les lambdas, la récursion et les
+  generators.
 
 ---
 
@@ -92,7 +92,9 @@ print(puissance(3, 4))
 81
 ```
 
-Les paramètres avec défaut doivent suivre ceux sans défaut.
+Parmi les paramètres positionnels, ceux avec défaut suivent ceux sans défaut.
+Après `*`, les paramètres keyword-only peuvent avoir un défaut dans n'importe
+quel ordre.
 
 ### Piège des défauts mutables
 
@@ -367,6 +369,8 @@ f()
 UnboundLocalError: cannot access local variable 'x' where it is not associated with a value
 ```
 
+Le libellé exact dépend de la version de Python (message ci-dessus en 3.11+).
+
 Parce que `x` est affecté dans la fonction, Python le considère local dans toute
 la fonction. Utilisez `global` ou renommez.
 
@@ -421,7 +425,7 @@ print(sum(nombres))
 10
 ```
 
-Une compréhension est souvent plus lisible :
+Une list comprehension est souvent plus lisible :
 
 ```python
 # Exemple : map, filter, sum.
@@ -429,13 +433,13 @@ print([x * 2 for x in nombres])
 print([x for x in nombres if x % 2 == 0])
 ```
 
-## 15. Décorateurs
+## 15. Decorators
 
-Un décorateur est une fonction qui prend une fonction et renvoie une fonction
+Un decorator est une fonction qui prend une fonction et renvoie une fonction
 enveloppée.
 
 ```python
-# Exemple : Décorateurs.
+# Exemple : Decorators.
 def logue(fonction):
     def enveloppe(*args, **kwargs):
         print(f"appel de {fonction.__name__}")
@@ -461,7 +465,7 @@ appel de addition
 
 `@logue` équivaut à `addition = logue(addition)`.
 
-Les décorateurs servent à la journalisation, au chronométrage, à la mise en
+Les decorators servent à la journalisation, au chronométrage, à la mise en
 cache, aux contrôles d'accès, etc.
 
 ## 16. Récursion
@@ -488,12 +492,12 @@ print(factorielle(5))
 Chaque appel consomme une frame. Python limite la profondeur (environ 1000 par
 défaut). Pour des calculs profonds, préférez une boucle.
 
-## 17. Générateurs
+## 17. Generators
 
-Un générateur produit des valeurs à la demande avec `yield`.
+Un generator produit des valeurs à la demande avec `yield`.
 
 ```python
-# Exemple : Générateurs.
+# Exemple : Generators.
 def compte(maximum):
     n = 1
     while n <= maximum:
@@ -516,11 +520,11 @@ for n in compte(3):
 3
 ```
 
-Un générateur est paresseux : il ne calcule qu'à l'itération. Il est épuisé
+Un generator utilise lazy evaluation : il ne calcule qu'à l'itération. Il est épuisé
 après usage.
 
 ```python
-# Exemple : Générateurs.
+# Exemple : Generators.
 g = compte(2)
 print(list(g))
 print(list(g))
@@ -586,7 +590,7 @@ On peut les passer en argument, les stocker dans des listes, les renvoyer.
 4. Confondre `*args` (tuple) et `**kwargs` (dict).
 5. Ordre invalide des paramètres.
 6. Récursion sans condition d'arrêt : `RecursionError`.
-7. Générateur déjà épuisé.
+7. Generator déjà épuisé.
 
 ## Projet — le distributeur
 
@@ -619,14 +623,14 @@ tester directement.
 - `*args` est un tuple, `**kwargs` un dictionnaire.
 - `*` force des arguments nommés, `/` force des positionnels.
 - La portée suit LEGB.
-- Un décorateur enveloppe une fonction.
-- Un générateur produit des valeurs paresseusement avec `yield`.
+- Un decorator enveloppe une fonction.
+- Un generator produit des valeurs à la demande (lazy evaluation) avec `yield`.
 
 ## Exercices
 
 1. Écrire `moyenne(*nombres)` qui renvoie `None` si aucun nombre.
 2. Écrire une fonction avec un paramètre nommé obligatoire.
-3. Créer un décorateur qui mesure le temps d'exécution.
+3. Créer un decorator qui mesure le temps d'exécution.
 4. Écrire une fonction récursive qui calcule la somme d'une liste.
-5. Créer un générateur de nombres pairs.
+5. Créer un generator de nombres pairs.
 6. Corriger une fonction qui utilise une liste par défaut.

@@ -95,8 +95,8 @@ None
 None
 ```
 
-Les objets `Match` ont une adresse et une représentation qui varient. Utilisez
-`.group()` pour la valeur.
+La représentation d'un objet `Match` est stable, mais elle est destinée au
+diagnostic, pas au parsing. Utilisez `.group()` pour récupérer la valeur.
 
 ## 4. `findall` et `finditer`
 

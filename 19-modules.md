@@ -261,7 +261,7 @@ Solutions :
 
 - Un module = une responsabilité claire.
 - Imports en haut du fichier, sauf raison particulière.
-- Ordre : bibliothèque standard, dépendances externes, modules locaux.
+- Ordre : bibliothèque standard, dependencies externes, modules locaux.
 - Noms de modules en `snake_case`.
 - Éviter `import *`.
 - Protéger le code de démonstration avec `if __name__ == "__main__"`.

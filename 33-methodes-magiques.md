@@ -3,7 +3,7 @@
 ## Objectifs
 
 - Comprendre le protocole des méthodes spéciales.
-- Rendre un objet itérable, indexable et comparable.
+- Rendre un objet iterable, indexable et comparable.
 - Définir l'addition et l'appel.
 - Savoir quand ne pas les redéfinir.
 
@@ -152,7 +152,7 @@ Café
 Snack
 ```
 
-Un objet qui implémente `__iter__` devient itérable. `__getitem__` seul suffit
+Un objet qui implémente `__iter__` devient iterable. `__getitem__` seul suffit
 aussi à l'itération dans l'ancien protocole, mais `__iter__` est explicite.
 
 ## 6. `__contains__`
@@ -205,7 +205,7 @@ True
 False
 ```
 
-Quand vous définissez `__eq__`, Python rend l'objet non hachable par défaut
+Quand vous définissez `__eq__`, Python rend l'objet non hashable par défaut
 (`__hash__ = None`). Pour l'utiliser dans un `set` ou comme clé de dictionnaire,
 définissez `__hash__` de façon cohérente :
 
@@ -342,7 +342,7 @@ d'un opérateur d'ordre.
 3. `__repr__` doit rester sans effet de bord.
 4. `__len__` doit renvoyer un entier positif ou nul.
 5. Les méthodes magiques se définissent sur la classe, pas sur l'instance.
-6. Ne surchargez pas les opérateurs sans logique claire.
+6. Ne faites pas d'operator overloading sans logique claire.
 
 ## 13. Mise en pratique
 
@@ -396,8 +396,8 @@ True
 
 ## Exercices
 
-1. Rendre une classe `Panier` itérable et indexable.
+1. Rendre une classe `Panier` iterable et indexable.
 2. Définir `__eq__` et `__hash__` sur une classe `Point`.
-3. Surcharger `+` pour additionner deux vecteurs.
+3. Faire de l'operator overloading sur `+` pour additionner deux vecteurs.
 4. Créer un objet appelable qui applique une remise.
-5. Écrire un gestionnaire de contexte qui mesure une durée.
+5. Écrire un context manager qui mesure une durée.

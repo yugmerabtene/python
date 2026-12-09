@@ -184,6 +184,8 @@ Une chaîne qui ne correspond pas au format lève `ValueError`.
 
 ```python
 # Exemple : Analyser avec strptime.
+from datetime import datetime
+
 datetime.strptime("2026-15-01", "%d/%m/%Y")
 ```
 
@@ -267,7 +269,8 @@ None
 UTC
 ```
 
-Comparer ou soustraire une date naïve et une date consciente lève `TypeError` :
+Comparer avec `==` une date naïve et une date consciente renvoie `False` ;
+les soustraire lève `TypeError` :
 
 ```python
 # Exemple : Dates naïves et conscientes du fuseau.
@@ -328,7 +331,7 @@ print(paris)
    injection.
 2. Les noms de jours/mois dépendent de la locale.
 3. Une date naïve ne gère pas l'heure d'été.
-4. `datetime.utcnow()` est déprécié : préférez
+4. `datetime.utcnow()` est déprécié depuis Python 3.12 : préférez
    `datetime.now(timezone.utc)`.
 5. Un mauvais format dans `strptime` lève `ValueError`.
 6. Les mois et jours ne commencent pas à 0.

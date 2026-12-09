@@ -169,7 +169,7 @@ print(a b)
 ```
 
 ```text
-SyntaxError: invalid syntax
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
 ```
 
 ## 6. Appartenance

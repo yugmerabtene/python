@@ -13,17 +13,26 @@ Organisation du fichier :
 """
 
 import json
+import os
 from pathlib import Path
 
 # Coupures acceptées, en centimes. L'ordre croissant sera utilisé par le calcul
 # de rendu ; l'affichage, lui, trie du plus grand au plus petit.
 PIECES = (10, 20, 50, 100, 200)
 
+# Stock initial utilisé quand etat.json n'existe pas encore.
+STOCK_INITIAL = {10: 20, 20: 20, 50: 10, 100: 10, 200: 5}
+
 # On construit les chemins à partir du fichier lui-même : le programme fonctionne
 # donc même si on le lance depuis un autre dossier.
 DOSSIER = Path(__file__).resolve().parent
 CATALOGUE = DOSSIER / "produits.json"
 ETAT = DOSSIER / "etat.json"
+
+
+def formater_montant(centimes):
+    """Formate un montant en centimes avec la virgule décimale française."""
+    return f"{centimes / 100:.2f}".replace(".", ",")
 
 
 def formater_pieces(pieces):
@@ -34,10 +43,22 @@ def formater_pieces(pieces):
     # Les montants sont stockés en centimes ; on divise par 100 uniquement pour
     # l'affichage. Le tri décroissant montre d'abord les plus grosses pièces.
     morceaux = [
-        f"{nombre} x {valeur / 100:.2f} €"
+        f"{nombre} x {formater_montant(valeur)} €"
         for valeur, nombre in sorted(pieces.items(), reverse=True)
     ]
     return ", ".join(morceaux)
+
+
+def sauvegarder_json(chemin, data):
+    """Écrit data dans chemin via un fichier temporaire, puis remplace."""
+    chemin = Path(chemin)
+    temporaire = chemin.with_suffix(chemin.suffix + ".tmp")
+    with temporaire.open("w", encoding="utf-8") as fichier:
+        json.dump(data, fichier, ensure_ascii=False, indent=2)
+        fichier.write("\n")
+        fichier.flush()
+        os.fsync(fichier.fileno())
+    os.replace(temporaire, chemin)
 
 
 def calculer_rendu(montant, stock_pieces):
@@ -136,7 +157,7 @@ class Produit:
         etat = "disponible" if self.disponible else "épuisé"
         return (
             f"{self.identifiant}. {self.nom:<10} "
-            f"{self.prix / 100:>5.2f} €  ({self.stock} en stock, {etat})"
+            f"{formater_montant(self.prix):>5} €  ({self.stock} en stock, {etat})"
         )
 
 
@@ -167,31 +188,28 @@ class Distributeur:
         if self.etat_path.exists():
             with self.etat_path.open(encoding="utf-8") as fichier:
                 data = json.load(fichier)
+
+            # Les clés JSON sont des chaînes ; on les convertit en entiers pour
+            # pouvoir les comparer aux valeurs de PIECES.
+            self.stock_pieces = {
+                int(piece): int(nombre)
+                for piece, nombre in data.get("stock_pieces", {}).items()
+            }
+            # On garantit une entrée pour chaque coupure, même absente du fichier.
+            for piece in PIECES:
+                self.stock_pieces.setdefault(piece, 0)
         else:
             data = {}
+            self.stock_pieces = dict(STOCK_INITIAL)
 
-        # Les clés JSON sont des chaînes ; on les convertit en entiers pour
-        # pouvoir les comparer aux valeurs de PIECES.
-        self.stock_pieces = {
-            int(piece): int(nombre)
-            for piece, nombre in data.get("stock_pieces", {}).items()
-        }
-        # On garantit une entrée pour chaque coupure, même absente du fichier.
-        for piece in PIECES:
-            self.stock_pieces.setdefault(piece, 0)
         self.ventes = data.get("ventes", [])
 
     def sauvegarder(self):
         """Écrit le catalogue et l'état courant dans les fichiers JSON."""
-        with self.catalogue_path.open("w", encoding="utf-8") as fichier:
-            json.dump(
-                [p.vers_dict() for p in self.produits],
-                fichier,
-                ensure_ascii=False,
-                indent=2,
-            )
-            fichier.write("\n")
-
+        sauvegarder_json(
+            self.catalogue_path,
+            [p.vers_dict() for p in self.produits],
+        )
         # Les clés de dictionnaire JSON doivent être des chaînes.
         data = {
             "stock_pieces": {
@@ -199,9 +217,7 @@ class Distributeur:
             },
             "ventes": self.ventes,
         }
-        with self.etat_path.open("w", encoding="utf-8") as fichier:
-            json.dump(data, fichier, ensure_ascii=False, indent=2)
-            fichier.write("\n")
+        sauvegarder_json(self.etat_path, data)
 
     def afficher_catalogue(self):
         """Affiche tous les produits avec leur prix et leur stock."""
@@ -249,8 +265,8 @@ class Distributeur:
         if not produit.disponible:
             raise ValueError("produit épuisé")
         if self.credit < produit.prix:
-            manque = (produit.prix - self.credit) / 100
-            raise ValueError(f"il manque {manque:.2f} €")
+            manque = produit.prix - self.credit
+            raise ValueError(f"il manque {formater_montant(manque)} €")
 
         # On calcule le rendu avant de modifier le stock : si c'est impossible,
         # la transaction est refusée et le crédit reste disponible.
@@ -325,7 +341,7 @@ def main():
 
     while True:
         print()
-        print(f"Crédit : {distributeur.credit / 100:.2f} €")
+        print(f"Crédit : {formater_montant(distributeur.credit)} €")
         print("1. Afficher le catalogue")
         print("2. Insérer une pièce")
         print("3. Acheter un produit")
@@ -344,7 +360,7 @@ def main():
                     "Pièce en centimes (10, 20, 50, 100, 200) : "
                 )
                 distributeur.inserer_piece(piece)
-                print(f"Crédit : {distributeur.credit / 100:.2f} €")
+                print(f"Crédit : {formater_montant(distributeur.credit)} €")
             elif choix == "3":
                 distributeur.afficher_catalogue()
                 identifiant = demander_entier("Numéro du produit : ")

@@ -11,7 +11,7 @@
 
 ## 1. Créer un dictionnaire
 
-Un dictionnaire associe des **clés** hachables à des **valeurs**.
+Un dictionnaire associe des **clés** hashables à des **valeurs**.
 
 ```python
 # Exemple : Créer un dictionnaire.
@@ -55,7 +55,7 @@ print(depuis_mots_cles)
 
 ## 2. Contraintes sur les clés
 
-Les clés doivent être **hachables** : chaînes, nombres, tuples d'immuables,
+Les clés doivent être **hashables** : chaînes, nombres, tuples d'immuables,
 `frozenset`. Une liste ne peut pas être clé.
 
 ```python
@@ -420,7 +420,7 @@ print(stock[50])
 
 ## Points clés
 
-- Un dictionnaire associe des clés hachables à des valeurs.
+- Un dictionnaire associe des clés hashables à des valeurs.
 - `get()` et `setdefault()` évitent les `KeyError`.
 - `items()` donne les paires clé/valeur.
 - L'ordre d'insertion est conservé depuis Python 3.7.

@@ -269,16 +269,16 @@ print(sum([0.1] * 10))
 print(math.fsum([0.1] * 10))
 ```
 
-**Sortie attendue**
+**Sortie attendue (Python 3.12)**
 
 ```text
 1.0
 1.0
 ```
 
-Sur Python 3.12, `sum` utilise déjà une sommation compensée pour les flottants.
-`fsum` reste garanti et utile sur les versions antérieures ou pour des cas
-extrêmes.
+Sur Python 3.12, `sum` utilise déjà une sommation compensée pour les flottants ;
+sur Python 3.10 et 3.11, `sum([0.1] * 10)` renvoie `0.9999999999999999`.
+`math.fsum` reste garanti et utile sur toutes les versions.
 
 ## 13. Module `random`
 

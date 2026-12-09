@@ -90,7 +90,8 @@ valeur 7
 ```
 
 Attention : un nom de capture correspond à **tout**. Un `case` de capture placé
-avant d'autres cas les rend inaccessibles.
+avant d'autres cas les rend inaccessibles et provoque une `SyntaxError` à la
+compilation (`name capture 'n' makes remaining patterns unreachable`).
 
 ## 4. Gardes (`if`)
 
@@ -312,9 +313,11 @@ match code:
 
 ## 11. Pièges
 
-1. Un `case nom:` capture tout et masque les cas suivants.
+1. Un `case nom:` capture tout ; placé avant d'autres cas, il rend les suivants
+   inaccessibles et provoque une `SyntaxError` à la compilation.
 2. `case _` doit être placé en dernier.
-3. Les alternatives `a | b` ne peuvent pas contenir de captures multiples.
+3. Les alternatives `a | b` doivent lier exactement les mêmes noms dans chaque
+   branche.
 4. Les motifs de dictionnaire ne sont pas exhaustifs par défaut.
 5. L'ordre des cas compte : le premier motif qui correspond gagne.
 6. Les variables capturées restent accessibles après le `match` (portée locale).
@@ -334,4 +337,5 @@ match code:
 2. Filtrer une liste selon sa longueur (vide, un, deux, plusieurs).
 3. Extraire `nom` et `age` d'un dictionnaire avec un motif.
 4. Ajouter une garde pour classer des nombres.
-5. Montrer pourquoi `case n:` avant `case 0:` est un piège.
+5. Écrire un `match` avec `case n:` avant `case 0:`, observer la `SyntaxError`,
+   puis corriger l'ordre.

@@ -148,7 +148,8 @@ print(a)
 array('i', [0, 1, 2, 3, 4, 5])
 ```
 
-`extend` accepte un itérable de même type.
+`extend` accepte un iterable dont les éléments sont compatibles avec le type du
+tableau ; ce n'est pas forcément un autre `array`.
 
 ## 6. Supprimer
 

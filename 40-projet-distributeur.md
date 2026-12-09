@@ -153,6 +153,7 @@ entiers, les additions et les comparaisons sont exactes.
 ```python
 # Exemple : Les montants en centimes.
 PIECES = (10, 20, 50, 100, 200)
+STOCK_INITIAL = {10: 20, 20: 20, 50: 10, 100: 10, 200: 5}
 ```
 
 ## 3. Le catalogue
@@ -332,15 +333,17 @@ def charger(self):
     if self.etat_path.exists():
         with self.etat_path.open(encoding="utf-8") as fichier:
             data = json.load(fichier)
+
+        self.stock_pieces = {
+            int(piece): int(nombre)
+            for piece, nombre in data.get("stock_pieces", {}).items()
+        }
+        for piece in PIECES:
+            self.stock_pieces.setdefault(piece, 0)
     else:
         data = {}
+        self.stock_pieces = dict(STOCK_INITIAL)
 
-    self.stock_pieces = {
-        int(piece): int(nombre)
-        for piece, nombre in data.get("stock_pieces", {}).items()
-    }
-    for piece in PIECES:
-        self.stock_pieces.setdefault(piece, 0)
     self.ventes = data.get("ventes", [])
 ```
 
@@ -371,8 +374,8 @@ def acheter(self, identifiant):
     if not produit.disponible:
         raise ValueError("produit épuisé")
     if self.credit < produit.prix:
-        manque = (produit.prix - self.credit) / 100
-        raise ValueError(f"il manque {manque:.2f} €")
+        manque = produit.prix - self.credit
+        raise ValueError(f"il manque {formater_montant(manque)} €")
 
     montant_rendu = self.credit - produit.prix
     rendu = calculer_rendu(montant_rendu, self.stock_avec_insertion())
@@ -419,27 +422,25 @@ le crédit à zéro.
 ```python
 # Exemple : Sauvegarde.
 def sauvegarder(self):
-    with self.catalogue_path.open("w", encoding="utf-8") as fichier:
-        json.dump(
-            [p.vers_dict() for p in self.produits],
-            fichier,
-            ensure_ascii=False,
-            indent=2,
-        )
-        fichier.write("\n")
-
-    data = {
-        "stock_pieces": {
-            str(piece): nombre for piece, nombre in self.stock_pieces.items()
+    sauvegarder_json(
+        self.catalogue_path,
+        [p.vers_dict() for p in self.produits],
+    )
+    sauvegarder_json(
+        self.etat_path,
+        {
+            "stock_pieces": {
+                str(piece): nombre
+                for piece, nombre in self.stock_pieces.items()
+            },
+            "ventes": self.ventes,
         },
-        "ventes": self.ventes,
-    }
-    with self.etat_path.open("w", encoding="utf-8") as fichier:
-        json.dump(data, fichier, ensure_ascii=False, indent=2)
-        fichier.write("\n")
+    )
 ```
 
-`ensure_ascii=False` conserve les accents. L'indentation rend le fichier lisible.
+`sauvegarder_json` est la fonction d'écriture atomique présentée au chapitre 39.
+`ensure_ascii=False` conserve les accents et l'indentation rend le fichier
+lisible.
 
 ## 8. Le menu
 
@@ -448,7 +449,7 @@ def sauvegarder(self):
 def main():
     distributeur = Distributeur()
     while True:
-        print(f"Crédit : {distributeur.credit / 100:.2f} €")
+        print(f"Crédit : {formater_montant(distributeur.credit)} €")
         print("1. Afficher le catalogue")
         print("2. Insérer une pièce")
         print("3. Acheter un produit")
@@ -517,9 +518,9 @@ Entrées :
 Sortie attendue (extrait) :
 
 ```text
-Crédit : 2.00 €
+Crédit : 2,00 €
 Produit distribué : Café
-Rendu : 1 x 0.50 €
+Rendu : 1 x 0,50 €
 ```
 
 Le stock du café passe de 5 à 4, la machine gagne une pièce de 2 € et perd une

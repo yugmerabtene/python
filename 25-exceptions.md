@@ -289,7 +289,7 @@ with open("fichier.txt", "w", encoding="utf-8") as f:
 
 Équivalent manuel avec `try` / `finally`, mais plus court et plus sûr.
 
-Un objet est un gestionnaire de contexte s'il implémente `__enter__` et
+Un objet est un context manager s'il implémente `__enter__` et
 `__exit__`.
 
 ```python
@@ -323,10 +323,20 @@ try:
     raise ExceptionGroup("erreurs", [ValueError("a"), TypeError("b")])
 except* ValueError as e:
     print("valeur", e.exceptions)
+except* TypeError as e:
+    print("type", e.exceptions)
 ```
 
-`except*` traite plusieurs erreurs simultanément. Peu courant, mais utile pour
-les traitements parallèles.
+**Sortie attendue**
+
+```text
+valeur (ValueError('a'),)
+type (TypeError('b'),)
+```
+
+`except*` traite plusieurs erreurs simultanément, chacune dans le bloc
+correspondant à son type. Peu courant, mais utile pour les traitements
+parallèles.
 
 ## 14. `assert`
 

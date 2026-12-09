@@ -119,8 +119,9 @@ nom fourni
 liste vide
 ```
 
-Rappel : `0`, `""`, `[]`, `{}`, `None`, `False` sont faux ; tout le reste est
-vrai.
+Rappel : `None`, `False`, les zéros numériques (`0`, `0.0`, `0j`) et les
+conteneurs vides (`""`, `()`, `[]`, `{}`, `set()`) sont faux ; tout le reste est
+vrai. Un objet personnalisé peut définir `__bool__` ou `__len__`.
 
 ## 6. Conditions imbriquées
 
@@ -198,10 +199,10 @@ if x = 5:
 ```
 
 ```text
-SyntaxError: invalid syntax
+SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?
 ```
 
-`=` affecte ; `==` compare.
+`=` affecte ; `==` compare. Le libellé exact peut varier selon la version.
 
 ### Condition toujours vraie
 

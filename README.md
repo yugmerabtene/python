@@ -1,4 +1,13 @@
-# Cours Python
+# Cours Python complet
+
+Cours de Python en français, structuré par chapitres. Il reprend le syllabus du
+tutoriel Python de W3Schools (<https://www.w3schools.com/python/default.asp>) et
+le réécrit de manière plus rigoureuse et plus profonde : modèle d'exécution,
+mutabilité, gestion des erreurs, bonnes pratiques et cas limites sont ajoutés
+chaque fois que c'est utile.
+
+Le cours ne traite que les sujets demandés. Aucun framework, aucune bibliothèque
+externe obligatoire, aucun emoji.
 
 Ce cours fait partie d'un parcours en deux temps. Il se termine par un projet
 complet, un distributeur de snacks et de café qui accepte les pièces de 0,10 €,
@@ -8,6 +17,14 @@ procédural se fait juste avant les classes, puis le lab orienté objet termine 
 cours. Le [cours FastAPI](https://github.com/yugmerabtene/fastApi), qui vient
 ensuite, approfondit le web et les bases de données avec son propre projet et
 MongoDB.
+
+## Convention terminologique
+
+Les termes techniques sont conservés en anglais, avec une phrase française
+autour : `lazy evaluation`, `short-circuit evaluation`, `iterator`, `iterable`,
+`generator`, `generator expression`, `decorator`, `context manager`,
+`hashable`, `serialization`. Cette convention évite les calques comme
+« évaluation paresseuse » et aligne le vocabulaire sur la documentation Python.
 
 ## Public visé
 
@@ -33,7 +50,7 @@ python --version
 
 Sous Windows, l'activation est `.venv\Scripts\activate`.
 
-Aucune dépendance n'est nécessaire pour suivre le cours. Les chapitres sur
+Aucune dependency n'est nécessaire pour suivre le cours. Les chapitres sur
 `pip`, `json`, `re`, `datetime`, `math`, `venv` utilisent la bibliothèque
 standard, sauf mention contraire.
 
@@ -70,8 +87,8 @@ standard, sauf mention contraire.
 
 | # | Chapitre | Sujets W3Schools couverts |
 |---|----------|---------------------------|
-| 09 | [Listes](09-listes.md) | Lists (accès, modification, ajout, suppression, tri, copie, compréhension) |
-| 10 | [Tuplets](10-tuplets.md) | Tuples (accès, mise à jour, déballage, méthodes) |
+| 09 | [Listes](09-listes.md) | Lists (accès, modification, ajout, suppression, tri, copie, list comprehension) |
+| 10 | [Tuples](10-tuplets.md) | Tuples (accès, mise à jour, déballage, méthodes) |
 | 11 | [Ensembles](11-ensembles.md) | Sets, Frozenset (ajout, suppression, opérations d'ensembles) |
 | 12 | [Dictionnaires](12-dictionnaires.md) | Dictionaries (accès, modification, imbrication, méthodes) |
 
@@ -89,7 +106,7 @@ standard, sauf mention contraire.
 | # | Chapitre | Sujets W3Schools couverts |
 |---|----------|---------------------------|
 | 17 | [Tableaux (`array`)](17-arrays.md) | Arrays |
-| 18 | [Itérateurs et générateurs](18-iterateurs.md) | Iterators |
+| 18 | [Iterators et generators](18-iterateurs.md) | Iterators |
 | 19 | [Modules et packages](19-modules.md) | Modules |
 | 20 | [Dates et heures](20-dates.md) | Dates |
 | 21 | [Module `math`](21-math.md) | Math |
