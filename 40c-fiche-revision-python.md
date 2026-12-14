@@ -13,18 +13,18 @@ faut comprendre, savoir expliquer et savoir refaire seul.
 
 ## 1. Compétences visées
 
-| Compétence | Ce que tu dois savoir faire |
-|---|---|
-| Lire un cahier des charges | Repérer les données, les actions et les formats attendus |
-| Modéliser | Choisir un dictionnaire de tuples pour une petite base de données |
-| Afficher | Produire un texte au format imposé, sans faute |
-| Décider | Comparer deux valeurs et gérer plusieurs issues |
-| Répéter | Faire tourner une boucle jusqu'à une condition d'arrêt |
-| Aiguiller | Utiliser `match`/`case` avec un cas par défaut |
-| Structurer | Écrire des fonctions avec paramètres et valeur de retour |
-| Documenter | Écrire un bloc de conception et des docstrings utiles |
-| Saisir | Récupérer une entrée utilisateur sous forme de texte |
-| Tester | Écrire des tests `unittest` et les lancer |
+| Compétence | Ce que tu dois savoir faire | Où réviser |
+|---|---|---|
+| Lire un cahier des charges | Repérer les données, les actions et les formats attendus | — |
+| Modéliser | Choisir un dictionnaire de tuples pour une petite base de données | [Tuples](10-tuplets.md), [Dictionnaires](12-dictionnaires.md) |
+| Afficher | Produire un texte au format imposé, sans faute | [Chaînes](07-chaines.md), [Formatage](26-formatage-chaines.md) |
+| Décider | Comparer deux valeurs et gérer plusieurs issues | [Booléens](08-booleens-operateurs.md), [if/else](13-if-else.md) |
+| Répéter | Faire tourner une boucle jusqu'à une condition d'arrêt | [Boucles](15-boucles.md) |
+| Aiguiller | Utiliser `match`/`case` avec un cas par défaut | [`match`](14-match.md) |
+| Structurer | Écrire des fonctions avec paramètres et valeur de retour | [Fonctions](16-fonctions.md) |
+| Documenter | Écrire un bloc de conception et des docstrings utiles | [Commentaires](03-syntaxe-sortie-commentaires.md), [Fonctions](16-fonctions.md) |
+| Saisir | Récupérer une entrée utilisateur sous forme de texte | [`input`](28-input.md) |
+| Tester | Écrire des tests `unittest` et les lancer | [`unittest`](40b-tests-unittest.md) |
 
 ---
 
@@ -65,6 +65,8 @@ périmètre. Ne perds pas de temps à les réviser ici.
 
 ### 3.1 Variables et types
 
+**À réviser :** [`04-variables.md`](04-variables.md), [`05-types-de-donnees.md`](05-types-de-donnees.md).
+
 Tu dois savoir :
 
 - expliquer qu'une variable est un nom associé à une valeur ;
@@ -82,6 +84,8 @@ Questions de contrôle :
 
 ### 3.2 Dictionnaire
 
+**À réviser :** [`12-dictionnaires.md`](12-dictionnaires.md).
+
 Un dictionnaire associe des clés à des valeurs. Une clé peut pointer vers un
 tuple qui regroupe plusieurs informations liées.
 
@@ -98,6 +102,8 @@ Point de vigilance : ne confonds pas la clé chaîne avec un entier.
 
 ### 3.3 Tuple et décomposition
 
+**À réviser :** [`10-tuplets.md`](10-tuplets.md).
+
 Tu dois savoir :
 
 - lire les éléments d'un tuple ;
@@ -106,6 +112,8 @@ Tu dois savoir :
 - reconnaître une décomposition imbriquée lors du parcours d'un dictionnaire.
 
 ### 3.4 Mise en forme du texte
+
+**À réviser :** [`07-chaines.md`](07-chaines.md), [`26-formatage-chaines.md`](26-formatage-chaines.md).
 
 Tu dois savoir :
 
@@ -120,6 +128,8 @@ frappe peut coûter des points.
 
 ### 3.5 Conditions
 
+**À réviser :** [`08-booleens-operateurs.md`](08-booleens-operateurs.md), [`13-if-else.md`](13-if-else.md).
+
 Tu dois savoir :
 
 - comparer deux entiers ;
@@ -130,6 +140,8 @@ Tu dois savoir :
 
 ### 3.6 Boucles
 
+**À réviser :** [`15-boucles.md`](15-boucles.md).
+
 Tu dois savoir :
 
 - répéter un bloc tant qu'une condition est vraie ;
@@ -139,6 +151,8 @@ Tu dois savoir :
 - repérer le risque de boucle infinie si l'arrêt est oublié.
 
 ### 3.7 `match`/`case`
+
+**À réviser :** [`14-match.md`](14-match.md).
 
 Tu dois savoir :
 
@@ -153,6 +167,8 @@ Le cas par défaut attrape tout ce qui n'est pas reconnu : c'est lui qui gère u
 entrée invalide.
 
 ### 3.8 Fonctions
+
+**À réviser :** [`16-fonctions.md`](16-fonctions.md).
 
 Tu dois savoir :
 
@@ -169,6 +185,8 @@ cette valeur. Le résultat est perdu et la valeur extérieure ne change pas.
 
 ### 3.9 Module, constante et point d'entrée
 
+**À réviser :** [`19-modules.md`](19-modules.md).
+
 Tu dois savoir :
 
 - placer une constante au niveau du module pour qu'elle soit importable ;
@@ -180,6 +198,8 @@ Sans cette protection, importer le module lancerait le programme et bloquerait
 les tests.
 
 ### 3.10 Documentation
+
+**À réviser :** [`03-syntaxe-sortie-commentaires.md`](03-syntaxe-sortie-commentaires.md), [`16-fonctions.md`](16-fonctions.md).
 
 Trois niveaux à distinguer :
 
@@ -200,6 +220,8 @@ quel style de programmation.
 
 ### 3.11 Saisie utilisateur
 
+**À réviser :** [`28-input.md`](28-input.md).
+
 Tu dois savoir :
 
 - expliquer que la saisie est toujours une chaîne ;
@@ -209,6 +231,8 @@ Tu dois savoir :
 - expliquer pourquoi on ne fait pas d'arithmétique directement sur la saisie.
 
 ### 3.12 Tests avec `unittest`
+
+**À réviser :** [`40b-tests-unittest.md`](40b-tests-unittest.md).
 
 Tu dois savoir :
 
