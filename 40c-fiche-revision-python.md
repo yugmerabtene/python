@@ -276,69 +276,7 @@ fonction est prête avant d'être appelée.
 
 ---
 
-## 6. Exercices d'entraînement
-
-### Exercice 1 — Modèle de données
-
-Sans écrire de code, décris sur papier un petit dictionnaire de trois entrées :
-
-- le tableau des entrées ;
-- le type de chaque information ;
-- les clés du dictionnaire ;
-- la structure d'une entrée.
-
-### Exercice 2 — Affichage
-
-Écris une fonction qui affiche les entrées d'un dictionnaire au format que tu
-inventes.
-
-### Exercice 3 — Comparaison
-
-Écris une fonction qui compare une valeur disponible à un seuil et renvoie le
-reste si la valeur suffit, sinon la valeur inchangée.
-
-Cas à tester :
-
-- valeur suffisante avec reste nul ;
-- valeur suffisante avec reste positif ;
-- valeur insuffisante ;
-- valeur insuffisante avec un seuil élevé.
-
-### Exercice 4 — Boucle et interface en ligne de commande
-
-Écris une boucle principale avec `match`/`case`, sans regarder d'énoncé.
-
-### Exercice 5 — Tests
-
-Écris trois tests `unittest` pour ton programme : un cas normal, un refus et un
-autre cas.
-
-### Exercice 6 — Variante
-
-Refais le programme complet avec des données différentes et un autre seuil.
-
-### Exercice 7 — Sans machine
-
-Explique à l'oral, en trois minutes :
-
-- pourquoi on choisit des entiers pour certaines valeurs ;
-- pourquoi une saisie est une chaîne ;
-- pourquoi une fonction de calcul renvoie sa valeur ;
-- pourquoi le programme principal est protégé ;
-- pourquoi on capture la sortie dans les tests.
-
-### Exercice 8 — Chasse aux erreurs
-
-Trouve au moins cinq erreurs dans un programme faux.
-
-### Exercice 9 — Contre-la-montre
-
-Écris un petit programme complet en 45 minutes, sans aide, puis compare avec les
-sections 3 et 5.
-
----
-
-## 7. Auto-évaluation
+## 6. Auto-évaluation
 
 1. Quels sont les types de base et leurs usages ?
 2. Pourquoi certaines valeurs doivent-elles rester des entiers ?
@@ -368,7 +306,7 @@ sections 3 et 5.
 
 ---
 
-## 8. Checklist finale
+## 7. Checklist finale
 
 - [ ] Je connais les types de base et leurs usages.
 - [ ] Je sais pourquoi certaines valeurs restent des entiers.
@@ -389,7 +327,7 @@ sections 3 et 5.
 
 ---
 
-## 9. Ressources autorisées
+## 8. Ressources autorisées
 
 - W3Schools : <https://www.w3schools.com/python/>
 - Documentation officielle Python : <https://docs.python.org/3/>
