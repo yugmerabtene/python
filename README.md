@@ -147,14 +147,6 @@ standard, sauf mention contraire.
 | 39 | [Une base de données avec JSON](39-bases-donnees-json.md) | Schéma, chargement, validation, sauvegarde atomique |
 | 40 | [Lab — distributeur orienté objet](40-projet-distributeur-POO.md) | Énoncé, correction, rendu de monnaie, tests, extensions |
 
-Les corrections du projet se trouvent dans [`projets/`](projets/) avec un
-[README](projets/README.md). Elles sont organisées en quatre itérations :
-
-- `procedural/iteration-01` : procédural, données en mémoire ;
-- `procedural/iteration-02` : procédural, persistance JSON ;
-- `poo/iteration-01` : orienté objet, données en mémoire ;
-- `poo/iteration-02` : orienté objet, persistance JSON.
-
 ### Partie 8 — Tests et révision
 
 | # | Chapitre | Contenu |
@@ -166,8 +158,6 @@ Les corrections du projet se trouvent dans [`projets/`](projets/) avec un
 
 - Les blocs `python` sont exécutables tels quels, sauf lorsqu'ils montrent
   volontairement une erreur ou le contenu d'un fichier à créer.
-- Les extraits de projet sont signalés ; le code complet se trouve dans
-  [`projets/`](projets/).
 - La section « Sortie attendue » donne le résultat exact dans la console.
 - Les commentaires `# ->` dans le code indiquent une valeur, pas une sortie.
 - Les exercices sont indicatifs : la correction n'est pas fournie pour laisser
