@@ -17,7 +17,7 @@ Les énoncés correspondants se trouvent dans :
 
 - [`29b-lab-distributeur-procedural.md`](../29b-lab-distributeur-procedural.md)
   pour les deux itérations procédurales ;
-- [`40-projet-distributeur.md`](../40-projet-distributeur.md) pour les deux
+- [`40-projet-distributeur-POO.md`](../40-projet-distributeur-POO.md) pour les deux
   itérations orientées objet.
 
 ## Règles de fonctionnement

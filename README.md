@@ -145,7 +145,7 @@ standard, sauf mention contraire.
 | # | Chapitre | Contenu |
 |---|----------|---------|
 | 39 | [Une base de données avec JSON](39-bases-donnees-json.md) | Schéma, chargement, validation, sauvegarde atomique |
-| 40 | [Lab — distributeur orienté objet](40-projet-distributeur.md) | Énoncé, correction, rendu de monnaie, tests, extensions |
+| 40 | [Lab — distributeur orienté objet](40-projet-distributeur-POO.md) | Énoncé, correction, rendu de monnaie, tests, extensions |
 
 Les corrections du projet se trouvent dans [`projets/`](projets/) avec un
 [README](projets/README.md). Elles sont organisées en quatre itérations :
