@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "nom": "Café",
+    "prix": 150,
+    "stock": 5
+  },
+  {
+    "id": 2,
+    "nom": "Snack",
+    "prix": 200,
+    "stock": 4
+  },
+  {
+    "id": 3,
+    "nom": "Eau",
+    "prix": 100,
+    "stock": 6
+  },
+  {
+    "id": 4,
+    "nom": "Thé",
+    "prix": 120,
+    "stock": 3
+  }
+]

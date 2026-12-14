@@ -1,0 +1,14 @@
+# Cache Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Examens et resolutions (non publies)
+41-*
+42-*
+42b-*
+examen/
+examen_42/
+*resolution*.md
+*résolution*.md
