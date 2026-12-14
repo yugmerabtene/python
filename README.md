@@ -160,7 +160,7 @@ Les corrections du projet se trouvent dans [`projets/`](projets/) avec un
 | # | Chapitre | Contenu |
 |---|----------|---------|
 | 40b | [Tester son code avec unittest](40b-tests-unittest.md) | unittest, assertions, cas limites, persistance JSON |
-| 40c | [Fiche de révision des fondamentaux](40c-fiche-revision-python.md) | Synthèse des notions, exercices et auto-évaluation |
+| 40c | [Fiche de révision de l'épreuve](40c-fiche-revision-python.md) | Notions attendues, méthode, erreurs fréquentes, exercices et auto-évaluation |
 
 ## Conventions
 

@@ -1,308 +1,187 @@
-# Fiche de révision — Fondamentaux Python
+# Fiche de révision — Épreuve de programmation procédurale
 
-Synthèse des notions du cours à maîtriser avant un contrôle ou un projet.
-Cette fiche ne contient **aucune solution d'exercice** : elle décrit ce qu'il
-faut comprendre, savoir expliquer et savoir refaire seul.
+Fiche alignée sur le périmètre de l'épreuve de type « distributeur » :
+programme **procédural**, catalogue, crédit, achat, menu et tests.
 
-> Le but n'est pas de recopier du code, mais d'être capable de l'écrire,
-> de le tester et de justifier chaque choix.
+Elle ne contient **aucune solution** : pas de programme complet, pas de fonction
+rédigée, pas de corrigé. Elle indique ce qu'il faut comprendre, savoir expliquer
+et savoir refaire seul.
+
+> Le but n'est pas de recopier du code, mais d'être capable de l'écrire, de le
+> tester et de justifier chaque choix.
 
 ---
 
-## 1. Types et variables
+## 1. Ce que l'épreuve évalue
 
-Une variable est un nom associé à une valeur. En Python, le type appartient à la
-valeur, pas au nom.
+| Compétence | Ce que tu dois savoir faire |
+|---|---|
+| Lire un énoncé | Repérer les données, les options, les messages exacts et les contraintes |
+| Modéliser | Choisir un dictionnaire de tuples pour un catalogue |
+| Afficher | Produire un texte au format imposé, sans faute |
+| Décider | Comparer un crédit à un prix et gérer deux issues |
+| Répéter | Faire tourner un menu jusqu'à l'arrêt |
+| Aiguiller | Utiliser `match`/`case` avec un cas par défaut |
+| Structurer | Écrire des fonctions avec paramètres et valeur de retour |
+| Documenter | Écrire un bloc de conception et des docstrings utiles |
+| Saisir | Récupérer un choix utilisateur sous forme de texte |
+| Tester | Écrire trois tests `unittest` et les lancer |
 
-| Type | Usage | Exemple de valeur |
-|---|---|---|
-| `int` | nombres entiers | `0`, `42`, `-7` |
-| `float` | nombres à virgule | `3.14`, `0.5` |
-| `str` | texte | `"bonjour"` |
-| `bool` | vrai ou faux | `True`, `False` |
-| `NoneType` | absence de valeur | `None` |
-| `list` | suite modifiable | `[1, 2, 3]` |
-| `tuple` | suite non modifiable | `("Eau", 50)` |
-| `dict` | clés associées à des valeurs | `{"a": 1}` |
-| `set` | valeurs uniques, non ordonnées | `{1, 2, 3}` |
+---
 
-Points essentiels :
+## 2. Périmètre exact des connaissances
 
-- une affectation se fait avec `=` ; une comparaison avec `==` ;
-- deux valeurs de types différents ne se comparent pas toujours comme prévu ;
-- pour les montants, préférer des entiers (centimes) aux flottants, afin d'éviter
-  les erreurs d'arrondi ;
-- une variable créée dans une fonction est locale à cette fonction.
+### Indispensable
+
+- variables et types de base : entier, chaîne, booléen, `None` ;
+- dictionnaire avec clés chaînes ;
+- tuple et décomposition ;
+- mise en forme de texte ;
+- conditions et comparaisons ;
+- boucle avec arrêt ;
+- `match`/`case` et cas par défaut ;
+- fonctions, paramètres, `return`, portée locale ;
+- constante au niveau du module ;
+- protection du point d'entrée ;
+- `input` et `print` ;
+- commentaires, docstrings et annotations ;
+- tests `unittest`, assertions et capture de sortie.
+
+### Hors sujet pour cette épreuve
+
+- classes dans le programme principal ;
+- héritage et polymorphisme ;
+- fichiers et JSON ;
+- ensembles ;
+- expressions régulières ;
+- dates, mathématiques avancées ;
+- frameworks et bibliothèques externes.
+
+Ces notions existent dans le cours, mais elles ne sont pas demandées ici. Ne
+perds pas de temps à les réviser pour cette épreuve.
+
+---
+
+## 3. Les notions, une par une
+
+### 3.1 Variables et types
+
+Tu dois savoir :
+
+- expliquer qu'une variable est un nom associé à une valeur ;
+- distinguer entier, chaîne, booléen et `None` ;
+- expliquer pourquoi un montant est stocké en **centimes entiers** ;
+- expliquer pourquoi le choix saisi est une **chaîne** ;
+- distinguer l'affectation de la comparaison.
 
 Questions de contrôle :
 
-- Quelle est la différence entre `=` et `==` ?
-- Pourquoi `0.1 + 0.2` ne donne-t-il pas exactement `0.3` ?
-- Que vaut une variable à laquelle on n'a rien affecté ?
+- Pourquoi éviter les nombres à virgule pour les montants ?
+- Pourquoi le choix `"1"` n'est-il pas le nombre `1` ?
+- Que vaut une fonction qui ne renvoie rien ?
 
----
+### 3.2 Dictionnaire
 
-## 2. Opérateurs et conditions
-
-Opérateurs à connaître :
-
-- arithmétiques : addition, soustraction, multiplication, division, division
-  entière, modulo, puissance ;
-- comparaison : égal, différent, inférieur, supérieur, inférieur ou égal,
-  supérieur ou égal ;
-- logiques : et, ou, non ;
-- appartenance : dans, pas dans.
-
-Une condition renvoie un booléen. Une structure conditionnelle exécute un bloc
-si la condition est vraie, un autre sinon.
+Le catalogue associe un numéro de produit à un tuple contenant le nom et le
+prix.
 
 Tu dois savoir :
 
-- écrire une condition avec plusieurs branches ;
-- savoir dans quel ordre les branches sont évaluées ;
-- repérer une condition toujours vraie ou toujours fausse ;
-- expliquer la différence entre une condition et une affectation.
+- créer un dictionnaire à clés chaînes ;
+- accéder à une valeur à partir d'une clé ;
+- parcourir les paires clé/valeur ;
+- expliquer pourquoi les clés sont des chaînes ;
+- dire ce qui se passe si la clé est absente ;
+- expliquer pourquoi le prix et le nom sont regroupés dans un tuple.
 
----
+Point de vigilance : ne confonds pas la clé chaîne avec un entier.
 
-## 3. Boucles
-
-Deux boucles principales :
-
-- la boucle qui parcourt une collection (pour chaque élément) ;
-- la boucle qui répète tant qu'une condition est vraie.
+### 3.3 Tuple et décomposition
 
 Tu dois savoir :
 
-- parcourir une liste, une chaîne ou les paires d'un dictionnaire ;
-- utiliser un accumulateur (somme, compteur) ;
-- arrêter une boucle volontairement infinie ;
-- sortir immédiatement d'une boucle ;
-- passer à l'itération suivante ;
-- repérer le risque de boucle infinie.
+- lire les éléments d'un tuple ;
+- décomposer un tuple en plusieurs variables ;
+- expliquer pourquoi un tuple convient à une paire fixe ;
+- reconnaître une décomposition imbriquée lors du parcours du catalogue.
 
-Questions de contrôle :
-
-- Quelle est la différence entre sortir d'une boucle et passer à l'itération
-  suivante ?
-- Comment parcourt-on les clés, les valeurs, puis les deux à la fois dans un
-  dictionnaire ?
-- Que se passe-t-il si la condition d'arrêt n'est jamais atteinte ?
-
----
-
-## 4. Chaînes et formatage
+### 3.4 Mise en forme du texte
 
 Tu dois savoir :
 
-- créer une chaîne avec des guillemets simples ou doubles ;
-- concaténer, répéter, mesurer la longueur ;
-- accéder à un caractère et découper une chaîne ;
-- mettre en forme un texte avec des valeurs insérées ;
-- aligner, arrondir ou compléter un nombre dans un affichage ;
-- échapper un guillemet ou un antislash.
+- insérer des valeurs dans un texte ;
+- respecter un format imposé au caractère près ;
+- repérer les espaces, les parenthèses, les deux-points et le pluriel ;
+- afficher une ligne par produit ;
+- afficher un crédit, un message d'achat, un refus et un rendu.
 
-Rappels :
+Tu dois aussi savoir **recopier exactement** les messages de l'énoncé : une faute
+de frappe peut coûter des points.
 
-- les indices commencent à zéro ;
-- une chaîne est non modifiable : toute transformation produit une nouvelle
-  chaîne ;
-- les méthodes de chaîne ne modifient pas l'original.
-
----
-
-## 5. Listes
-
-Une liste est une suite ordonnée et modifiable.
+### 3.5 Conditions
 
 Tu dois savoir :
 
-- créer, lire, modifier, ajouter et retirer des éléments ;
-- connaître la longueur ;
-- parcourir avec ou sans indice ;
-- trier, inverser, rechercher ;
-- découper une liste ;
-- expliquer la différence entre une copie et une référence ;
-- éviter de modifier une liste pendant qu'on la parcourt.
+- comparer deux entiers ;
+- exécuter une action si le crédit suffit, une autre sinon ;
+- expliquer les deux issues d'un achat ;
+- prévoir le crédit restant dans chaque cas ;
+- vérifier qu'un refus ne modifie jamais le crédit.
 
-Point de vigilance : affecter une liste à une autre variable ne la copie pas.
-
----
-
-## 6. Tuples
-
-Un tuple est une suite ordonnée et non modifiable. Il est adapté aux valeurs
-fixes regroupées, comme une paire nom/prix.
+### 3.6 Boucles
 
 Tu dois savoir :
 
-- créer un tuple ;
-- lire ses éléments par indice ;
-- le décomposer en plusieurs variables ;
-- expliquer pourquoi il est préférable à une liste pour une structure fixe ;
-- savoir qu'un tuple peut contenir des valeurs de types différents.
+- répéter un bloc tant qu'une condition est vraie ;
+- créer une boucle volontairement infinie et l'interrompre ;
+- utiliser `break` pour sortir ;
+- expliquer pourquoi le menu réapparaît après chaque action ;
+- repérer le risque de boucle infinie si l'arrêt est oublié.
 
----
-
-## 7. Dictionnaires
-
-Un dictionnaire associe des clés à des valeurs.
+### 3.7 `match`/`case`
 
 Tu dois savoir :
 
-- créer un dictionnaire ;
-- accéder à une valeur par sa clé ;
-- ajouter, modifier et supprimer une entrée ;
-- tester la présence d'une clé ;
-- parcourir les clés, les valeurs, ou les deux ;
-- gérer une clé absente sans planter ;
-- expliquer pourquoi les clés doivent être non modifiables ;
-- distinguer la clé `"1"` de l'entier `1`.
+- comparer une valeur à plusieurs motifs ;
+- écrire un cas pour chaque option du menu ;
+- écrire le cas par défaut avec `_` ;
+- expliquer l'ordre d'évaluation des cas ;
+- savoir que les motifs du menu sont des chaînes ;
+- savoir que `match`/`case` existe depuis Python 3.10.
 
-Point de vigilance : une saisie utilisateur est une chaîne. Si les clés sont des
-chaînes, il faut comparer avec des chaînes.
+Le cas par défaut attrape tout ce qui n'est pas reconnu : c'est lui qui gère un
+choix invalide.
 
----
-
-## 8. Ensembles
-
-Un ensemble contient des valeurs uniques, sans ordre.
+### 3.8 Fonctions
 
 Tu dois savoir :
 
-- créer un ensemble ;
-- ajouter et retirer une valeur ;
-- tester l'appartenance ;
-- faire une union, une intersection, une différence ;
-- expliquer l'intérêt pour éliminer les doublons.
-
----
-
-## 9. Fonctions
-
-Une fonction regroupe du code réutilisable. Elle reçoit des paramètres et peut
-renvoyer un résultat.
-
-Tu dois savoir :
-
-- définir une fonction ;
-- appeler une fonction avec des arguments ;
-- renvoyer une valeur ;
-- comprendre qu'une fonction sans retour renvoie `None` ;
-- distinguer une fonction qui affiche d'une fonction qui renvoie ;
-- écrire une fonction à responsabilité unique ;
+- définir une fonction avec des paramètres ;
+- renvoyer une valeur avec `return` ;
+- distinguer une fonction qui **affiche** d'une fonction qui **renvoie** ;
+- expliquer qu'une variable créée dans une fonction est locale ;
+- récupérer le résultat d'un achat pour mettre à jour le crédit ;
 - respecter les noms et l'ordre des paramètres imposés ;
-- expliquer la différence entre paramètre et argument.
+- expliquer pourquoi le programme reste procédural, sans classe.
 
 Erreur classique : appeler une fonction qui renvoie une valeur sans récupérer
-cette valeur. Le résultat est alors perdu.
+cette valeur. Le résultat est perdu et le crédit ne change pas.
 
----
-
-## 10. Portée, retour et None
+### 3.9 Module, constante et point d'entrée
 
 Tu dois savoir :
 
-- expliquer la portée locale d'une variable ;
-- comprendre qu'une variable locale n'existe pas en dehors de la fonction ;
-- savoir quand utiliser une variable globale (rarement) ;
-- distinguer `return` et `print` ;
-- reconnaître une fonction qui ne renvoie rien.
+- placer le catalogue au niveau du module pour qu'il soit importable ;
+- expliquer l'intérêt d'un import dans le fichier de test ;
+- expliquer le rôle de la condition `if __name__ == "__main__":` ;
+- dire pourquoi le programme principal ne doit pas se lancer pendant les tests.
 
-Rappels :
+Sans cette protection, importer le module lancerait le menu et bloquerait les
+tests.
 
-- `return` arrête la fonction et renvoie une valeur ;
-- sans `return`, la fonction renvoie `None` ;
-- `print` affiche, mais ne renvoie pas la valeur affichée.
+### 3.10 Documentation
 
----
-
-## 11. Modules et imports
-
-Tu dois savoir :
-
-- importer un module entier ;
-- importer un module avec un alias ;
-- importer un nom précis depuis un module ;
-- expliquer l'intérêt de découper un programme en modules ;
-- connaître le rôle de la bibliothèque standard ;
-- comprendre ce qui se passe à l'import d'un fichier.
-
-Point de vigilance : un fichier importé exécute son code de premier niveau. Il
-faut protéger le lancement du programme principal pour éviter des effets de bord.
-
----
-
-## 12. Exceptions
-
-Tu dois savoir :
-
-- reconnaître les exceptions courantes : valeur invalide, type incorrect, clé
-  absente, indice hors limites, division par zéro ;
-- intercepter une exception ;
-- lever une exception avec un message clair ;
-- expliquer pourquoi il ne faut pas intercepter toutes les exceptions sans
-  discernement ;
-- distinguer une erreur de syntaxe d'une erreur à l'exécution.
-
----
-
-## 13. Fichiers et JSON
-
-Tu dois savoir :
-
-- ouvrir un fichier en lecture et en écriture ;
-- utiliser un contexte pour fermer automatiquement le fichier ;
-- lire et écrire du texte ;
-- convertir une structure Python en JSON et inversement ;
-- gérer un fichier absent ;
-- éviter d'écraser des données par erreur ;
-- écrire de façon atomique (écrire puis remplacer) pour ne pas corrompre un
-  fichier.
-
----
-
-## 14. Classes et objets
-
-Tu dois savoir :
-
-- définir une classe et créer des objets ;
-- écrire un constructeur et initialiser les attributs ;
-- écrire des méthodes ;
-- distinguer attribut d'instance et attribut de classe ;
-- utiliser les méthodes magiques principales ;
-- expliquer l'héritage et le polymorphisme ;
-- respecter l'encapsulation.
-
-Cette partie n'est pas nécessaire pour un programme procédural, mais elle fait
-partie du cours et peut être demandée dans un projet.
-
----
-
-## 15. Tests avec `unittest`
-
-Tu dois savoir :
-
-- nommer un fichier de test ;
-- écrire une classe qui hérite de `unittest.TestCase` ;
-- écrire des méthodes dont le nom commence par `test` ;
-- utiliser les assertions principales ;
-- tester un cas normal, un cas limite et un refus ;
-- capturer une sortie pour garder un bilan propre ;
-- lancer les tests en ligne de commande ;
-- lire le résultat et reconnaître un succès ;
-- expliquer pourquoi un test doit être indépendant des autres.
-
-Assertions utiles : égalité, différence, vérité, fausseté, appartenance,
-exception attendue.
-
-> Règle : un test vérifie un seul comportement et s'exécute seul.
-
----
-
-## 16. Documentation
-
-Trois niveaux :
+Trois niveaux à distinguer :
 
 1. **Commentaire** : explique un choix, ignoré par Python.
 2. **Docstring de module** : phrase en tête de fichier qui décrit le programme.
@@ -311,174 +190,294 @@ Trois niveaux :
 Tu dois savoir :
 
 - écrire un bloc de conception avant le code ;
+- décrire les données, les règles et le découpage ;
 - documenter chaque fonction ;
-- décrire les paramètres et la valeur de retour ;
 - utiliser les annotations de type ;
-- distinguer commentaire utile et commentaire inutile.
+- distinguer un commentaire utile d'un commentaire inutile.
 
-Un bon bloc de conception répond à : quelles données, quelles règles, quel
-découpage, quel style de programmation.
+Le bloc de conception répond à : quelles données, quelles règles, quel découpage,
+quel style de programmation.
+
+### 3.11 Saisie utilisateur
+
+Tu dois savoir :
+
+- expliquer que la saisie est toujours une chaîne ;
+- comparer la saisie aux motifs du menu ;
+- afficher une invite claire ;
+- éviter de convertir une saisie sans vérification ;
+- expliquer pourquoi on ne fait pas d'arithmétique directement sur la saisie.
+
+### 3.12 Tests avec `unittest`
+
+Tu dois savoir :
+
+- nommer le fichier de test ;
+- écrire une classe qui hérite de `unittest.TestCase` ;
+- écrire des méthodes dont le nom commence par `test` ;
+- utiliser `assertEqual` pour comparer attendu et obtenu ;
+- tester un achat réussi, un refus et un autre achat ;
+- capturer la sortie d'une fonction qui affiche ;
+- lancer les tests en ligne de commande ;
+- reconnaître un succès ;
+- expliquer pourquoi un test doit être indépendant des autres.
+
+Tu dois aussi savoir pourquoi on capture la sortie : sans capture, les messages
+affichés polluent le bilan des tests.
 
 ---
 
-## 17. Méthode de travail
+## 4. Les trois fonctions attendues
 
-1. Lire l'énoncé deux fois et surligner les exigences.
-2. Décrire les données et les règles sur papier.
-3. Découper le programme en fonctions à responsabilité unique.
-4. Écrire les fonctions une par une, en commençant par les plus simples.
-5. Tester à la main un scénario complet.
-6. Écrire les tests automatiques et les lancer.
-7. Relire les messages affichés et les cas limites.
+Cette section donne le **cahier des charges**, pas le code.
 
-Ordre conseillé : données, affichage, logique, boucle, tests.
+### Fonction d'affichage du catalogue
+
+- Reçoit le catalogue.
+- Parcourt chaque entrée.
+- Affiche une ligne par produit.
+- Ne renvoie rien.
+- Respecte exactement le format demandé.
+- Ne code pas les produits en dur : elle doit fonctionner avec n'importe quel
+  catalogue de même structure.
+
+### Fonction d'achat
+
+- Reçoit le catalogue, un numéro de produit et le crédit courant.
+- Récupère le nom et le prix du produit choisi.
+- Compare le crédit et le prix.
+- Si le crédit suffit : affiche le bon message et renvoie le crédit diminué du
+  prix.
+- Sinon : affiche le refus et renvoie le crédit **inchangé**.
+- Ne modifie jamais le catalogue.
+- Suppose que le choix est toujours un numéro valide.
+
+### Fonction principale
+
+- Initialise le crédit à zéro.
+- Affiche le menu.
+- Lit le choix.
+- Aiguille avec `match`/`case`.
+- Gère l'insertion, les achats, la sortie et le cas par défaut.
+- Réaffiche le menu après chaque action.
+- Termine proprement sur l'option de sortie.
 
 ---
 
-## 18. Exercices d'entraînement (sans corrigé)
+## 5. Règles de comportement à savoir
+
+Sans reprendre le catalogue exact de l'énoncé, tu dois savoir expliquer et
+appliquer ces règles :
+
+1. le crédit part de zéro ;
+2. une seule pièce est acceptée et elle ajoute toujours le même montant ;
+3. l'option de sortie affiche le rendu puis arrête la boucle ;
+4. un achat réussi affiche le nom du produit et déduit son prix ;
+5. un achat refusé affiche un message et ne modifie pas le crédit ;
+6. un choix inconnu affiche un message dédié ;
+7. le menu est réaffiché après chaque action ;
+8. le programme est procédural, sans classe, sans fichier et sans persistance.
+
+Tableau de raisonnement à savoir remplir :
+
+| Action | Crédit avant | Crédit après | Message |
+|---|---:|---:|---|
+| Insertion | à compléter | à compléter | à compléter |
+| Achat possible | à compléter | à compléter | à compléter |
+| Achat impossible | à compléter | à compléter | à compléter |
+| Choix inconnu | à compléter | à compléter | à compléter |
+| Sortie | à compléter | — | à compléter |
+
+---
+
+## 6. Méthode de travail le jour de l'épreuve
+
+1. **Lire l'énoncé deux fois** et surligner les messages exacts, les prix et les
+   options. (5 min)
+2. **Écrire le bloc de conception** : données, crédit, découpage, style. (5 min)
+3. **Écrire les données** du catalogue et les fonctions une par une, en
+   commençant par l'affichage puis l'achat. (15 min)
+4. **Écrire la boucle principale** avec `match`/`case` et vérifier chaque option.
+   (10 min)
+5. **Tester à la main** un scénario complet : insertion, achat, refus, rendu.
+   (5 min)
+6. **Écrire les trois tests** et lancer la commande `unittest`. (5 min)
+
+Ordre conseillé : données, affichage, achat, boucle, tests. Ainsi, chaque
+fonction est prête avant d'être appelée.
+
+---
+
+## 7. Erreurs qui coûtent des points
+
+| Erreur | Conséquence |
+|---|---|
+| Oublier de récupérer le crédit renvoyé par l'achat | le crédit ne diminue jamais |
+| Confondre affectation et comparaison | erreur de syntaxe ou logique fausse |
+| Utiliser un entier au lieu d'une chaîne comme clé | produit introuvable |
+| Oublier l'arrêt de la boucle | le programme ne s'arrête pas |
+| Oublier le cas par défaut | un choix inconnu n'affiche rien |
+| Lancer le programme à l'import | les tests se bloquent |
+| Afficher un message mal orthographié | sortie non conforme |
+| Modifier le crédit lors d'un refus | rendu incorrect |
+| Aucune docstring | points de conception perdus |
+| Utiliser une classe dans le programme | consigne non respectée |
+| Ne pas lancer les tests avant de rendre | erreurs non détectées |
+
+---
+
+## 8. Exercices d'entraînement (sans corrigé)
 
 Aucun corrigé n'est fourni : c'est volontaire. Vérifie-toi avec les critères.
 
-### Exercice 1 — Types
+### Exercice 1 — Modèle de données
 
-Décris le type de chaque information d'un petit catalogue de produits (numéro,
-nom, prix, disponibilité). Justifie l'usage d'entiers pour les prix.
+Sans écrire de code, décris sur papier un catalogue de trois produits :
 
-### Exercice 2 — Conditions
+- le tableau des produits ;
+- le type de chaque information ;
+- les clés du dictionnaire ;
+- la structure d'une entrée.
 
-Écris une fonction qui indique si un montant est suffisant pour payer un prix.
-Teste les cas égal, inférieur et supérieur.
+Critère : tu peux expliquer chaque choix à voix haute.
 
-Critère : les trois cas donnent le bon booléen.
+### Exercice 2 — Affichage
 
-### Exercice 3 — Boucles
+Écris une fonction qui affiche un catalogue de trois produits au format imposé
+par un énoncé que tu inventes.
 
-Parcours une liste de prix et calcule le total, puis le prix moyen. Gère le cas
-d'une liste vide.
+Critère : la sortie est identique caractère pour caractère au format choisi.
 
-Critère : le total et la moyenne sont corrects, et le cas vide ne plante pas.
+### Exercice 3 — Achat
 
-### Exercice 4 — Dictionnaire
+Écris une fonction d'achat et vérifie ces cas :
 
-Crée un dictionnaire de notes par matière, puis affiche la moyenne, la meilleure
-note et la matière correspondante.
+- crédit suffisant avec rendu nul ;
+- crédit suffisant avec rendu positif ;
+- crédit insuffisant ;
+- crédit insuffisant avec un prix élevé.
 
-Critère : le parcours utilise les clés et les valeurs correctement.
+Critère : le crédit renvoyé est correct et les messages sont exacts.
 
-### Exercice 5 — Fonctions
+### Exercice 4 — Boucle et menu
 
-Écris une fonction qui reçoit une liste de nombres et renvoie le plus grand,
-sans utiliser la fonction intégrée prévue pour cela.
+Écris la boucle principale avec `match`/`case`, sans regarder d'énoncé.
 
-Critère : le résultat est correct pour une liste vide, un seul élément et
-plusieurs éléments.
+Critère : toutes les options fonctionnent, un choix inconnu affiche le bon
+message, et la boucle s'arrête sur l'option de sortie.
 
-### Exercice 6 — Chaînes
+### Exercice 5 — Tests
 
-Écris une fonction qui met en forme un montant en euros à partir de centimes,
-avec deux chiffres après la virgule.
+Écris trois tests `unittest` pour ton programme : un achat réussi, un refus et un
+autre achat.
 
-Critère : `50` donne `0,50 €`, `100` donne `1,00 €`, `1234` donne `12,34 €`.
+Critère : la commande de test affiche `Ran 3 tests` et `OK`.
 
-### Exercice 7 — Tests
+### Exercice 6 — Variante
 
-Écris trois tests `unittest` pour une fonction de ton choix : un cas normal, un
-cas limite et un cas d'erreur.
+Refais le programme complet avec un catalogue différent du tien et du sujet.
 
-Critère : la commande de test affiche un succès.
+Critère : les trois tests passent avec les nouveaux prix.
 
-### Exercice 8 — Mini-projet
+### Exercice 7 — Sans machine
 
-Écris un programme en ligne de commande qui gère un petit catalogue, encaisse un
-montant, refuse un achat trop cher et rend la monnaie. Ajoute trois tests.
+Explique à l'oral, en trois minutes :
 
-Critère : le programme tourne en boucle, s'arrête proprement et les tests
-passent.
+- pourquoi le crédit est en centimes ;
+- pourquoi le choix est une chaîne ;
+- pourquoi la fonction d'achat renvoie le crédit ;
+- pourquoi le programme principal est protégé ;
+- pourquoi on capture la sortie dans les tests.
 
-### Exercice 9 — Explication orale
+Critère : tu réponds sans hésiter et sans notes.
 
-Explique en trois minutes : la différence entre liste et tuple, entre `return`
-et `print`, et l'intérêt des tests automatiques.
+### Exercice 8 — Chasse aux erreurs
 
-Critère : tu réponds sans notes et avec un exemple pour chaque point.
+Prends un programme volontairement faux et trouve au moins cinq erreurs. Vérifie
+qu'elles figurent dans la section 7.
 
----
+Critère : tu associes chaque erreur à sa conséquence.
 
-## 19. Auto-évaluation
+### Exercice 9 — Contre-la-montre
 
-1. Quelle est la différence entre `=` et `==` ?
-2. Pourquoi éviter les flottants pour les montants ?
-3. Quels sont les types modifiables et non modifiables ?
-4. Comment parcourt-on les paires d'un dictionnaire ?
-5. Que se passe-t-il si on lit une clé absente ?
-6. Pourquoi `"1"` et `1` sont-ils différents comme clés ?
-7. Quelle est la différence entre une liste et un tuple ?
-8. Comment décompose-t-on un tuple ?
-9. Quelle est la différence entre `return` et `print` ?
-10. Que renvoie une fonction sans `return` ?
-11. Qu'est-ce qu'une variable locale ?
-12. Pourquoi protéger le lancement du programme principal ?
-13. Quand utilise-t-on `break` ?
-14. Que fait le cas par défaut d'un `match` ?
-15. Quelle est la différence entre un commentaire et une docstring ?
-16. À quoi sert une annotation de type ?
-17. Quelles assertions connais-tu dans `unittest` ?
-18. Pourquoi capturer la sortie dans un test ?
-19. Comment lance-t-on les tests ?
-20. Comment reconnaît-on un succès ?
-21. Pourquoi un test doit-il être indépendant ?
-22. Pourquoi les clés d'un dictionnaire doivent-elles être non modifiables ?
-23. Comment copier une liste sans partager la même référence ?
-24. Comment gérer un fichier absent ?
-25. Pourquoi écrire un fichier de façon atomique ?
+Refais une épreuve complète en 45 minutes, sans aide, puis auto-corrige-toi avec
+les sections 4 et 5.
+
+Critère : les trois tests passent et le scénario complet est correct.
 
 ---
 
-## 20. Checklist finale
+## 9. Auto-évaluation
 
-- [ ] Je connais les types de base et leurs usages.
-- [ ] Je sais écrire une condition à plusieurs branches.
-- [ ] Je sais parcourir une liste et un dictionnaire.
-- [ ] Je sais utiliser une boucle avec arrêt.
-- [ ] Je sais décomposer un tuple.
-- [ ] Je sais écrire une fonction avec paramètres et retour.
-- [ ] Je distingue `return` et `print`.
-- [ ] Je sais documenter un module et une fonction.
-- [ ] Je sais importer un module et éviter les effets de bord.
-- [ ] Je sais intercepter et lever une exception.
-- [ ] Je sais lire et écrire un fichier JSON.
-- [ ] Je sais écrire une classe simple.
-- [ ] Je sais écrire et lancer des tests `unittest`.
-- [ ] Je sais capturer une sortie dans un test.
-- [ ] Je sais refaire un petit programme complet sans aide.
+1. Quels sont les deux fichiers à rendre ?
+2. Pourquoi le programme est-il procédural ?
+3. Pourquoi les tests utilisent-ils une classe ?
+4. Pourquoi les montants sont-ils des entiers ?
+5. Pourquoi le choix saisi est-il une chaîne ?
+6. Quelles sont les trois fonctions imposées et leurs paramètres ?
+7. Que renvoie la fonction d'achat ?
+8. Pourquoi ne faut-il pas oublier de récupérer ce retour ?
+9. Pourquoi le catalogue est-il au niveau du module ?
+10. À quoi sert la docstring de module ?
+11. À quoi sert une docstring de fonction ?
+12. Quelle est la différence entre un commentaire et une docstring ?
+13. Quelle est la différence entre `return` et `print` ?
+14. Qu'est-ce qu'une variable locale ?
+15. Pourquoi `match`/`case` est-il obligatoire ?
+16. Que fait le cas par défaut ?
+17. Pourquoi `break` est-il nécessaire dans la boucle ?
+18. Pourquoi protéger l'appel au programme principal ?
+19. Que vérifie `assertEqual` ?
+20. Pourquoi capturer la sortie dans les tests ?
+21. Comment lance-t-on les tests ?
+22. À quoi reconnaît-on un succès ?
+23. Pourquoi un achat refusé ne doit-il pas modifier le crédit ?
+24. Que se passe-t-il si la clé du produit n'existe pas ?
+25. Pourquoi une fonction qui affiche ne renvoie-t-elle rien ?
 
 ---
 
-## 21. Ressources autorisées en contrôle
+## 10. Checklist finale
+
+- [ ] Je connais les deux fichiers à rendre.
+- [ ] Je connais les contraintes : procédural, sans classe, sans fichier.
+- [ ] Je sais expliquer le catalogue et la structure d'une entrée.
+- [ ] Je sais pourquoi le crédit est en centimes.
+- [ ] Je sais pourquoi le choix est une chaîne.
+- [ ] Je sais écrire l'affichage au format imposé.
+- [ ] Je sais écrire la fonction d'achat et son retour.
+- [ ] Je sais pourquoi le crédit doit être récupéré après l'achat.
+- [ ] Je sais écrire la boucle avec `match`/`case`.
+- [ ] Je sais pourquoi `break` est indispensable.
+- [ ] Je sais pourquoi le programme principal est protégé.
+- [ ] Je sais écrire une docstring de module et une docstring de fonction.
+- [ ] Je sais écrire un bloc de conception.
+- [ ] Je sais écrire les trois tests `unittest`.
+- [ ] Je sais capturer la sortie dans un test.
+- [ ] Je sais lancer les tests et lire `Ran 3 tests` / `OK`.
+- [ ] Je sais refaire le programme complet en 45 minutes sans aide.
+
+---
+
+## 11. Chapitres du cours à relire
+
+1. [`04-variables.md`](04-variables.md)
+2. [`05-types-de-donnees.md`](05-types-de-donnees.md)
+3. [`10-tuplets.md`](10-tuplets.md)
+4. [`12-dictionnaires.md`](12-dictionnaires.md)
+5. [`13-if-else.md`](13-if-else.md)
+6. [`14-match.md`](14-match.md)
+7. [`15-boucles.md`](15-boucles.md)
+8. [`16-fonctions.md`](16-fonctions.md)
+9. [`26-formatage-chaines.md`](26-formatage-chaines.md)
+10. [`28-input.md`](28-input.md)
+11. [`40b-tests-unittest.md`](40b-tests-unittest.md)
+
+---
+
+## 12. Ressources autorisées
 
 - W3Schools : <https://www.w3schools.com/python/>
 - Documentation officielle Python : <https://docs.python.org/3/>
 
----
-
-## 22. Chapitres du cours à relire
-
-1. [`04-variables.md`](04-variables.md)
-2. [`05-types-de-donnees.md`](05-types-de-donnees.md)
-3. [`07-chaines.md`](07-chaines.md)
-4. [`08-booleens-operateurs.md`](08-booleens-operateurs.md)
-5. [`09-listes.md`](09-listes.md)
-6. [`10-tuplets.md`](10-tuplets.md)
-7. [`11-ensembles.md`](11-ensembles.md)
-8. [`12-dictionnaires.md`](12-dictionnaires.md)
-9. [`13-if-else.md`](13-if-else.md)
-10. [`14-match.md`](14-match.md)
-11. [`15-boucles.md`](15-boucles.md)
-12. [`16-fonctions.md`](16-fonctions.md)
-13. [`19-modules.md`](19-modules.md)
-14. [`25-exceptions.md`](25-exceptions.md)
-15. [`26-formatage-chaines.md`](26-formatage-chaines.md)
-16. [`28-input.md`](28-input.md)
-17. [`30-classes-objets.md`](30-classes-objets.md)
-18. [`39-bases-donnees-json.md`](39-bases-donnees-json.md)
-19. [`40b-tests-unittest.md`](40b-tests-unittest.md)
+Tout le reste est interdit pendant l'épreuve.
