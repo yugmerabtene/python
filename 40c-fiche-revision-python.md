@@ -3,12 +3,6 @@
 Synthèse des notions à maîtriser pour écrire un petit programme procédural en
 ligne de commande et le tester.
 
-Cette fiche ne contient **aucune solution d'exercice** : elle décrit ce qu'il
-faut comprendre, savoir expliquer et savoir refaire seul.
-
-> Le but n'est pas de recopier du code, mais d'être capable de l'écrire, de le
-> tester et de justifier chaque choix.
-
 ---
 
 ## 1. Compétences visées
@@ -56,8 +50,7 @@ faut comprendre, savoir expliquer et savoir refaire seul.
 - dates, mathématiques avancées ;
 - frameworks et bibliothèques externes.
 
-Ces notions existent dans le cours, mais elles ne sont pas utiles pour ce
-périmètre. Ne perds pas de temps à les réviser ici.
+Ces notions ne sont pas nécessaires ici.
 
 ---
 
@@ -123,9 +116,6 @@ Tu dois savoir :
 - afficher une ligne par entrée ;
 - afficher une valeur, un message de succès, un refus et un total.
 
-Tu dois aussi savoir **recopier exactement** les textes demandés : une faute de
-frappe peut coûter des points.
-
 ### 3.5 Conditions
 
 **À réviser :** [`08-booleens-operateurs.md`](08-booleens-operateurs.md), [`13-if-else.md`](13-if-else.md).
@@ -163,7 +153,7 @@ Tu dois savoir :
 - savoir que les motifs sont souvent des chaînes ;
 - savoir que `match`/`case` existe depuis Python 3.10.
 
-Le cas par défaut attrape tout ce qui n'est pas reconnu : c'est lui qui gère une
+Le cas par défaut traite tout ce qui n'est pas reconnu : c'est lui qui gère une
 entrée invalide.
 
 ### 3.8 Fonctions
@@ -280,15 +270,13 @@ fonction est prête avant d'être appelée.
 | Lancer le programme à l'import | les tests se bloquent |
 | Afficher un texte mal orthographié | sortie non conforme |
 | Modifier une valeur lors d'un refus | résultat incorrect |
-| Aucune docstring | points de conception perdus |
+| Aucune docstring | code moins lisible et moins maintenable |
 | Utiliser une classe dans le programme | consigne non respectée |
 | Ne pas lancer les tests avant de rendre | erreurs non détectées |
 
 ---
 
-## 6. Exercices d'entraînement (sans corrigé)
-
-Aucun corrigé n'est fourni : c'est volontaire. Vérifie-toi avec les critères.
+## 6. Exercices d'entraînement
 
 ### Exercice 1 — Modèle de données
 
@@ -299,48 +287,35 @@ Sans écrire de code, décris sur papier un petit dictionnaire de trois entrées
 - les clés du dictionnaire ;
 - la structure d'une entrée.
 
-Critère : tu peux expliquer chaque choix à voix haute.
-
 ### Exercice 2 — Affichage
 
 Écris une fonction qui affiche les entrées d'un dictionnaire au format que tu
 inventes.
-
-Critère : la sortie est identique caractère pour caractère au format choisi.
 
 ### Exercice 3 — Comparaison
 
 Écris une fonction qui compare une valeur disponible à un seuil et renvoie le
 reste si la valeur suffit, sinon la valeur inchangée.
 
-Vérifie ces cas :
+Cas à tester :
 
 - valeur suffisante avec reste nul ;
 - valeur suffisante avec reste positif ;
 - valeur insuffisante ;
 - valeur insuffisante avec un seuil élevé.
 
-Critère : la valeur renvoyée est correcte et les messages sont exacts.
-
 ### Exercice 4 — Boucle et interface en ligne de commande
 
 Écris une boucle principale avec `match`/`case`, sans regarder d'énoncé.
-
-Critère : toutes les options fonctionnent, une entrée inconnue affiche le bon
-message, et la boucle s'arrête sur l'option de sortie.
 
 ### Exercice 5 — Tests
 
 Écris trois tests `unittest` pour ton programme : un cas normal, un refus et un
 autre cas.
 
-Critère : la commande de test affiche `Ran 3 tests` et `OK`.
-
 ### Exercice 6 — Variante
 
 Refais le programme complet avec des données différentes et un autre seuil.
-
-Critère : les trois tests passent avec les nouvelles valeurs.
 
 ### Exercice 7 — Sans machine
 
@@ -352,21 +327,14 @@ Explique à l'oral, en trois minutes :
 - pourquoi le programme principal est protégé ;
 - pourquoi on capture la sortie dans les tests.
 
-Critère : tu réponds sans hésiter et sans notes.
-
 ### Exercice 8 — Chasse aux erreurs
 
-Prends un programme volontairement faux et trouve au moins cinq erreurs. Vérifie
-qu'elles figurent dans la section 5.
-
-Critère : tu associes chaque erreur à sa conséquence.
+Trouve au moins cinq erreurs dans un programme faux.
 
 ### Exercice 9 — Contre-la-montre
 
-Écris un petit programme complet en 45 minutes, sans aide, puis auto-corrige-toi
-avec les sections 3 et 5.
-
-Critère : les tests passent et le scénario complet est correct.
+Écris un petit programme complet en 45 minutes, sans aide, puis compare avec les
+sections 3 et 5.
 
 ---
 
@@ -405,7 +373,7 @@ Critère : les tests passent et le scénario complet est correct.
 - [ ] Je connais les types de base et leurs usages.
 - [ ] Je sais pourquoi certaines valeurs restent des entiers.
 - [ ] Je sais pourquoi une saisie est une chaîne.
-- [ ] Je sais structurellement décrire un dictionnaire de tuples.
+- [ ] Je sais décrire la structure d'un dictionnaire de tuples.
 - [ ] Je sais écrire un affichage au format imposé.
 - [ ] Je sais écrire une fonction de calcul et son retour.
 - [ ] Je sais pourquoi il faut récupérer la valeur renvoyée.
@@ -421,25 +389,9 @@ Critère : les tests passent et le scénario complet est correct.
 
 ---
 
-## 9. Chapitres du cours à relire
-
-1. [`04-variables.md`](04-variables.md)
-2. [`05-types-de-donnees.md`](05-types-de-donnees.md)
-3. [`10-tuplets.md`](10-tuplets.md)
-4. [`12-dictionnaires.md`](12-dictionnaires.md)
-5. [`13-if-else.md`](13-if-else.md)
-6. [`14-match.md`](14-match.md)
-7. [`15-boucles.md`](15-boucles.md)
-8. [`16-fonctions.md`](16-fonctions.md)
-9. [`26-formatage-chaines.md`](26-formatage-chaines.md)
-10. [`28-input.md`](28-input.md)
-11. [`40b-tests-unittest.md`](40b-tests-unittest.md)
-
----
-
-## 10. Ressources autorisées
+## 9. Ressources autorisées
 
 - W3Schools : <https://www.w3schools.com/python/>
 - Documentation officielle Python : <https://docs.python.org/3/>
 
-Tout le reste est interdit pour cet exercice de révision.
+Tout autre site est interdit.
